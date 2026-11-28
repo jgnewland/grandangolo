@@ -142,6 +142,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 }
 @media (max-width:520px){.feat{grid-template-columns:1fr}.app{padding:22px}.app h3{font-size:25px}.app .top img{width:70px;height:70px}.brand span{font-size:13px}.btn{padding:13px 20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#mac.flash{outline:2px solid var(--lime,#c6ff3a);outline-offset:10px;border-radius:14px;transition:outline-color .4s}
 </style>
 </head>
 <body>
@@ -287,8 +288,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   var op = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M19 14v6H4V5h6"/></svg>';
   document.getElementById('devTxt').innerHTML = 'Stai usando: <b>' + names[dev] + '</b>' + (ios && !safari ? ' · per installare apri questa pagina con Safari' : '');
 
+  var mac = dev === 'pc' && /Mac/i.test(navigator.platform);
+  function goMac() { var m = document.getElementById('mac'); if (m) { m.scrollIntoView({ behavior: 'smooth', block: 'start' }); m.classList.add('flash'); setTimeout(function () { m.classList.remove('flash'); }, 1800); } }
   function inst(k) {
     var a = APPS[k], u = a.url + '?install=1';
+    if (mac) { goMac(); return; } // sul Mac si installa il programma, non la versione web
     if (dev === 'ios') { showIos(k); return; }
     location.href = u;
   }
@@ -307,13 +311,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   function acts(k, box) {
     var a = APPS[k], b = document.getElementById(box);
     var label = dev === 'pc' ? 'Installa sul ' + names.pc : 'Installa su ' + names[dev];
-    b.innerHTML = '<button class="btn pri">' + dl + label + '</button><a class="btn sec" href="' + a.url + '">' + op + 'Apri ora</a>';
+    b.innerHTML = '<button class="btn pri">' + dl + label + '</button><a class="btn sec" href="' + a.url + '">' + op + (mac ? 'Prova nel browser' : 'Apri ora') + '</a>';
     b.querySelector('button').onclick = function () { inst(k); };
   }
   acts('cut', 'cutActs'); acts('tono', 'tonoActs'); acts('live', 'liveActs'); acts('radio', 'radioActs');
   (function () { // NWLradio manda il segnale alle radio solo dal programma per Windows
     var b = document.getElementById('radioActs');
-    b.innerHTML = '<a class="btn pri" href="https://apps.microsoft.com/detail/9P0J5V07BXNZ?hl=it-IT&gl=IT" target="_blank" rel="noopener">' + dl + 'Scarica dal Microsoft Store</a><a class="btn sec" href="Newland-Studio-Suite-Setup.exe" download>Installer dal sito</a><a class="btn sec" href="radio/">' + op + 'Prova nel browser</a>';
+    if (mac) b.innerHTML = '<button class="btn pri">' + dl + 'Installa sul Mac</button><a class="btn sec" href="radio/">' + op + 'Prova nel browser</a>', b.querySelector('button').onclick = goMac;
+    else b.innerHTML = '<a class="btn pri" href="https://apps.microsoft.com/detail/9P0J5V07BXNZ?hl=it-IT&gl=IT" target="_blank" rel="noopener">' + dl + 'Scarica dal Microsoft Store</a><a class="btn sec" href="Newland-Studio-Suite-Setup.exe" download>Installer dal sito</a><a class="btn sec" href="radio/">' + op + 'Prova nel browser</a>';
     var n = document.createElement('p'); n.className = 'note'; n.style.margin = '12px 0 0';
     n.innerHTML = 'Per andare in onda serve il programma per Windows o Mac. Il server gratuito si prepara con <a href="radio/server.html">questa guida</a>.';
     b.after(n);
@@ -321,10 +326,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   if (dev !== 'pc') { var ln = document.createElement('p'); ln.className = 'note'; ln.style.margin = '12px 0 0'; ln.textContent = 'La regia è pensata per il computer. Gli inviati si collegano dal telefono con il link che ricevono dalla regia.'; document.getElementById('liveActs').after(ln); }
 
   var hc = document.getElementById('heroCta');
-  hc.innerHTML = '<button class="btn pri" id="hcCut">' + dl + 'Installa NWLcut</button><button class="btn cy" id="hcTono">' + dl + 'Installa NWLtono</button>' +
+  hc.innerHTML = mac ? '<button class="btn pri" id="hcCut">' + dl + 'Scarica la suite per Mac</button><a class="btn sec" href="cut/" id="hcTono">' + op + 'Prova nel browser</a>' : '<button class="btn pri" id="hcCut">' + dl + 'Installa NWLcut</button><button class="btn cy" id="hcTono">' + dl + 'Installa NWLtono</button>' +
     (dev === 'pc' ? (/Win/i.test(navigator.platform) || /Windows/i.test(ua) ? '<a class="btn sec" href="Newland-Studio-Suite-Setup.exe" download>Scarica per Windows (.exe)</a>' : /Mac/i.test(navigator.platform) ? '<a class="btn sec" href="#mac">Scarica per Mac</a>' : '<a class="btn sec" href="Newland-Studio-Suite.zip" download>Scarica il pacchetto</a>') : '');
   document.getElementById('hcCut').onclick = function () { inst('cut'); };
-  document.getElementById('hcTono').onclick = function () { inst('tono'); };
+  if (!mac) document.getElementById('hcTono').onclick = function () { inst('tono'); };
+  if (mac) { // chip Apple o Intel: metto per primo il pulsante giusto
+    var chip = '';
+    try { var gl = document.createElement('canvas').getContext('webgl'), ex = gl && gl.getExtension('WEBGL_debug_renderer_info'); chip = ex ? gl.getParameter(ex.UNMASKED_RENDERER_WEBGL) : ''; } catch (e) {}
+    var bs = document.querySelectorAll('#mac a.btn');
+    if (/Intel|AMD|Radeon/i.test(chip) && bs.length === 2) { bs[0].className = 'btn sec'; bs[1].className = 'btn pri'; bs[1].parentNode.insertBefore(bs[1], bs[0]); }
+    var t = document.createElement('div'); t.className = 'note'; t.style.margin = '0 0 10px'; t.innerHTML = /Apple M\d/i.test(chip) ? 'Il tuo Mac ha il <b>chip Apple</b>: usa il primo pulsante.' : /Intel|AMD|Radeon/i.test(chip) ? 'Il tuo Mac ha il <b>processore Intel</b>: usa il primo pulsante.' : '';
+    if (t.innerHTML) document.querySelector('#mac p').after(t);
+    if (location.hash === '#mac') setTimeout(goMac, 300);
+  }
 
   // schede dei passaggi: si apre quella del dispositivo
   var tabs = document.querySelectorAll('.tabs button'), panes = document.querySelectorAll('.pane');
