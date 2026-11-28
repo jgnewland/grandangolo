@@ -1,9 +1,10 @@
 {
- "version": "1.8.7",
+ "version": "1.8.8",
  "date": "2026-11-28",
  "notes": [
-  "Prima versione per Mac (Apple Silicon e Intel)",
-  "NWLlive: sul Mac la diretta usa il chip del Mac per la codifica video"
+  "NWLcut: la tela si adatta da sola al primo video (4:3, verticale, cinema…)",
+  "NWLcut: nuovo «Migliora video» per filmati vecchi, sgranati, sbiaditi o girati al buio",
+  "NWLcut: esportazione con la N di Newland che si riempie"
  ],
  "minShell": "1.2.0",
  "setupUrl": "https://edicola.grandangoloregionale.it/suite/Newland-Studio-Suite-Setup.exe",
@@ -11,8 +12,8 @@
  "files": [
   {
    "path": "NWLcut.html",
-   "sha256": "9539cc18c9c6485d38edaa030ff558ca47e2b1620e1ee7814d736580fb04ed64",
-   "size": 621671
+   "sha256": "c9fc2fe86f60930378ebd17644c3af2cb909853b362a24e670a879a0cc4cf27b",
+   "size": 636268
   },
   {
    "path": "NWLlive.html",
@@ -41,7 +42,7 @@
   },
   {
    "path": "versione.json",
-   "sha256": "189b7a6401265e3f06a4103ca7c281c02e7f9c90c9f9ca46e146ad8108aec891",
+   "sha256": "66610413cb5a5d07b79fed165a734f8c5cb607f9582205d46b6d727bdef1505f",
    "size": 20
   },
   {
