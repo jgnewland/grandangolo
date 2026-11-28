@@ -1,10 +1,9 @@
 {
- "version": "1.8.8",
+ "version": "1.8.9",
  "date": "2026-11-28",
  "notes": [
-  "NWLcut: la tela si adatta da sola al primo video (4:3, verticale, cinema…)",
-  "NWLcut: nuovo «Migliora video» per filmati vecchi, sgranati, sbiaditi o girati al buio",
-  "NWLcut: esportazione con la N di Newland che si riempie"
+  "NWLcut: barra dei menu in alto (File, Modifica, Clip, Video, Audio, Testo, Progetto, Vista, Aiuto) con le regolazioni che si aprono in una finestra a parte",
+  "NWLcut: «Progetto personalizzato» nella schermata iniziale: misure, fotogrammi al secondo e sfondo a scelta"
  ],
  "minShell": "1.2.0",
  "setupUrl": "https://edicola.grandangoloregionale.it/suite/Newland-Studio-Suite-Setup.exe",
@@ -12,8 +11,8 @@
  "files": [
   {
    "path": "NWLcut.html",
-   "sha256": "c9fc2fe86f60930378ebd17644c3af2cb909853b362a24e670a879a0cc4cf27b",
-   "size": 636268
+   "sha256": "f152f48d1085455f6e324ef3abd9fc390bcfeaa749a96d5a14462ec536762ac0",
+   "size": 651292
   },
   {
    "path": "NWLlive.html",
@@ -42,7 +41,7 @@
   },
   {
    "path": "versione.json",
-   "sha256": "66610413cb5a5d07b79fed165a734f8c5cb607f9582205d46b6d727bdef1505f",
+   "sha256": "61fe78e1c1584c82aed6abbe25476775bebfb6416e66a8c9d5d8d221934cfa4f",
    "size": 20
   },
   {

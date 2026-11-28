@@ -276,6 +276,22 @@ svg.auto .ahint{fill:#ffd34d;font:600 11px Inter,sans-serif;pointer-events:none}
   #transport button{padding:4px 8px}
 }
 /* menu tasto destro */
+#menubar{display:flex;align-items:center;gap:2px;padding:3px 8px;background:rgba(0,0,0,.28);border-bottom:1px solid var(--line);font-size:13.5px;flex:0 0 auto;overflow-x:auto;scrollbar-width:none}
+#menubar::-webkit-scrollbar{display:none}
+#menubar button{all:unset;cursor:pointer;padding:5px 11px;border-radius:7px;color:var(--text);font-weight:500;white-space:nowrap;-webkit-user-select:none;user-select:none}
+#menubar button:hover,#menubar button.on{background:rgba(255,255,255,.1)}
+#ctxMenu.mbm{border-top-left-radius:4px}
+#fwin{position:fixed;right:24px;top:96px;z-index:120;width:min(380px,92vw);max-height:calc(100vh - 120px);display:none;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#fwin .fwh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line);cursor:move;touch-action:none}
+#fwin .fwh b{font-size:14px}#fwin .fwh button{min-height:28px;padding:2px 10px}
+#fwin .fwb{overflow:auto;padding:4px 14px 14px}
+#fwin details.infw>summary{display:none}
+.cpd{display:flex;flex-direction:column;gap:12px;max-width:100%}
+.cpp{display:flex;flex-wrap:wrap;gap:6px}.cpp button{font-size:12.5px;padding:5px 10px}
+.cpg{display:flex;gap:18px;align-items:center}.cpf{flex:1;display:flex;flex-direction:column;gap:10px}
+.cpf label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);flex:1}.cpf .row2{align-items:flex-end}
+.cps{width:110px;height:110px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:12px}.cps i{display:block;border:2px solid var(--accent);border-radius:4px;background:rgba(255,255,255,.04);transition:width .2s,height .2s}
+@media (max-width:760px){#menubar{font-size:13px;padding:2px 4px}#menubar button{padding:6px 9px}.cpg{flex-direction:column}}
 #ctxMenu,#ctxMenu .csub{position:fixed;z-index:140;min-width:230px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:0 14px 40px rgba(0,0,0,.6);font-size:13px}
 #ctxMenu .csub{position:absolute;left:100%;top:-6px;display:none;max-height:70vh;overflow:auto}
 #ctxMenu.left .csub{left:auto;right:100%}
@@ -2734,10 +2750,10 @@ function fmtForSize(w, hh) {
   const big = 1920, W = r >= 1 ? big : Math.round(big * r / 2) * 2, H = r >= 1 ? Math.round(big / r / 2) * 2 : big;
   registerFormat(k, W, H); return k;
 }
-function registerFormat(k, w, hh) {
+function registerFormat(k, w, hh, label) {
   if (!FORMATS[k]) FORMATS[k] = [w, hh];
   const sel = document.getElementById('selFormat');
-  if (sel && ![...sel.options].some(o => o.value === k)) sel.append(Object.assign(document.createElement('option'), { value: k, textContent: k + ' come il video' }));
+  if (sel && ![...sel.options].some(o => o.value === k)) sel.append(Object.assign(document.createElement('option'), { value: k, textContent: label || (k + ' come il video') }));
 }
 const TCOL = { video: '#1fb069', audio: '#76e3aa' };
 const CCOL = { video: '#1d5a40', image: '#3f4f7a', audio: '#1f6157', text: '#7a6526', l3: '#0f7a4a', logo: '#2d4a3a' };
@@ -4087,7 +4103,7 @@ const thPx = () => parseFloat(getComputedStyle(document.documentElement).getProp
 function contentW() { return Math.ceil(Math.max(projDur() + 30, (SC.clientWidth - hwPx()) / S.pps + 2) * S.pps); }
 function renderAll() { renderTimeline(); renderInspector(); requestDraw(); renderTimecode(); updButtons(); }
 function afterProjectChange() {
-  if (!FORMATS[proj.format]) registerFormat(proj.format, proj.w, proj.h);
+  if (!FORMATS[proj.format]) registerFormat(proj.format, proj.w, proj.h, /×/.test(proj.format) ? proj.format + ' personalizzato' : undefined);
   $('#pname').value = proj.name; $('#selFormat').value = proj.format;
   textCache.clear(); layoutPreview(); renderAll(); seekPreview();
 }
@@ -6724,7 +6740,8 @@ async function showHomeD() {
   const sNew = nwlSection('Nuovo progetto');
   sNew.append(E('div', { class: 'nnew' },
     FM.map(([f, n, d, w, hh], i) => E('button', { class: 'ncard nanim' + (i === 0 ? ' nprim' : ''), style: { '--i': i }, onclick: () => newProjectD(f) }, E('div', { class: 'nshape' }, E('i', { style: { width: w + 'px', height: hh + 'px' } })), E('b', {}, n + ' · ' + f), E('small', {}, d))),
-    E('button', { class: 'ncard ndash nanim', style: { '--i': 4 }, onclick: () => { hideHomeD(); $('#projIn').click(); } }, E('div', { class: 'nshape' }, E('span', { class: 'nplus' }, '📂')), E('b', {}, 'Apri un file'), E('small', {}, 'Un progetto .mvideo salvato'))));
+    E('button', { class: 'ncard ndash nanim', style: { '--i': 4 }, onclick: () => customProjectDlg(true) }, E('div', { class: 'nshape' }, E('span', { class: 'nplus' }, '⚙')), E('b', {}, 'Personalizzato'), E('small', {}, 'Misure, fotogrammi e sfondo a scelta: 4:3, cinema, 4K…')),
+    E('button', { class: 'ncard ndash nanim', style: { '--i': 5 }, onclick: () => { hideHomeD(); $('#projIn').click(); } }, E('div', { class: 'nshape' }, E('span', { class: 'nplus' }, '📂')), E('b', {}, 'Apri un file'), E('small', {}, 'Un progetto .mvideo salvato'))));
   // progetti
   const sP = nwlSection('I tuoi progetti', null, all.length || null), grid = E('div', { class: 'ngrid' }); sP.append(grid);
   if (!all.length) grid.append(E('div', { class: 'nnone' }, 'Qui compariranno i tuoi progetti, salvati da soli mentre lavori.'));
@@ -7421,6 +7438,167 @@ async function checkAppUpdate() {
   } catch { }
 }
 setTimeout(checkAppUpdate, 2500); document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAppUpdate(); });
+
+/* ================= barra dei menu in alto, come nei programmi da computer ================= */
+/* --- finestre a parte: una sezione delle proprietà si stacca e diventa una finestra spostabile --- */
+const FW = { sec: null, el: null };
+function floatSec(id, title, needClip) {
+  if (needClip && !selClip()) { toast('Seleziona prima una clip sulla timeline'); return; }
+  FW.sec = id; openSec.add(id);
+  if (!FW.el) {
+    FW.el = h('div', { id: 'fwin', role: 'dialog' }, h('div', { class: 'fwh' }, h('b', {}), h('button', { title: 'Chiudi', onclick: closeFloat }, '✕')), h('div', { class: 'fwb' }));
+    document.body.append(FW.el);
+    const hd = FW.el.querySelector('.fwh'); let D = null;
+    hd.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const r = FW.el.getBoundingClientRect(); D = { x: e.clientX - r.left, y: e.clientY - r.top }; hd.setPointerCapture(e.pointerId); });
+    hd.addEventListener('pointermove', e => { if (!D) return; FW.el.style.left = clamp(e.clientX - D.x, 0, innerWidth - 120) + 'px'; FW.el.style.top = clamp(e.clientY - D.y, 0, innerHeight - 60) + 'px'; FW.el.style.right = 'auto'; });
+    hd.addEventListener('pointerup', () => D = null);
+  }
+  FW.el.querySelector('.fwh b').textContent = title; FW.el.style.display = 'flex';
+  renderInspector();
+}
+function closeFloat() { FW.sec = null; if (FW.el) FW.el.style.display = 'none'; renderInspector(); }
+function placeFloat() {
+  if (!FW.sec || !FW.el) return;
+  const d = INS.querySelector(`details[data-sec="${FW.sec}"]`), b = FW.el.querySelector('.fwb'); b.innerHTML = '';
+  if (!d) { b.append(h('p', { class: 'hint' }, selClip() ? 'Questa regolazione non vale per la clip selezionata.' : 'Seleziona una clip sulla timeline: qui compaiono le sue regolazioni.')); return; }
+  d.open = true; d.classList.add('infw'); b.append(d);
+}
+{ const ri = renderInspector; renderInspector = function () { ri.apply(this, arguments); placeFloat(); }; }
+
+/* --- impostazioni del progetto in una finestra --- */
+function projSettingsDlg() { S.sel = null; S.multi && S.multi.clear(); renderAll(); floatSec('proj', 'Impostazioni del progetto'); }
+
+/* --- progetto personalizzato: misure, fotogrammi, sfondo --- */
+async function customProjectDlg(fromHome) {
+  const P0 = [['Cinema 2,39:1', 2560, 1072], ['Cinema 1,85:1', 1998, 1080], ['TV classica 4:3', 1440, 1080], ['Foto 3:2', 1620, 1080], ['Ultra 21:9', 2560, 1080], ['4K 16:9', 3840, 2160], ['HD 720p', 1280, 720], ['Storia 4K 9:16', 2160, 3840]];
+  const W = h('input', { type: 'number', min: 64, max: 7680, step: 2, value: proj.w }), H = h('input', { type: 'number', min: 64, max: 7680, step: 2, value: proj.h });
+  const F = h('select', {}, [23.976, 24, 25, 29.97, 30, 50, 60].map(v => h('option', { value: v, selected: v === proj.fps }, String(v).replace('.', ','))));
+  const N = h('input', { type: 'text', value: fromHome ? 'Nuovo video' : proj.name }), BG = h('input', { type: 'color', value: proj.bg || '#000000' });
+  const info = h('div', { class: 'hint' }), shape = h('i');
+  const upd = () => { const w = +W.value || 1, hh = +H.value || 1, r = w / hh, k = 90 / Math.max(w, hh); shape.style.width = w * k + 'px'; shape.style.height = hh * k + 'px'; info.textContent = `Rapporto ${r >= 1 ? r.toFixed(2).replace('.', ',') + ':1' : '1:' + (1 / r).toFixed(2).replace('.', ',')} · ${(w * hh / 1e6).toFixed(1).replace('.', ',')} megapixel${w * hh > 8.3e6 ? ' · molto grande: l\'esportazione sarà lenta' : ''}`; };
+  W.oninput = H.oninput = upd;
+  const body = h('div', { class: 'cpd' },
+    h('div', { class: 'cpp' }, P0.map(([n, w, hh]) => h('button', { onclick: () => { W.value = w; H.value = hh; upd(); } }, n))),
+    h('div', { class: 'cpg' },
+      h('div', { class: 'cpf' },
+        h('label', {}, 'Nome', N),
+        h('div', { class: 'row2' }, h('label', {}, 'Larghezza (px)', W), h('button', { class: 'ghost', title: 'Scambia larghezza e altezza', onclick: () => { const t = W.value; W.value = H.value; H.value = t; upd(); } }, '⇄'), h('label', {}, 'Altezza (px)', H)),
+        h('div', { class: 'row2' }, h('label', {}, 'Fotogrammi al secondo', F), h('label', {}, 'Colore di sfondo', BG))),
+      h('div', { class: 'cps' }, shape)), info);
+  upd();
+  const r = await ask(fromHome ? 'Progetto personalizzato' : 'Misure del progetto', body, [['Annulla', 0], [fromHome ? 'Crea il progetto' : 'Applica', 1, 'primary']]);
+  if (r !== 1) return;
+  const w = clamp(Math.round((+W.value || 1920) / 2) * 2, 64, 7680), hh = clamp(Math.round((+H.value || 1080) / 2) * 2, 64, 7680);
+  if (fromHome) await newProjectD();
+  let k = Object.keys(FORMATS).find(x => FORMATS[x][0] === w && FORMATS[x][1] === hh);
+  if (!k) { k = w + '×' + hh; registerFormat(k, w, hh, k + ' personalizzato'); }
+  proj.fmtLock = true; setFormat(k, 'contain'); proj.fps = +F.value; proj.bg = BG.value; if (fromHome) proj.name = N.value || proj.name; else if (N.value) proj.name = N.value;
+  commit(); afterProjectChange(); toast('Progetto ' + w + '×' + hh + ' a ' + String(proj.fps).replace('.', ',') + ' fotogrammi al secondo');
+}
+
+/* --- i menu --- */
+function menuDefs() {
+  const c = selClip(), media = c && (c.type === 'video' || c.type === 'image'), vid = c && c.type === 'video', sel = !!c;
+  const fmts = Object.keys(FORMATS).map(f => ({ label: f + (FMT_NAMES[f] ? ' · ' + FMT_NAMES[f] : ''), on: proj.format === f, run: () => changeFormat(f) }));
+  return [
+    ['File', [
+      { label: '▦ Tutti i progetti', run: showHomeD },
+      { label: '＋ Nuovo progetto', sub: [{ label: '16:9 orizzontale', run: () => newProjectD('16:9') }, { label: '9:16 verticale', run: () => newProjectD('9:16') }, { label: '1:1 quadrato', run: () => newProjectD('1:1') }, { label: '4:5 post', run: () => newProjectD('4:5') }, '-', { label: '⚙ Personalizzato…', run: () => customProjectDlg(true) }] },
+      { label: '📂 Apri un progetto…', run: () => $('#projIn').click() },
+      { label: '💾 Salva il progetto in un file', key: 'Ctrl+S', run: saveProject },
+      '-',
+      { label: '＋ Importa video, foto, audio…', key: 'I', run: () => $('#fileIn').click() },
+      { label: 'Importa sottotitoli (.srt)…', run: () => $('#srtIn').click() },
+      '-',
+      { label: '⤓ Esporta il video…', key: 'Ctrl+E', run: exportDialog },
+      { label: 'Esporta i sottotitoli (.srt)', run: exportSRT }]],
+    ['Modifica', [
+      { label: '↶ Annulla', key: 'Ctrl+Z', run: undo }, { label: '↷ Ripristina', key: 'Ctrl+Y', run: redo }, '-',
+      { label: 'Copia', key: 'Ctrl+C', disabled: !sel, run: doCopy }, { label: 'Incolla', key: 'Ctrl+V', disabled: !clipboard, run: doPaste },
+      { label: 'Duplica', key: 'D', disabled: !sel, run: doDuplicate }, '-',
+      { label: '✂ Taglia al cursore', key: 'S', run: doSplit },
+      { label: '⬚ Seleziona tutte le clip', run: selectAll },
+      { label: '🗑 Elimina la clip', key: 'Canc', disabled: !sel, danger: true, run: () => doDelete(false) },
+      { label: 'Elimina e chiudi il buco', disabled: !sel, danger: true, run: () => doDelete(true) }, '-',
+      { label: 'Svuota la timeline…', danger: true, run: deleteAllClips }]],
+    ['Clip', c ? clipCtxItems(c, S.playhead).filter(it => !(it && it.label && /Proprietà/.test(it.label))) : [{ label: 'Seleziona una clip sulla timeline', disabled: true, run: () => { } }]],
+    ['Video', [
+      { label: '✨ Migliora video…', disabled: !media, run: () => floatSec('enh', '✨ Migliora video', true) },
+      { label: '🎨 Colore ed effetti…', disabled: !media, run: () => floatSec('colore', 'Colore ed effetti', true) },
+      { label: '🟩 Chroma key…', disabled: !media, run: () => floatSec('key', 'Chroma key', true) },
+      { label: '⬭ Maschera e fusione…', disabled: !media, run: () => floatSec('mask', 'Maschera e fusione', true) },
+      { label: '🙂 Oscura volti e targhe…', disabled: !media, run: () => floatSec('blur', 'Oscura volti e targhe', true) },
+      '-',
+      { label: '⤢ Posizione e dimensione…', disabled: !sel, run: () => floatSec('pos', 'Posizione e dimensione', true) },
+      { label: '◆ Animazione (fotogrammi chiave)…', disabled: !sel, run: () => floatSec('kf', 'Animazione', true) },
+      { label: '⏱ Durata e velocità…', disabled: !sel, run: () => floatSec('tempo', 'Durata e velocità', true) },
+      { label: '↔ Transizioni e movimento…', disabled: !sel, run: () => floatSec('anim', 'Transizioni e movimento', true) },
+      '-',
+      { label: 'Tutte le transizioni', run: () => { toggleSide(true); setSideTab('tr'); } },
+      { label: 'Tutti gli effetti', run: () => { toggleSide(true); setSideTab('fx'); } }]],
+    ['Audio', [
+      { label: '🔊 Volume e audio della clip…', disabled: !(c && hasAudio(c)), run: () => floatSec('audio', 'Audio', true) },
+      { label: '✨ Pulisci la voce', disabled: !(c && hasAudio(c)), run: () => cleanVoice(c) },
+      { label: '⏸ Togli le pause', disabled: !(c && hasAudio(c)), run: () => removePauses(c) },
+      { label: '♪ Estrai l\'audio in una traccia', disabled: !(vid && hasAudio(c) && !c.mute), run: doDetach },
+      '-',
+      { label: '● Registra la voce', run: () => REC.on ? stopRec() : startRec() },
+      { label: '♫ Musica', run: () => { toggleSide(true); setSideTab('lib'); } },
+      '-',
+      { label: '＋ Nuova traccia audio', run: () => $('#bAddA').click() }]],
+    ['Testo', [
+      { label: 'T Titolo', run: () => addTextPreset('title') },
+      { label: 'Tutti gli stili di testo', run: () => { toggleSide(true); setSideTab('txt'); } },
+      { label: '✎ Modifica il testo…', disabled: !(c && c.type === 'text'), run: () => floatSec('testo', 'Testo', true) },
+      '-',
+      { label: 'CC Sottotitoli automatici…', run: subsDialog },
+      { label: 'Correggi i sottotitoli…', run: subsEditor },
+      '-',
+      { label: '★ Il tuo kit (lower third, logo, sigla)…', run: kitQuick },
+      { label: 'Modifica il kit…', run: kitEditor }]],
+    ['Progetto', [
+      { label: '⚙ Impostazioni del progetto…', run: projSettingsDlg },
+      { label: '▭ Misure personalizzate…', run: () => customProjectDlg(false) },
+      { label: '▣ Formato della tela', sub: fmts },
+      '-',
+      { label: '＋ Nuova traccia video', run: () => $('#bAddV').click() },
+      { label: '＋ Nuova traccia audio', run: () => $('#bAddA').click() },
+      { label: 'ⓘ Riepilogo', run: () => { S.sel = null; renderAll(); floatSec('info', 'Riepilogo'); } }]],
+    ['Vista', [
+      { label: '☰ Pannello libreria', on: !document.body.classList.contains('noside') && $('#side').offsetWidth > 0, run: () => toggleSide() },
+      { label: '⊞ Guide e area sicura', on: !!S.guides, run: () => $('#bGuides').click() },
+      { label: '🧲 Calamita', on: !!S.snap, run: () => $('#bSnap').click() },
+      '-',
+      { label: 'Ingrandisci la timeline', key: '+', run: () => setZoom(S.pps * 1.5) },
+      { label: 'Riduci la timeline', key: '−', run: () => setZoom(S.pps / 1.5) },
+      { label: 'Adatta la timeline al video', run: () => { const w = SC.clientWidth - hwPx() - 40; setZoom(w / Math.max(5, projDur())); } },
+      '-',
+      { label: '⛶ Anteprima a schermo intero', run: () => $('#bFull').click() }]],
+    ['Aiuto', [
+      { label: '✦ Novità di questa versione', run: () => $('#bNews').click() },
+      { label: '⌨ Scorciatoie da tastiera', run: () => { S.sel = null; renderAll(); floatSec('keys', 'Scorciatoie da tastiera'); } }]],
+  ];
+}
+const MB = h('nav', { id: 'menubar', role: 'menubar' });
+let mbOpen = null;
+function mbShow(name, btn) {
+  const def = menuDefs().find(m => m[0] === name); if (!def) return;
+  MB.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn)); mbOpen = name;
+  const r = btn.getBoundingClientRect(); openCtx(r.left, r.bottom + 2, def[1]);
+  const m = $('#ctxMenu'); if (m) { m.classList.add('mbm'); new MutationObserver((_, o) => { if (!document.body.contains(m)) { o.disconnect(); if (mbOpen === name) { mbOpen = null; MB.querySelectorAll('button').forEach(b => b.classList.remove('on')); } } }).observe(document.body, { childList: true }); }
+}
+['File', 'Modifica', 'Clip', 'Video', 'Audio', 'Testo', 'Progetto', 'Vista', 'Aiuto'].forEach(n => {
+  const b = h('button', { role: 'menuitem' }, n);
+  b.addEventListener('pointerdown', e => { e.stopPropagation(); if (mbOpen === n) { closeCtx(); return; } mbShow(n, b); });
+  b.addEventListener('pointerenter', () => { if (mbOpen && mbOpen !== n) mbShow(n, b); });
+  MB.append(b);
+});
+$('#app').prepend(MB);
+// Ctrl+E esporta, I importa
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea,select')) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') { e.preventDefault(); exportDialog(); }
+});
 
 </script>
 </body>
