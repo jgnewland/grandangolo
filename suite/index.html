@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NEWLAND STUDIO SUITE — NWLcut e NWLtono</title>
-<meta name="description" content="Le app creative di Newland Studio: NWLcut per il montaggio video e NWLtono per il montaggio audio. Su iPhone, Android e computer.">
+<title>NEWLAND STUDIO SUITE — NWLcut, NWLtono, NWLlive, NWLradio</title>
+<meta name="description" content="Le app creative di Newland Studio per chi fa informazione: NWLcut per il montaggio video, NWLtono per l'audio, NWLlive per la regia in diretta, NWLradio per la radio. Per Windows, Mac, iPhone e Android.">
 <meta name="theme-color" content="#040922">
 <link rel="icon" href="assets/newland-64.png">
 <link rel="apple-touch-icon" href="assets/newland-180.png">
 <meta property="og:title" content="NEWLAND STUDIO SUITE">
-<meta property="og:description" content="NWLcut e NWLtono: montaggio video e audio, dal telefono al computer.">
+<meta property="og:description" content="Montaggio video e audio, regia in diretta e radio: quattro programmi, un solo modo di lavorare.">
 <meta property="og:image" content="assets/newland-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +64,7 @@ nav .btn{padding:10px 18px;font-size:14px}
 .t2{width:250px;height:250px;left:36%;top:20px;z-index:2;animation:bob 8s ease-in-out infinite .6s}
 .t3{width:200px;height:200px;left:62%;top:200px;transform:rotate(9deg);animation:bob 7.5s ease-in-out infinite 1.2s}
 .t4{width:150px;height:150px;left:34%;top:290px;z-index:3;transform:rotate(7deg);animation:bob 6.5s ease-in-out infinite .3s}
+.t5{width:140px;height:140px;left:2%;top:-4px;z-index:1;transform:rotate(-12deg);animation:bob 7.2s ease-in-out infinite .9s}
 @keyframes bob{50%{translate:0 -14px}}
 .glow{position:absolute;left:30%;top:60%;width:300px;height:120px;background:radial-gradient(ellipse,rgba(180,251,11,.35),transparent 70%);filter:blur(20px)}
 /* sezioni */
@@ -136,19 +137,110 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 @media (max-width:1100px){.apps{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
   .hero{padding:46px 0 30px}.hero .grid{grid-template-columns:1fr}.show{height:300px;order:-1}
-  .t1{width:140px;height:140px;left:2%;top:90px}.t2{width:170px;height:170px;left:30%;top:10px}.t3{width:136px;height:136px;left:64%;top:120px}.t4{width:96px;height:96px;left:38%;top:190px}
+  .t1{width:140px;height:140px;left:2%;top:90px}.t2{width:170px;height:170px;left:30%;top:10px}.t3{width:136px;height:136px;left:64%;top:120px}.t4{width:96px;height:96px;left:38%;top:190px}.t5{width:92px;height:92px;left:4%;top:0}
   .apps,.pack{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}
   nav .links{display:none}.pack{padding:28px}section{padding:60px 0}
 }
 @media (max-width:520px){.feat{grid-template-columns:1fr}.app{padding:22px}.app h3{font-size:25px}.app .top img{width:70px;height:70px}.brand span{font-size:13px}.btn{padding:13px 20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* comparsa allo scorrimento */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* vetrina animata */
+.vt{padding-top:40px}
+.vtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.vtabs button{all:unset;cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:10px 18px 12px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:700;font-family:Archivo,sans-serif;color:var(--muted);transition:background .2s,color .2s}
+.vtabs button img{width:30px;height:30px;border-radius:8px}
+.vtabs button.on{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+.vtabs button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--lime)}
+.vtabs button.on i{animation:fillbar var(--dur,7s) linear forwards}
+@keyframes fillbar{to{width:100%}}
+.screen{border-radius:20px;overflow:hidden;background:#05081a;border:1px solid rgba(255,255,255,.14);box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04),0 0 120px rgba(29,59,255,.18)}
+.screen .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0b1030;border-bottom:1px solid var(--line)}
+.screen .bar span{width:11px;height:11px;border-radius:50%;background:#2a3263}.screen .bar span:nth-child(1){background:#ff5f57}.screen .bar span:nth-child(2){background:#febc2e}.screen .bar span:nth-child(3){background:#28c840}
+.screen .bar b{margin-left:10px;font-size:13px;color:var(--muted);font-weight:600}
+.stage{position:relative;aspect-ratio:16/9}
+.sc{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .7s,transform 1.2s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.sc.on{opacity:1;transform:none}
+.sc>img{width:100%;height:100%;display:block}
+.ov{position:absolute}
+.ov.fill{background:#050a24}
+.film{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#ff9a6b 0,#ffcf8a 45%,#2a6fb0 46%,#0f3a6b 100%)}
+.sc.on .film{animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+.film .sun{position:absolute;left:58%;top:22%;width:14%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6d0,#ffd27a 60%,transparent 70%)}
+.film .hill{position:absolute;bottom:54%;border-radius:50% 50% 0 0;background:#3a3150}
+.film .h1{left:-10%;width:60%;height:22%}.film .h2{left:40%;width:80%;height:16%;background:#4a3a5c}
+.film .boat{position:absolute;left:10%;top:52%;width:14%;height:5%;background:#1b1f33;border-radius:0 0 40% 40%}
+.sc.on .film .boat{animation:boat 7s linear forwards}
+@keyframes boat{to{left:44%}}
+.film .l3{position:absolute;left:5%;bottom:10%;background:rgba(4,9,34,.85);border-left:4px solid var(--lime);padding:2.2% 3%;transform:translateX(-120%);opacity:0}
+.sc.on .film .l3{animation:l3 7s ease forwards}
+@keyframes l3{12%{transform:translateX(-120%);opacity:0}20%,100%{transform:none;opacity:1}}
+.film .l3 b{display:block;font:800 clamp(10px,1.6vw,20px) Archivo,sans-serif}.film .l3 small{font:700 clamp(7px,.8vw,11px) Archivo,sans-serif;letter-spacing:.14em;color:var(--lime)}
+.clip{position:absolute;height:20%;border-radius:4px;font:600 clamp(6px,.75vw,11px) Inter,sans-serif;color:#061000;padding:0 6px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;transform-origin:left;transform:scaleX(0)}
+.sc.on .clip{animation:grow .6s cubic-bezier(.2,.7,.2,1) forwards}
+.sc.on .clip:nth-of-type(2){animation-delay:.12s}.sc.on .clip:nth-of-type(3){animation-delay:.24s}.sc.on .clip:nth-of-type(4){animation-delay:.36s}.sc.on .clip:nth-of-type(5){animation-delay:.48s}.sc.on .clip:nth-of-type(6){animation-delay:.6s}.sc.on .clip:nth-of-type(7){animation-delay:.72s}.sc.on .clip:nth-of-type(8){animation-delay:.84s}.sc.on .clip:nth-of-type(9){animation-delay:.96s}.sc.on .clip:nth-of-type(10){animation-delay:1.08s}
+@keyframes grow{to{transform:scaleX(1)}}
+.c-ti{background:#c9a6ff}.c-vi{background:var(--lime)}.c-vo{background:#40d6ff}.c-mu{background:#ff9f1c}.c-to{background:#40d6ff}.c-os{background:#7cf3c4}.c-fx{background:#ff6b8a}
+.clip.wv{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,transparent 2px 5px);background-size:100% 46%;background-repeat:repeat-x;background-position:0 70%}
+.trk{position:absolute;left:0;width:100%;height:22%;border-top:1px solid rgba(255,255,255,.06)}
+.trk span{position:absolute;left:1%;top:30%;font:600 clamp(7px,.8vw,12px) Inter,sans-serif;color:#dfe5ff;background:#111c4a;padding:3px 9px;border-radius:6px}
+.ph{position:absolute;left:var(--l);width:2px;background:#ff3b5c;box-shadow:0 0 10px #ff3b5c}
+.sc.on .ph{animation:ph 7s linear forwards}
+@keyframes ph{to{left:var(--r)}}
+.pulse{position:absolute;inset:0;border-radius:3px;animation:pl 1.4s ease-out infinite}
+.pulse.r{box-shadow:0 0 0 0 rgba(255,59,92,.8)}.pulse.o{border-radius:10px;box-shadow:0 0 0 0 rgba(255,159,28,.8)}
+@keyframes pl{to{box-shadow:0 0 0 14px rgba(255,59,92,0)}}
+.tick{overflow:hidden;background:#0a0d1d;display:flex;align-items:center}
+.tick div{display:flex;gap:2.4em;white-space:nowrap;font:700 clamp(6px,.82vw,12px) Inter,sans-serif;color:#fff;animation:tk 22s linear infinite}
+.tick span::after{content:"•";margin-left:2.4em;opacity:.7}
+@keyframes tk{to{transform:translateX(-50%)}}
+.sweep{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 45%,transparent 60%);background-size:250% 100%;animation:sw 5s ease-in-out infinite}
+@keyframes sw{from{background-position:120% 0}to{background-position:-120% 0}}
+.pip .cam{position:absolute;inset:0;border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#4a6fa8,#1c2e52);border:2px solid #fff;opacity:0;transform:scale(.6)}
+.sc.on .pip .cam{animation:pop .6s 1.2s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.pip .cam svg{width:100%;height:100%;display:block}
+.pip .cam b{position:absolute;left:4%;top:6%;font:800 clamp(5px,.55vw,9px) Archivo,sans-serif;background:#ff3b5c;color:#fff;padding:1px 4px;border-radius:2px;letter-spacing:.08em}
+.vu{display:flex;align-items:flex-end;background:#0a0d1d;border-radius:2px;overflow:hidden}
+.vu i{display:block;width:100%;height:60%;background:linear-gradient(0deg,#28c840 0,#28c840 65%,#febc2e 80%,#ff3b5c 100%);background-size:100% 120%;background-position:bottom;animation:vu .9s ease-in-out infinite alternate}
+@keyframes vu{0%{height:35%}30%{height:78%}55%{height:50%}80%{height:92%}100%{height:62%}}
+.prog{overflow:hidden}.prog i{position:absolute;left:0;top:0;bottom:0;width:2px;background:#ff9f1c;box-shadow:0 0 8px #ff9f1c;animation:pr 9s linear infinite}
+@keyframes pr{to{left:100%}}
+/* per chi */
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,calc((100% - 60px)/4));gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.pp{scroll-snap-align:start;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,var(--b),#070c26 78%);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.pp:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.24)}
+.pp svg{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--a) 30%,transparent),transparent 65%)}
+.pp .tx{padding:4px 22px 24px}
+.pp .role{font:700 12px Archivo,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--a)}
+.pp h3{font-size:22px;font-weight:800;margin:8px 0}.pp p{margin:0 0 16px;color:#c4ccec;font-size:15px}
+.pp .tg{display:inline-flex;align-items:center;gap:8px;font:700 13.5px Archivo,sans-serif;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:6px 12px 6px 6px;border-radius:999px}
+.pp .tg img{width:22px;height:22px;border-radius:6px}
+.cnav{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.cb{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.cb:hover{background:rgba(255,255,255,.14)}
+.waves path{animation:wv 1.6s ease-out infinite;opacity:0}.waves path:nth-child(2){animation-delay:.25s}.waves path:nth-child(3){animation-delay:.5s}
+@keyframes wv{30%{opacity:1}100%{opacity:0}}
+.onair{animation:blink 1.8s steps(2) infinite}@keyframes blink{50%{opacity:.25}}
+.bars rect{transform-box:fill-box;transform-origin:bottom;animation:eq .7s ease-in-out infinite alternate}.bars rect:nth-child(2){animation-delay:-.3s}
+.eq rect{transform-box:fill-box;transform-origin:bottom;animation:eq .8s ease-in-out infinite alternate}
+.eq rect:nth-child(2n){animation-delay:-.25s}.eq rect:nth-child(3n){animation-delay:-.5s}.eq rect:nth-child(4n){animation-delay:-.65s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.sub{transform-box:fill-box;transform-origin:left;animation:sub 3s ease-in-out infinite}@keyframes sub{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
+.rec{animation:blink 1.2s steps(2) infinite}
+.live{animation:lv 2.4s ease-in-out infinite}@keyframes lv{50%{opacity:.7}}
+@media (max-width:900px){.cards{grid-auto-columns:78%}.vtabs button{padding:8px 12px 10px 8px;font-size:14px}.vtabs button img{width:24px;height:24px}}
 #mac.flash{outline:2px solid var(--lime,#c6ff3a);outline-offset:10px;border-radius:14px;transition:outline-color .4s}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#"><img src="assets/newland-64.png" alt="Newland"><span>NEWLAND<small>STUDIO SUITE</small></span></a>
-  <div class="links"><a href="#app">App</a><a href="#installa">Come si installa</a><a href="#pacchetto">Pacchetto</a></div>
+  <div class="links"><a href="#vetrina">Guardale</a><a href="#perchi">Per chi</a><a href="#app">App</a><a href="#installa">Come si installa</a><a href="#pacchetto">Pacchetto</a></div>
   <a class="btn pri" href="#app" id="navCta">Inizia</a>
 </div></nav>
 
@@ -167,9 +259,119 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="tile t2"><img src="assets/newland-512.png" alt=""></div>
       <div class="tile t3"><img src="assets/cut-512.png" alt=""></div>
       <div class="tile t4"><img src="assets/live-512.png" alt=""></div>
+      <div class="tile t5"><img src="assets/radio-512.png" alt=""></div>
     </div>
   </div>
 </header>
+
+<!-- VETRINA ANIMATA -->
+<section id="vetrina" class="vt"><div class="wrap">
+  <div class="sh rv"><div><span class="eyebrow">Guardale al lavoro</span><h2>Quattro programmi.<br>Un solo modo di lavorare.</h2></div><p>Stessa grafica, stessi comandi, stessi file. Passi dal montaggio alla diretta senza imparare tutto da capo.</p></div>
+  <div class="vtabs rv" role="tablist">
+    <button data-k="cut" class="on"><img src="assets/cut-64.png" alt="">NWLcut<i></i></button>
+    <button data-k="tono"><img src="assets/tono-64.png" alt="">NWLtono<i></i></button>
+    <button data-k="live"><img src="assets/live-64.png" alt="">NWLlive<i></i></button>
+    <button data-k="radio"><img src="assets/radio-64.png" alt="">NWLradio<i></i></button>
+  </div>
+  <div class="screen rv">
+    <div class="bar"><span></span><span></span><span></span><b id="vtName">NWLcut · montaggio video</b></div>
+    <div class="stage">
+      <!-- NWLcut -->
+      <div class="sc on" data-k="cut"><img src="assets/shot-cut.jpg" alt="NWLcut, il programma di montaggio video" loading="lazy">
+        <div class="ov" style="left:24.45%;top:5.25%;width:49.1%;height:49.2%;overflow:hidden"><div class="film"><div class="sun"></div><div class="hill h1"></div><div class="hill h2"></div><div class="boat"></div>
+          <div class="l3"><b>Il porto all'alba</b><small>SERVIZIO · 1'40"</small></div></div></div>
+        <div class="ov" style="left:8.75%;top:66.3%;width:91.25%;height:27.2%">
+          <div class="clip c-ti" style="left:6%;width:22%;top:0">Titolo</div><div class="clip c-ti" style="left:52%;width:18%;top:0">Sottopancia</div>
+          <div class="clip c-vi" style="left:0;width:30%;top:25.5%">Intervista.mp4</div><div class="clip c-vi" style="left:30.4%;width:26%;top:25.5%">Porto.mp4</div><div class="clip c-vi" style="left:56.8%;width:30%;top:25.5%">Mercato.mp4</div>
+          <div class="clip c-vo wv" style="left:2%;width:62%;top:51%">Voce</div>
+          <div class="clip c-mu wv" style="left:0;width:88%;top:76.5%">Musica</div>
+        </div>
+        <div class="ph" style="--l:8.75%;--r:96%;top:63.5%;height:31%"></div>
+      </div>
+      <!-- NWLtono -->
+      <div class="sc" data-k="tono"><img src="assets/shot-tono.jpg" alt="NWLtono, il programma di montaggio audio" loading="lazy">
+        <div class="ov fill" style="left:13.45%;top:10.9%;width:86.55%;height:65.7%">
+          <div class="trk" style="top:2%"><span>Voce</span></div><div class="trk" style="top:26%"><span>Ospite</span></div><div class="trk" style="top:50%"><span>Musica</span></div><div class="trk" style="top:74%"><span>Effetti</span></div>
+          <div class="clip c-to wv" style="left:16%;width:38%;top:3%;height:20%">Introduzione.wav</div><div class="clip c-to wv" style="left:58%;width:34%;top:3%;height:20%">Chiusura.wav</div>
+          <div class="clip c-os wv" style="left:40%;width:30%;top:27%;height:20%">Telefonata.mp3</div>
+          <div class="clip c-mu wv" style="left:16%;width:80%;top:51%;height:20%">Sottofondo.mp3</div>
+          <div class="clip c-fx" style="left:16%;width:7%;top:75%;height:20%">Sigla</div><div class="clip c-fx" style="left:86%;width:8%;top:75%;height:20%">Stacco</div>
+        </div>
+        <div class="ph" style="--l:25.9%;--r:96%;top:9%;height:68%"></div>
+      </div>
+      <!-- NWLlive -->
+      <div class="sc" data-k="live"><img src="assets/shot-live.jpg" alt="NWLlive, la regia video in diretta" loading="lazy">
+        <div class="ov" style="left:55%;top:11.2%;width:4.6%;height:2.2%"><div class="pulse r"></div></div>
+        <div class="ov tick" style="left:57.1%;top:52.5%;width:42.4%;height:2.5%"><div><span>Domani allerta gialla per vento in tutta la provincia</span><span>Riapre al traffico il viadotto dopo i lavori</span><span>Il consiglio comunale si riunisce alle 18</span><span>Stagione teatrale: presentato il cartellone</span><span>Domani allerta gialla per vento in tutta la provincia</span><span>Riapre al traffico il viadotto dopo i lavori</span><span>Il consiglio comunale si riunisce alle 18</span><span>Stagione teatrale: presentato il cartellone</span></div></div>
+        <div class="ov sweep" style="left:53.6%;top:7.2%;width:45.9%;height:49.7%"></div>
+        <div class="ov pip" style="left:82%;top:15.6%;width:14.2%;height:14.4%"><div class="cam"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice"><rect width="160" height="90" fill="#6b8fc4"/><rect y="56" width="160" height="34" fill="#3d5a3a"/><path d="M50 90c0-22 13-34 30-34s30 12 30 34z" fill="#c0392b"/><rect x="74" y="44" width="12" height="14" rx="4" fill="#d9a07a"/><ellipse cx="80" cy="36" rx="14" ry="16" fill="#d9a07a"/><path d="M66 32c2-18 26-18 28 0-8-6-20-6-28 0z" fill="#2a1a12"/></svg><b>COLLEGAMENTO</b></div></div>
+      </div>
+      <!-- NWLradio -->
+      <div class="sc" data-k="radio"><img src="assets/shot-radio.jpg" alt="NWLradio, la regia radio" loading="lazy">
+        <div class="ov" style="left:30.3%;top:1.6%;width:7.3%;height:3.7%"><div class="pulse o"></div></div>
+        <div class="ov vu" style="left:3.2%;top:71.6%;width:0.7%;height:11.8%"><i></i></div>
+        <div class="ov vu" style="left:9.3%;top:71.6%;width:0.7%;height:11.8%"><i style="animation-delay:-.4s"></i></div>
+        <div class="ov vu" style="left:39.6%;top:68.8%;width:0.6%;height:12%"><i style="animation-delay:-.2s"></i></div>
+        <div class="ov vu" style="left:40.6%;top:68.8%;width:0.6%;height:12%"><i style="animation-delay:-.7s"></i></div>
+        <div class="ov prog" style="left:2.1%;top:15.6%;width:17.2%;height:3.4%"><i></i></div>
+        <div class="ov prog" style="left:21%;top:15.6%;width:17.2%;height:3.4%"><i style="animation-delay:-3s"></i></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PER CHI -->
+<section id="perchi" class="pc"><div class="wrap">
+  <div class="sh rv"><div><span class="eyebrow">Per chi racconta storie</span><h2>Pensata per chi fa<br>informazione ogni giorno.</h2></div><p>Giornalisti, reporter, social media manager, speaker, redazioni e studi radio: ognuno trova il suo programma, e tutti lavorano sugli stessi file.</p></div>
+  <div class="cards">
+    <article class="pp rv" style="--a:#40d6ff;--b:#13306e">
+      <svg viewBox="0 0 300 320" aria-hidden="true"><g opacity=".35" fill="#0a1a46"><rect x="10" y="150" width="40" height="170"/><rect x="55" y="110" width="34" height="210"/><rect x="215" y="130" width="38" height="190"/><rect x="258" y="170" width="36" height="150"/></g>
+        <path d="M58 320c0-70 38-112 92-112s92 42 92 112z" fill="#2a8fd6"/><path d="M118 214l32 40 32-40" fill="#eef1ff"/><rect x="137" y="168" width="26" height="32" rx="10" fill="#e8b48f"/>
+        <path d="M104 132c-6-58 98-62 92 0 0 30-4 60-10 70l-16-40-50 0-16 40c-6-10-2-46 0-70z" fill="#3b2216"/><ellipse cx="150" cy="126" rx="38" ry="44" fill="#e8b48f"/><path d="M110 118c4-40 76-44 80 0-20-16-60-18-80 0z" fill="#3b2216"/>
+        <circle cx="136" cy="128" r="3.4" fill="#1b1b2b"/><circle cx="164" cy="128" r="3.4" fill="#1b1b2b"/><path d="M140 148q10 8 20 0" stroke="#9a4b3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M232 250c-12-12-30-20-44-18" stroke="#2a8fd6" stroke-width="22" stroke-linecap="round" fill="none"/><circle cx="190" cy="232" r="12" fill="#e8b48f"/><rect x="186" y="186" width="9" height="46" rx="4" fill="#1b1f33"/><rect x="180" y="200" width="21" height="13" rx="3" fill="#b4fb0b"/><circle cx="190" cy="180" r="15" fill="#2b2f45"/>
+        <g class="waves" stroke="#40d6ff" stroke-width="4" fill="none" stroke-linecap="round"><path d="M214 168a30 30 0 0 1 0 24"/><path d="M226 158a46 46 0 0 1 0 44"/><path d="M238 148a62 62 0 0 1 0 64"/></g></svg>
+      <div class="tx"><span class="role">La giornalista</span><h3>Gira, monta e pubblica dal telefono.</h3><p>Il servizio è pronto prima di rientrare in redazione: tagli, titoli e sottotitoli direttamente sul posto.</p><div class="tg"><img src="assets/cut-64.png" alt="">NWLcut</div></div>
+    </article>
+    <article class="pp rv" style="--a:#ff9f1c;--b:#3d2410">
+      <svg viewBox="0 0 300 320" aria-hidden="true"><rect x="196" y="26" width="84" height="34" rx="8" fill="#2a0f12"/><text x="238" y="49" text-anchor="middle" class="onair" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="#ff3b5c">ON AIR</text>
+        <path d="M58 320c0-70 38-112 92-112s92 42 92 112z" fill="#2c2f4a"/><rect x="137" y="168" width="26" height="32" rx="10" fill="#a86b4a"/><ellipse cx="150" cy="126" rx="38" ry="44" fill="#a86b4a"/>
+        <path d="M112 116c0-36 76-40 76 0-14-12-60-14-76 0z" fill="#1a1110"/><path d="M116 140c4 34 64 34 68 0-6 20-62 20-68 0z" fill="#1a1110"/><path d="M140 152q10 6 20 0" stroke="#5a2e22" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="136" cy="126" r="3.4" fill="#1b1b2b"/><circle cx="164" cy="126" r="3.4" fill="#1b1b2b"/>
+        <path d="M104 130c-4-62 96-62 92 0" stroke="#ff9f1c" stroke-width="9" fill="none"/><rect x="96" y="114" width="18" height="34" rx="8" fill="#ff9f1c"/><rect x="186" y="114" width="18" height="34" rx="8" fill="#ff9f1c"/>
+        <path d="M270 320l-30-90-60 4" stroke="#55597a" stroke-width="7" fill="none" stroke-linecap="round"/><g transform="rotate(-18 169 236)"><rect x="152" y="206" width="34" height="56" rx="17" fill="#8a8fb0"/><path d="M156 222h26M156 230h26M156 238h26M156 246h26" stroke="#55597a" stroke-width="3"/></g>
+        <g class="bars" fill="#ff9f1c"><rect x="24" y="250" width="10" height="60" rx="3"/><rect x="40" y="250" width="10" height="60" rx="3"/></g></svg>
+      <div class="tx"><span class="role">Lo speaker</span><h3>Tutta la radio in una finestra.</h3><p>Microfoni, playlist con dissolvenza, jingle e ospiti al telefono. Un clic e sei in onda.</p><div class="tg"><img src="assets/radio-64.png" alt="">NWLradio</div></div>
+    </article>
+    <article class="pp rv" style="--a:#b4fb0b;--b:#1e3311">
+      <svg viewBox="0 0 300 320" aria-hidden="true"><path d="M58 320c0-70 38-112 92-112s92 42 92 112z" fill="#6c4bd8"/><rect x="137" y="168" width="26" height="32" rx="10" fill="#f1c7a5"/>
+        <circle cx="150" cy="70" r="20" fill="#7a3b1e"/><ellipse cx="150" cy="126" rx="38" ry="44" fill="#f1c7a5"/><path d="M110 120c2-44 78-46 80 0-22-20-58-20-80 0z" fill="#7a3b1e"/>
+        <g fill="none" stroke="#1b1b2b" stroke-width="3"><circle cx="135" cy="128" r="10"/><circle cx="165" cy="128" r="10"/><path d="M145 128h10"/></g><path d="M140 150q10 7 20 0" stroke="#b05a45" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="178" y="170" width="70" height="124" rx="12" fill="#11152b" stroke="#b4fb0b" stroke-width="3"/><rect x="185" y="180" width="56" height="84" rx="4" fill="#1d3bff"/><circle cx="213" cy="214" r="13" fill="#ffd76a"/>
+        <rect class="sub" x="188" y="244" width="50" height="10" rx="3" fill="#000" opacity=".75"/><circle class="rec" cx="232" cy="188" r="4.5" fill="#ff3b5c"/>
+        <circle cx="176" cy="262" r="13" fill="#f1c7a5"/></svg>
+      <div class="tx"><span class="role">Il social media manager</span><h3>Verticale, sottotitolato, pronto.</h3><p>Formato 9:16, sottotitoli automatici e titoli animati: dal montaggio al post in pochi minuti.</p><div class="tg"><img src="assets/cut-64.png" alt="">NWLcut</div></div>
+    </article>
+    <article class="pp rv" style="--a:#ff3b5c;--b:#3a1020">
+      <svg viewBox="0 0 300 320" aria-hidden="true"><rect x="20" y="30" width="260" height="140" rx="10" fill="#0c0f24" stroke="#2a2f55" stroke-width="3"/>
+        <rect x="32" y="42" width="115" height="56" rx="4" fill="#1d3bff" opacity=".7"/><rect x="153" y="42" width="115" height="56" rx="4" fill="#ff3b5c" class="live"/><rect x="32" y="104" width="115" height="56" rx="4" fill="#13306e"/><rect x="153" y="104" width="115" height="56" rx="4" fill="#1e3311"/>
+        <text x="210" y="75" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#fff">IN ONDA</text>
+        <path d="M48 320c0-52 42-84 102-84s102 32 102 84z" fill="#1b2340"/><ellipse cx="118" cy="214" rx="7" ry="10" fill="#d9a07a"/><ellipse cx="182" cy="214" rx="7" ry="10" fill="#d9a07a"/><circle cx="150" cy="208" r="32" fill="#3b2216"/>
+        <path d="M116 206c0-44 68-44 68 0" stroke="#b4fb0b" stroke-width="6" fill="none"/><rect x="108" y="200" width="12" height="22" rx="5" fill="#b4fb0b"/><rect x="180" y="200" width="12" height="22" rx="5" fill="#b4fb0b"/></svg>
+      <div class="tx"><span class="role">La redazione</span><h3>Il tuo telegiornale, in diretta.</h3><p>Studio virtuale, inviati collegati dal telefono, sottopancia e notizie che scorrono. In onda su YouTube e Facebook.</p><div class="tg"><img src="assets/live-64.png" alt="">NWLlive</div></div>
+    </article>
+    <article class="pp rv" style="--a:#40d6ff;--b:#0f2a3a">
+      <svg viewBox="0 0 300 320" aria-hidden="true"><path d="M58 320c0-70 38-112 92-112s92 42 92 112z" fill="#1e8a7a"/><rect x="137" y="168" width="26" height="32" rx="10" fill="#c98e6a"/>
+        <g fill="#2a1a12"><circle cx="118" cy="96" r="18"/><circle cx="140" cy="82" r="20"/><circle cx="164" cy="84" r="20"/><circle cx="184" cy="100" r="17"/><circle cx="112" cy="118" r="14"/><circle cx="190" cy="120" r="14"/></g>
+        <ellipse cx="150" cy="130" rx="36" ry="42" fill="#c98e6a"/><circle cx="137" cy="130" r="3.4" fill="#1b1b2b"/><circle cx="163" cy="130" r="3.4" fill="#1b1b2b"/><path d="M140 150q10 8 20 0" stroke="#8a4632" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M70 320l20-70h120l20 70z" fill="#0d1230"/><rect x="88" y="238" width="124" height="16" rx="3" fill="#1a2660"/>
+        <g class="eq" fill="#40d6ff"><rect x="98" y="270" width="8" height="30" rx="2"/><rect x="112" y="270" width="8" height="30" rx="2"/><rect x="126" y="270" width="8" height="30" rx="2"/><rect x="140" y="270" width="8" height="30" rx="2"/><rect x="154" y="270" width="8" height="30" rx="2"/><rect x="168" y="270" width="8" height="30" rx="2"/><rect x="182" y="270" width="8" height="30" rx="2"/><rect x="196" y="270" width="8" height="30" rx="2"/></g></svg>
+      <div class="tx"><span class="role">Il podcaster</span><h3>Voce, musica, ospiti. Fatto.</h3><p>Monti le puntate a più tracce: la musica si abbassa da sola quando parli. Esporti in MP3.</p><div class="tg"><img src="assets/tono-64.png" alt="">NWLtono</div></div>
+    </article>
+  </div>
+  <div class="cnav"><button class="cb" data-d="-1" aria-label="Indietro">‹</button><button class="cb" data-d="1" aria-label="Avanti">›</button></div>
+</div></section>
+
 
 <section id="app"><div class="wrap">
   <div class="sh"><div><span class="eyebrow">Le app</span><h2>Tutto quello che serve<br>per montare e andare in diretta.</h2></div><p>Ogni app si installa da sola, con la sua icona, e si aggiorna in automatico quando esce una versione nuova.</p></div>
@@ -266,7 +468,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   </div>
 </div></section>
 
-<footer><div class="wrap"><div class="brand"><img src="assets/newland-64.png" alt=""><span>NEWLAND<small>STUDIO SUITE</small></span></div><div>© Newland Studio · NWLcut e NWLtono</div></div></footer>
+<footer><div class="wrap"><div class="brand"><img src="assets/newland-64.png" alt=""><span>NEWLAND<small>STUDIO SUITE</small></span></div><div>© Newland Studio · NWLcut · NWLtono · NWLlive · NWLradio</div></div></footer>
 
 <div class="modal" id="mod"><div class="card" id="modC"></div></div>
 
@@ -339,6 +541,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     if (t.innerHTML) document.querySelector('#mac p').after(t);
     if (location.hash === '#mac') setTimeout(goMac, 300);
   }
+
+
+  // comparsa allo scorrimento
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 }) : null;
+  document.querySelectorAll('.rv').forEach(function (el, i) { el.style.transitionDelay = (i % 5) * 70 + 'ms'; io ? io.observe(el) : el.classList.add('in'); });
+  // vetrina: cambia programma da sola, come uno spot
+  var NAMES = { cut: 'NWLcut · montaggio video', tono: 'NWLtono · montaggio audio', live: 'NWLlive · regia in diretta', radio: 'NWLradio · regia radio' };
+  var vb = [].slice.call(document.querySelectorAll('.vtabs button')), vs = document.querySelectorAll('.sc'), vk = 0, vt = null, DUR = 7000;
+  function vshow(i, user) {
+    vk = (i + vb.length) % vb.length; var k = vb[vk].dataset.k;
+    vb.forEach(function (b, j) { b.classList.remove('on'); void b.offsetWidth; if (j === vk) b.classList.add('on'); });
+    vs.forEach(function (s) { s.classList.remove('on'); void s.offsetWidth; s.classList.toggle('on', s.dataset.k === k); });
+    document.getElementById('vtName').textContent = NAMES[k];
+    clearTimeout(vt); vt = setTimeout(function () { vshow(vk + 1); }, user ? DUR * 1.6 : DUR);
+    if (user) vb[vk].style.setProperty('--dur', (DUR * 1.6) + 'ms'); else vb[vk].style.setProperty('--dur', DUR + 'ms');
+  }
+  vb.forEach(function (b, i) { b.onclick = function () { vshow(i, true); }; });
+  vshow(0);
+  // schede «per chi»: frecce
+  var cards = document.querySelector('.cards');
+  document.querySelectorAll('.cb').forEach(function (b) { b.onclick = function () { cards.scrollBy({ left: +b.dataset.d * (cards.querySelector('.pp').offsetWidth + 20), behavior: 'smooth' }); }; });
 
   // schede dei passaggi: si apre quella del dispositivo
   var tabs = document.querySelectorAll('.tabs button'), panes = document.querySelectorAll('.pane');
