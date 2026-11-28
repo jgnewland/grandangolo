@@ -234,6 +234,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .rec{animation:blink 1.2s steps(2) infinite}
 .live{animation:lv 2.4s ease-in-out infinite}@keyframes lv{50%{opacity:.7}}
 @media (max-width:900px){.cards{grid-auto-columns:78%}.vtabs button{padding:8px 12px 10px 8px;font-size:14px}.vtabs button img{width:24px;height:24px}}
+.dlrow{display:flex;flex-wrap:wrap;gap:12px}.dlrow .btn{min-width:150px}
+.dlsub{width:100%;margin-top:12px;font-size:14px;color:var(--muted)}.dlsub a{color:#dfe5ff;text-decoration:underline}
+@media (max-width:900px){.hero .grid>div:first-child{display:flex;flex-direction:column}.hero .eyebrow{order:0}.hero h1{order:1}.hero .cta{order:2;margin-top:22px}.hero p.lead{order:3;margin:22px 0 0}.hero .dev{order:4}.show{height:230px}.t1{top:70px}.t3{top:96px}.t4{top:150px}}
 #mac.flash{outline:2px solid var(--lime,#c6ff3a);outline-offset:10px;border-radius:14px;transition:outline-color .4s}
 </style>
 </head>
@@ -528,10 +531,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   if (dev !== 'pc') { var ln = document.createElement('p'); ln.className = 'note'; ln.style.margin = '12px 0 0'; ln.textContent = 'La regia è pensata per il computer. Gli inviati si collegano dal telefono con il link che ricevono dalla regia.'; document.getElementById('liveActs').after(ln); }
 
   var hc = document.getElementById('heroCta');
-  hc.innerHTML = mac ? '<button class="btn pri" id="hcCut">' + dl + 'Scarica la suite per Mac</button><a class="btn sec" href="cut/" id="hcTono">' + op + 'Prova nel browser</a>' : '<button class="btn pri" id="hcCut">' + dl + 'Installa NWLcut</button><button class="btn cy" id="hcTono">' + dl + 'Installa NWLtono</button>' +
-    (dev === 'pc' ? (/Win/i.test(navigator.platform) || /Windows/i.test(ua) ? '<a class="btn sec" href="Newland-Studio-Suite-Setup.exe" download>Scarica per Windows (.exe)</a>' : /Mac/i.test(navigator.platform) ? '<a class="btn sec" href="#mac">Scarica per Mac</a>' : '<a class="btn sec" href="Newland-Studio-Suite.zip" download>Scarica il pacchetto</a>') : '');
-  document.getElementById('hcCut').onclick = function () { inst('cut'); };
-  if (!mac) document.getElementById('hcTono').onclick = function () { inst('tono'); };
+  var win = dev === 'pc' && !mac;
+  var icW = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>';
+  var icM = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>';
+  var icP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>';
+  var hb = {
+    win: '<a class="btn ' + (win ? 'pri' : 'sec') + '" id="hcWin" href="https://apps.microsoft.com/detail/9P0J5V07BXNZ?hl=it-IT&gl=IT" target="_blank" rel="noopener">' + icW + 'Windows</a>',
+    mac: '<button class="btn ' + (mac ? 'pri' : 'sec') + '" id="hcMac">' + icM + 'Mac</button>',
+    tel: '<button class="btn ' + (dev !== 'pc' ? 'pri' : 'sec') + '" id="hcTel">' + icP + (dev === 'ios' ? 'iPhone' : dev === 'android' ? 'Android' : 'Telefono') + '</button>'
+  };
+  var order = mac ? ['mac', 'win', 'tel'] : dev !== 'pc' ? ['tel', 'win', 'mac'] : ['win', 'mac', 'tel'];
+  hc.innerHTML = '<div class="dlrow">' + order.map(function (k) { return hb[k]; }).join('') + '</div>' +
+    '<div class="dlsub">Gratis · ' + (win ? 'dal Microsoft Store, oppure <a href="Newland-Studio-Suite-Setup.exe" download>l\'installer .exe</a>' : mac ? 'per Mac con chip Apple o Intel' : 'si installa come app dalla pagina, senza store') + '</div>';
+  document.getElementById('hcMac').onclick = goMac;
+  document.getElementById('hcTel').onclick = function () {
+    if (dev !== 'pc') { document.getElementById('app').scrollIntoView({ behavior: 'smooth' }); return; }
+    tab('ios'); document.getElementById('installa').scrollIntoView({ behavior: 'smooth' }); // dal computer: istruzioni per il telefono
+  };
   if (mac) { // chip Apple o Intel: metto per primo il pulsante giusto
     var chip = '';
     try { var gl = document.createElement('canvas').getContext('webgl'), ex = gl && gl.getExtension('WEBGL_debug_renderer_info'); chip = ex ? gl.getParameter(ex.UNMASKED_RENDERER_WEBGL) : ''; } catch (e) {}
