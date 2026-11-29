@@ -1,8 +1,8 @@
 {
- "version": "1.9.0",
+ "version": "1.9.1",
  "date": "2026-11-29",
  "notes": [
-  "NWLcut: nuova «Riduzione del rumore» per l'audio: rumore di fondo, ronzio elettrico, vento, strada e ambiente, con ascolto prima e dopo"
+  "Newland Studio Suite Pro: Migliora video, riduzione del rumore, 4K, kit grafico, sottotitoli e dirette senza limiti, con 14 giorni gratis"
  ],
  "minShell": "1.2.0",
  "setupUrl": "https://edicola.grandangoloregionale.it/suite/Newland-Studio-Suite-Setup.exe",
@@ -10,28 +10,28 @@
  "files": [
   {
    "path": "NWLcut.html",
-   "sha256": "80fa8f8f4b44802090c0316d7d43aa188554b3b3360e97e7378287ca1b1515c4",
-   "size": 662885
+   "sha256": "d7c54734a1617aba27549fc61edfe0d6ae472ae0e0fb524f2b37cf9a6d1726af",
+   "size": 686996
   },
   {
    "path": "NWLlive.html",
-   "sha256": "bbcb417e9a92f0e6370d9423c625be6a312d69465a610edb207c6d106843b771",
-   "size": 174652
+   "sha256": "e20a4c9e8c893e5cf297f93cbb417cb4dba4dda5ce7877731889b6e58e3041ea",
+   "size": 198450
   },
   {
    "path": "NWLradio.html",
-   "sha256": "90bf1cb4a3e1cb53969454a895a5d6cc12a7bf3c0949ecd0995f0801c70ca141",
-   "size": 1076829
+   "sha256": "e3cfa6888e0a9b23102eaeb9fb0327981ffdc18eda8e0445c9310bea43ca8e6e",
+   "size": 1100335
   },
   {
    "path": "NWLtono.html",
-   "sha256": "69d2b997cf8b91a30e0937b15458ee1ec2a1b522178ebb8ee0f5790932af8b9f",
-   "size": 462062
+   "sha256": "990dc254afe172675c595f87e201e6317cc3b8cca47393bc61b86c944428a111",
+   "size": 484739
   },
   {
    "path": "launcher.html",
-   "sha256": "7b058de2e54f569a161ac979727bcc6b027dd80d7e55667469ce1a49dd153b10",
-   "size": 8143
+   "sha256": "f0dbc1aebb9aeae42ed81e96145b807c58c5891aeeefef59d5bde516c24ea20c",
+   "size": 30954
   },
   {
    "path": "logo-grandangolo.png",
@@ -40,7 +40,7 @@
   },
   {
    "path": "versione.json",
-   "sha256": "dbb4526b7ddac5946748db561d6bfc2c08f8e8bb69316bae22cfb1b80cb1817a",
+   "sha256": "b9552290d930622a97bb9986465e0b340a61a910a48d0fffe04c8ec784c03cdb",
    "size": 20
   },
   {

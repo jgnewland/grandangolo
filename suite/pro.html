@@ -4,7 +4,8 @@
 .plan{position:relative;padding:28px 26px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));display:flex;flex-direction:column;gap:12px;scroll-margin-top:30px}
 .plan.best{border-color:var(--lime);box-shadow:0 30px 80px rgba(180,251,11,.12)}.plan.best::before{content:"Il più conveniente";position:absolute;top:-13px;left:24px;background:var(--lime);color:#061000;font:800 12px Archivo;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
 .plan h3{margin:0;font:800 22px Archivo}.plan .pr{font:900 46px/1 Archivo}.plan .pr small{font:600 16px Inter;color:var(--muted)}.plan ul{list-style:none;padding:0;margin:4px 0 10px;display:flex;flex-direction:column;gap:8px;color:#c9d1f2;font-size:15px}.plan li::before{content:"✓";color:var(--lime);font-weight:800;margin-right:10px}.plan .btn{margin-top:auto}
-.ptab{margin:40px 0;padding:26px 18px 16px;border-radius:26px;background:#fff;color:#14183a;box-shadow:0 30px 90px rgba(0,0,0,.35);scroll-margin-top:20px}.pnote{text-align:center;font-size:13.5px;color:#5b6283;margin:10px 0 0}.pnote a{color:#1d3bff;font-weight:700}
+.ptab{margin:40px 0;padding:26px 18px 16px;border-radius:26px;background:#fff;color:#14183a;box-shadow:0 30px 90px rgba(0,0,0,.35);scroll-margin-top:20px}.ok{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:0 6px 14px;border-radius:14px;background:#f2f4ff;font-size:14.5px;line-height:1.45;cursor:pointer}.ok input{width:20px;height:20px;margin-top:1px;accent-color:#1d3bff;flex:none}.ok a{color:#1d3bff;font-weight:700}.gate{position:relative}.lock{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.78);backdrop-filter:blur(2px);font-weight:800;color:#1d3bff;border-radius:16px;cursor:pointer;text-align:center;padding:20px}.gate.on .lock{display:none}.ok.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pnote{text-align:center;font-size:13.5px;color:#5b6283;margin:10px 0 0}.pnote a{color:#1d3bff;font-weight:700}
 body.embed nav,body.embed .eb,body.embed h1,body.embed .lead,body.embed .feat,body.embed table,body.embed .faq,body.embed footer{display:none}body.embed{background:transparent;min-height:0}body.embed .ptab{margin:0;box-shadow:none}body.embed .wrap{padding:0}
 .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0}.feat div{padding:20px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.feat i{font-style:normal;font:800 15px Archivo;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(180,251,11,.12);color:var(--lime);margin-bottom:10px}.feat b{display:block;font-size:17px;margin-bottom:4px}.feat span{color:var(--muted);font-size:14.5px}
 table{width:100%;border-collapse:collapse;margin:20px 0 40px;font-size:15px}th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600}td.y{color:var(--lime);font-weight:800}
@@ -14,8 +15,11 @@ table{width:100%;border-collapse:collapse;margin:20px 0 40px;font-size:15px}th,t
 <nav><img src="assets/newland-clean.png" alt=""><b>NEWLAND STUDIO SUITE</b><span></span><a href="./">← La suite</a></nav>
 <div class="eb">★ Pro</div><h1>Tutto lo studio.<br>Senza limiti.</h1>
 <p class="lead">La suite resta gratuita. Con Pro sblocchi gli strumenti per chi fa informazione ogni giorno. <b>14 giorni di prova gratis</b>, poi annulli quando vuoi.</p>
-<div class="ptab" id="piani"><span id="mensile"></span><span id="annuale"></span><span id="redazione"></span>
- <stripe-pricing-table pricing-table-id="prctbl_1UhCPeDLbw1vXRGNcqR1lSxz" publishable-key="pk_test_51UhCHDDLbw1vXRGNoNfW3zukdl6xxmbNkbnwD6MiTFmuo8SeLNqQhQhZbmrKK1gWR9iSIDHMtGKm99AQl4BjSLPA00Kr5nfWRH"></stripe-pricing-table>
+<div class="ptab" id="piani">
+ <label class="ok"><input type="checkbox" id="accetto"> <span>Ho letto e accetto le <a href="termini.html" target="_blank" rel="noopener">Condizioni generali di abbonamento</a>, compreso il rinnovo automatico, e ho letto l'<a href="privacy.html#pro" target="_blank" rel="noopener">Informativa sulla privacy</a>.</span></label>
+ <div class="gate" id="gate"><span id="mensile"></span><span id="annuale"></span><span id="redazione"></span>
+ <stripe-pricing-table pricing-table-id="prctbl_1UhCu1DLbw1vXRGNSp3o4DKG" publishable-key="pk_live_51UhCHDDLbw1vXRGNYXYpDkV3fgHaHmsjEgomBO6GRLXlHGgRpHhDZWSj2LdMwjMikSipZqNdV2yrJCFbHjT3oqmW00a7tcuknK"></stripe-pricing-table>
+ <div class="lock" id="lock">Spunta la casella qui sopra per scegliere il piano</div></div>
  <p class="pnote">Pro: 4,99 € al mese o 49 € all'anno, 2 computer · Redazione: 19 € al mese o 190 € all'anno, 5 computer · 14 giorni gratis · <a id="portale" href="#" target="_blank" rel="noopener">Gestisci il tuo abbonamento</a></p>
 </div>
 <div class="feat">
@@ -36,13 +40,18 @@ table{width:100%;border-collapse:collapse;margin:20px 0 40px;font-size:15px}th,t
 <details><summary>Come attivo Pro dopo l'acquisto?</summary><p>Alla fine del pagamento vedi il tuo codice (NWL-XXXX-XXXX-XXXX). Nella suite clicca su «★ Passa a Pro», incolla il codice e premi «Attiva».</p></details>
 <details><summary>Posso usarlo su più computer?</summary><p>Il codice vale su 2 computer (5 con Redazione), Windows o Mac. Puoi liberare un computer dalla suite e attivare il codice su un altro.</p></details>
 <details><summary>E se lavoro senza internet?</summary><p>Pro resta attivo fino a 30 giorni senza connessione: la suite si ricollega da sola quando torna la rete.</p></details>
-<details><summary>Come annullo?</summary><p>Quando vuoi, dal link «Gestisci il tuo abbonamento» qui sopra o scrivendo a redazione@grandangoloregionale.it. Pro resta attivo fino alla fine del periodo già pagato; i tuoi progetti restano sempre tuoi.</p></details>
-<details><summary>Ricevo la fattura?</summary><p>Sì: la ricevuta del pagamento arriva per email. Per la fattura con partita IVA scrivi a redazione@grandangoloregionale.it.</p></details>
+<details><summary>Come annullo?</summary><p>Quando vuoi, dal link «Gestisci il tuo abbonamento» qui sopra o scrivendo a terranova.grandangoloagrigento@gmail.com. Pro resta attivo fino alla fine del periodo già pagato; i tuoi progetti restano sempre tuoi.</p></details>
+<details><summary>Ricevo la fattura?</summary><p>Sì: la ricevuta del pagamento arriva per email. Per la fattura con partita IVA scrivi a terranova.grandangoloagrigento@gmail.com.</p></details>
 </div>
-<footer>© Newland Digital LTD · Live · Tech · Development · Newland Studio Suite Pro · pagamenti sicuri con Stripe</footer></div>
+<footer>© Newland Digital LTD · Live · Tech · Development · Newland Studio Suite Pro · pagamenti sicuri con Stripe · <a href="termini.html">Condizioni di abbonamento</a> · <a href="privacy.html">Privacy</a></footer></div>
 <script async src="https://js.stripe.com/v3/pricing-table.js"></script>
 <script src="pro-cfg.js"></script>
 <script>
+const acc = document.getElementById('accetto'), gate = document.getElementById('gate');
+try { acc.checked = localStorage.getItem('nwl-termini') === '2026-11-29'; } catch (e) { }
+const sync = () => { gate.classList.toggle('on', acc.checked); try { acc.checked ? localStorage.setItem('nwl-termini', '2026-11-29') : localStorage.removeItem('nwl-termini'); } catch (e) { } };
+acc.onchange = sync; sync();
+document.getElementById('lock').onclick = () => { const l = acc.closest('.ok'); l.classList.remove('shake'); void l.offsetWidth; l.classList.add('shake'); };
 if (/[?&]embed=1/.test(location.search)) document.body.classList.add('embed');
 const C = window.NWLPRO_CFG || {}, pl = document.getElementById('portale'); if (C.portale) pl.href = C.portale; else pl.remove();
 if (location.hash) setTimeout(() => document.getElementById('piani').scrollIntoView(), 50);

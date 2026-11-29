@@ -2741,6 +2741,9 @@ function download(blob, name) {
 const safeName = s => (s || 'video').replace(/[\\/:*?"<>|]+/g, '').trim() || 'video';
 
 /* ================= stato ================= */
+/* Pro: se il modulo Pro non c'è (versioni interne) tutto è libero */
+const proOk = async (f, l) => !window.NWLPRO || await NWLPRO.require(f, l);
+const isPro = () => !window.NWLPRO || NWLPRO.isPro();
 const FORMATS = { '16:9': [1920, 1080], '9:16': [1080, 1920], '1:1': [1080, 1080], '4:5': [1080, 1350], '4:3': [1440, 1080], '3:4': [1080, 1440] };
 const FMT_NAMES = { '16:9': 'orizzontale', '9:16': 'verticale', '1:1': 'quadrato', '4:5': 'post', '4:3': 'TV classica', '3:4': 'verticale 3:4' };
 /* tela con la forma esatta di un video: usa un formato noto se è quasi uguale, altrimenti ne crea uno su misura */
@@ -3355,7 +3358,7 @@ function drawClip(ctx, c, t, k) {
       bw = ew * f; bh = eh * f; c._b = { w: bw, h: bh };
       const dw = mw * f, dh = mh * f;
       if (el && (c.type !== 'video' || el.readyState >= 2)) {
-        const el1 = c.enh && c.enh.on ? (enhFrame(c, el, t) || el) : el; // migliora video prima del chroma key
+        const el1 = c.enh && c.enh.on && isPro() ? (enhFrame(c, el, t) || el) : el; // migliora video prima del chroma key
         const src0 = c.key && c.key.on && (c.type === 'video' || c.type === 'image') ? (keyFrame(c, el1) || el1) : el1;
         const img = useSW ? (swFx(ctx, src0, dw, dh, c.fx, blur * k * s2) || src0) : src0;
         if (r9) { ctx.save(); ctx.rotate(r9 * Math.PI / 180); }
@@ -5424,6 +5427,9 @@ async function subsDialog() {
   const r = await ask('Sottotitoli automatici', body, [['Annulla', 0], ['Crea i sottotitoli', 1, 'primary']]);
   if (r !== 1) return;
   const opt = { src: $('#sbSrc').value, noMus: $('#sbNoMus').checked, lang: $('#sbLang').value, model: $('#sbModel').value, style: $('#sbStyle').value, replace: $('#sbReplace') ? $('#sbReplace').checked : false };
+  // versione gratuita: fino a 3 minuti di audio
+  const lenSub = opt.src === 'clip' && sel ? sel.dur : projDur();
+  if (lenSub > (window.NWLPRO ? NWLPRO.FREE_SUB_MIN : 999) * 60 && !(await proOk('Sottotitoli senza limiti'))) return;
   try { await autoSubs(opt); }
   catch (e) { console.error(e); try { $('#dlg').close(); } catch { } await ask('Sottotitoli non riusciti', 'Non sono riuscito a completare la trascrizione: ' + (e && e.message || e) + '. Serve la connessione a internet per scaricare il modello la prima volta; con Chrome o Edge aggiornati funziona meglio.'); }
 }
@@ -5803,6 +5809,7 @@ async function generateBrand() {
 
 /* ================= kit: pannelli (computer) ================= */
 async function kitQuick() {
+  if (!(await proOk('Kit grafico'))) return;
   if (P.playing) pause();
   const kit = kitNow(), has = kit.files;
   const add = async (key, at) => { const id = await kitSource(kit, key); if (!id) { toast('Nel kit manca questo file: aggiungilo da «Modifica kit»'); return; } const c = addFromLib(id, undefined, at ?? S.playhead, true); if (c) { S.sel = c.id; commit(); renderAll(); seekPreview(); } };
@@ -5823,6 +5830,7 @@ async function kitQuick() {
 }
 
 async function kitEditor() {
+  if (!(await proOk('Kit grafico'))) return;
   if (P.playing) pause();
   const kit = kitNow(), st = kit.l3;
   const prev = h('canvas', { width: 640, height: 360, class: 'kitprev' });
@@ -6255,6 +6263,7 @@ function nrOpts(st, prof) { return { type: st.type, amt: st.amt / 100, db: 6 + s
 
 async function noiseDialog(c) {
   c = c || selClip();
+  if (c && hasAudio(c) && !(await proOk('Riduzione del rumore'))) return;
   if (!c || !hasAudio(c)) { toast('Seleziona una clip con audio (video o audio)'); return; }
   const s = sources.get(c.src), buf = s && s.audioBuf; if (!buf) { toast('Audio non ancora pronto: riprova tra un attimo'); return; }
   const sr = buf.sampleRate, chs = []; for (let i = 0; i < Math.min(2, buf.numberOfChannels); i++) chs.push(buf.getChannelData(i));
@@ -6544,7 +6553,7 @@ function renderInspector() {
       const e = c.enh && c.enh.on ? c.enh : null;
       INS.append(sec('enh', '✨ Migliora video' + (e ? ' · acceso' : ''),
         h('p', { class: 'hint' }, 'Per filmati vecchi, sgranati, sbiaditi o girati al buio. Scegli il tipo di video: poi puoi regolare a mano.'),
-        h('div', { class: 'enhp' }, ENH_PRESETS.map(([id, nm, tip, v]) => h('button', { class: e && e.preset === id ? 'on' : '', title: tip, onclick: () => { c.enh = ENH_DEF(id); commit(); renderInspector(); requestDraw(); } }, nm)),
+        h('div', { class: 'enhp' }, ENH_PRESETS.map(([id, nm, tip, v]) => h('button', { class: e && e.preset === id ? 'on' : '', title: tip, onclick: async () => { if (!(await proOk('Migliora video'))) return; c.enh = ENH_DEF(id); commit(); renderInspector(); requestDraw(); } }, nm + (isPro() ? '' : ' ★'))),
           e ? h('button', { class: 'ghost', onclick: () => { c.enh.on = false; commit(); renderInspector(); requestDraw(); } }, 'Spegni') : null),
         e ? [rng('Togli grana e rumore', () => Math.round(e.dn * 100), v => { e.dn = v / 100; e.preset = 'mano'; }, 0, 100, 1, '%'),
           rng('Nitidezza', () => Math.round(e.sh * 100), v => { e.sh = v / 100; e.preset = 'mano'; }, 0, 100, 1, '%'),
@@ -6982,7 +6991,7 @@ async function exportDialog() {
   const short = Math.min(proj.w, proj.h);
   const body = h('div', {},
     h('div', { class: 'row2' }, h('label', { style: 'width:110px' }, 'Cosa esporto'), sel('exWhat', [['mp4', 'Video MP4 (consigliato)'], ['wav', 'Solo audio (WAV)'], ['png', 'Fotogramma al cursore (PNG)']], 'mp4')),
-    h('div', { class: 'row2', id: 'exResRow' }, h('label', { style: 'width:110px' }, 'Risoluzione'), sel('exRes', [[1080, `Full HD (${proj.w}×${proj.h})`], [720, `HD (${Math.round(proj.w * 720 / short / 2) * 2}×${Math.round(proj.h * 720 / short / 2) * 2}) — più leggero`]], 1080)),
+    h('div', { class: 'row2', id: 'exResRow' }, h('label', { style: 'width:110px' }, 'Risoluzione'), sel('exRes', [[2160, `4K (${Math.round(proj.w * 2160 / short / 2) * 2}×${Math.round(proj.h * 2160 / short / 2) * 2})${isPro() ? '' : ' ★ Pro'}`], [1080, `Full HD (${proj.w}×${proj.h})`], [720, `HD (${Math.round(proj.w * 720 / short / 2) * 2}×${Math.round(proj.h * 720 / short / 2) * 2}) — più leggero`]], 1080)),
     h('div', { class: 'row2', id: 'exQRow' }, h('label', { style: 'width:110px' }, 'Qualità'), sel('exQ', [['hi', 'Alta (per YouTube e archivio)'], ['mid', 'Media (per i social)'], ['lo', 'Leggera (per WhatsApp)']], 'mid')),
     h('div', { class: 'row2', id: 'exFmtRow' }, h('label', { style: 'width:110px' }, 'Formati'), h('div', { class: 'exfmts' }, Object.keys(FORMATS).map(f => h('label', {}, h('input', { type: 'checkbox', class: 'exFmt', value: f, checked: f === proj.format }), ' ' + f + (f === proj.format ? ' (questo)' : ''))))),
     h('label', { class: 'row2', id: 'exFaceRow' }, h('input', { type: 'checkbox', id: 'exFaces', checked: true }), ' Negli altri formati tieni i volti al centro dell\'inquadratura'),
@@ -6997,6 +7006,9 @@ async function exportDialog() {
     if (what === 'png') return exportPNG();
     if (what === 'wav') { const ui = progUI('Esporto l\'audio'); const b = await renderMix(from, to); ui.set(1); ui.close(); download(wavBlob(b), safeName(proj.name) + '.wav'); return; }
     const fmts = [...document.querySelectorAll('.exFmt:checked')].map(i => i.value);
+    if (what === 'mp4' && res > 1080 && !(await proOk('Esportazione 4K'))) return;
+    if (what === 'mp4' && fmts.length > 1 && !(await proOk('Esportazione 4K', 'Tutti i formati in un colpo'))) return;
+    if (what === 'mp4' && proj.clips.some(c => c.enh && c.enh.on) && !isPro()) toast('«Migliora video» è una funzione Pro: esporto i video originali', 6000);
     if (fast && (fmts.length > 1 || (fmts.length === 1 && fmts[0] !== proj.format))) return await exportFormats(fmts, { res, q, faces: $('#exFaces').checked });
     if (fast) await exportMP4({ res, q, from, to }); else await exportRealtime({ res, q, from, to });
   } catch (e) { console.error(e); try { $('#dlg').close(); } catch { } await ask('Esportazione non riuscita', String(e && e.message || e)); }
@@ -7723,7 +7735,9 @@ function mbShow(name, btn) {
   b.addEventListener('pointerenter', () => { if (mbOpen && mbOpen !== n) mbShow(n, b); });
   MB.append(b);
 });
+MB.append(h('span', { style: 'flex:1' }), h('span', { 'data-nwlpro-badge': '', hidden: '', class: 'nwlpro-badge', style: 'margin-right:4px' }, '★ Pro'));
 $('#app').prepend(MB);
+if (window.NWLPRO) document.querySelectorAll('[data-nwlpro-badge]').forEach(NWLPRO.badge);
 // Ctrl+E esporta, I importa
 addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,textarea,select')) return;

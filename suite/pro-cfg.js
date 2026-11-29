@@ -4,5 +4,5 @@ window.NWLPRO_CFG = {
   mensile: '',
   annuale: '',
   redazione: '',
-  portale: 'https://billing.stripe.com/p/login/test_eVqdR9aMo1EFc798YybfO00'
+  portale: 'https://billing.stripe.com/p/login/eVqdR9aMo1EFc798YybfO00'
 };

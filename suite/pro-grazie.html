@@ -7,12 +7,12 @@ ol{text-align:left;color:#c9d1f2;line-height:1.8}.muted{color:var(--muted)}</sty
 </div><script src="pro-cfg.js"></script><script>
 const sid = new URLSearchParams(location.search).get('session_id'), c = document.getElementById('c'), m = document.getElementById('m');
 async function ask(n) {
-  if (!sid) { m.textContent = 'Manca il riferimento del pagamento. Se hai già pagato, scrivi a redazione@grandangoloregionale.it e ti mandiamo il codice.'; return; }
+  if (!sid) { m.textContent = 'Manca il riferimento del pagamento. Se hai già pagato, scrivi a terranova.grandangoloagrigento@gmail.com e ti mandiamo il codice.'; return; }
   try {
     const r = await (await fetch(NWLPRO_CFG.api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'session', session: sid }) })).json();
     if (r.ok) return show(r);
     if (r.err === 'non_ancora' && n < 30) { m.textContent = 'Il pagamento è arrivato, sto creando il codice…'; return setTimeout(() => ask(n + 1), 2000); }
-    m.textContent = r.err === 'scaduto_link' ? 'Questo link non è più valido. Il tuo codice è nella suite (★ Pro) o scrivi a redazione@grandangoloregionale.it.' : 'Il codice non è ancora pronto. Ricarica la pagina tra un minuto; se non arriva, scrivi a redazione@grandangoloregionale.it.';
+    m.textContent = r.err === 'scaduto_link' ? 'Questo link non è più valido. Il tuo codice è nella suite (★ Pro) o scrivi a terranova.grandangoloagrigento@gmail.com.' : 'Il codice non è ancora pronto. Ricarica la pagina tra un minuto; se non arriva, scrivi a terranova.grandangoloagrigento@gmail.com.';
   } catch (e) { m.textContent = 'Non riesco a collegarmi. Ricarica la pagina tra poco.'; }
 }
 function show(r) {
