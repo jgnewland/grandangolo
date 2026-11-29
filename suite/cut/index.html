@@ -233,6 +233,7 @@ svg.auto .ahint{fill:#ffd34d;font:600 11px Inter,sans-serif;pointer-events:none}
 .nprog .npPct{font:800 34px/1 Archivo,Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.nprog .npPct small{font-size:16px;opacity:.6;margin-left:2px}
 .nprog #prog{width:100%;margin-top:6px}.nprog #progT{text-align:center}
 .nprog.done .npl{animation:npDone .7s cubic-bezier(.2,.9,.3,1.4)}@keyframes npDone{40%{transform:scale(1.12)}}
+.nrd{max-width:520px}.nrd .lab{display:block;margin-top:6px;font-weight:600}.nrd .chk{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13px}.nrd input[type=range]{flex:1}.nrd button.on{outline:2px solid var(--accent)}
 .enhp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.enhp button{font-size:12.5px;padding:6px 10px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#173024;color:#eef4f0;border:1px solid var(--line);padding:9px 15px;border-radius:9px;z-index:200;display:none;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 [data-m]{display:none}
@@ -4647,6 +4648,7 @@ function clipCtxItems(c, at) {
     media ? { label: '⏩ Velocità', sub: [...SPEEDS.map(([v, n, d]) => ({ label: d + ' · ' + n, on: !c.ramp && Math.abs(c.speed - v) < 1e-3, run: () => applyEffect(c, 'speed:' + v) })), '-', ...RAMPS.map(([id, n]) => ({ label: '⤳ ' + n, on: c.rampId === id && !!c.ramp, run: () => applyEffect(c, 'ramp:' + id) }))] } : null,
     c.type === 'video' && hasAudio(c) && !c.mute ? { label: '♪ Estrai l\'audio in una traccia', run: doDetach } : null,
     hasAudio(c) ? { label: '✨ Pulisci la voce', run: () => cleanVoice(c) } : null,
+    hasAudio(c) ? { label: '🔇 Riduzione del rumore…', run: () => noiseDialog(c) } : null,
     hasAudio(c) ? { label: '⏸ Togli le pause', run: () => removePauses(c) } : null,
     media ? { label: '⇆ Al contrario', run: () => reverseClip(c) } : null,
     c.type === 'audio' ? { label: '♫ Segna i battiti', run: () => markBeats(c) } : null,
@@ -6183,6 +6185,132 @@ async function takeInbox(list) {
 try { NWLX.chan && NWLX.chan.addEventListener('message', e => { if (e.data && e.data.kind === 'inbox') checkInbox(); }); } catch { }
 addEventListener('focus', () => checkInbox());
 
+/* ================= riduzione del rumore (audio) ================= */
+// riduzione spettrale con profilo del rumore (automatico o imparato da un pezzo senza voce),
+// più filtri mirati: ronzio elettrico 50 Hz, vento, rimbombo. Non cambia il volume della voce.
+const NR_TYPES = [
+  ['fondo', '🌫 Rumore di fondo', 'Fruscio, soffio, condizionatore, ventola del computer'],
+  ['ronzio', '⚡ Ronzio elettrico', 'Il «zzz» a 50 Hz di cavi, luci e prese'],
+  ['vento', '🌬 Vento', 'Colpi di vento sul microfono, esterne'],
+  ['ambiente', '🚗 Strada e ambiente', 'Traffico, folla lontana, stanza che rimbomba'],
+];
+/* profilo del rumore: per ogni frequenza il livello «basso» (25° percentile) nel tempo, oppure la media di un pezzo scelto */
+function nrProfile(x, sr, from, to, learned) {
+  const N = 2048, hop = 512, B = N / 2 + 1, win = new Float32Array(N); for (let i = 0; i < N; i++) win[i] = .5 - .5 * Math.cos(2 * Math.PI * i / N);
+  const re = new Float32Array(N), im = new Float32Array(N), a = Math.max(0, Math.floor(from * sr)), b = Math.min(x.length - N, Math.floor(to * sr));
+  const frames = []; const step = Math.max(hop, Math.floor((b - a) / 600) || hop);
+  for (let o = a; o <= b; o += step) { for (let i = 0; i < N; i++) { re[i] = x[o + i] * win[i]; im[i] = 0; } fft(re, im); const m = new Float32Array(B); for (let k = 0; k < B; k++) m[k] = Math.hypot(re[k], im[k]); frames.push(m); }
+  const prof = new Float32Array(B); if (!frames.length) return prof;
+  // pezzo scelto a mano (solo rumore): media; tutto il file: livello basso, così la voce non conta
+  const col = new Float32Array(frames.length);
+  for (let k = 0; k < B; k++) {
+    if (learned) { let s = 0; for (const f of frames) s += f[k]; prof[k] = s / frames.length; continue; }
+    for (let i = 0; i < frames.length; i++) col[i] = frames[i][k]; col.sort(); prof[k] = col[Math.floor(col.length * .25)] * 1.15;
+  }
+  return prof;
+}
+async function nrProcess(chs, sr, opt, ui, p0 = 0, p1 = 1) {
+  const N = 2048, hop = 512, B = N / 2 + 1, win = new Float32Array(N); for (let i = 0; i < N; i++) win[i] = .5 - .5 * Math.cos(2 * Math.PI * i / N);
+  const len = chs[0].length, nFr = Math.max(1, Math.ceil((len - N) / hop) + 1);
+  const red = opt.db, floor = Math.pow(10, -red / 20), over = 1.3 + opt.amt * 1.7; // più intensità = sottrazione più decisa
+  const prof = opt.prof, out = chs.map(() => new Float32Array(len)), norm = new Float32Array(len);
+  for (let o = 0; o < len; o += hop) for (let j = 0; j < N && o + j < len; j++) norm[o + j] += win[j] * win[j];
+  const re = new Float32Array(N), im = new Float32Array(N), g = new Float32Array(B), gs = new Float32Array(B);
+  const fHz = k => k * sr / N;
+  for (let c = 0; c < chs.length; c++) {
+    const x = chs[c], y = out[c], prev = new Float32Array(B).fill(1);
+    for (let f = 0; f < nFr; f++) {
+      const o = f * hop; for (let i = 0; i < N; i++) { re[i] = (x[o + i] || 0) * win[i]; im[i] = 0; } fft(re, im);
+      for (let k = 0; k < B; k++) g[k] = Math.hypot(re[k], im[k]);
+      // si decide guardando anche le frequenze vicine: i suoni veri (voce, note) passano interi, i puntini di rumore no
+      for (let k = 0; k < B; k++) { const m = (g[Math.max(0, k - 1)] + 2 * g[k] + g[Math.min(B - 1, k + 1)]) / 4 + 1e-9, snr = m / (prof[k] * over + 1e-9); gs[k] = snr <= 1 ? floor : Math.max(floor, 1 - 1 / (snr * snr)); }
+      for (let k = 0; k < B; k++) {
+        let v = gs[k];
+        if (opt.type === 'vento' && fHz(k) < 160) v *= Math.max(.05, fHz(k) / 160) ** 2;
+        if (opt.keepVoice && fHz(k) > 250 && fHz(k) < 3500) v = Math.max(v, floor * 1.6); // la voce non si «svuota»
+        v = v > prev[k] ? .65 * v + .35 * prev[k] : .35 * v + .65 * prev[k]; // apre in fretta, chiude piano
+        prev[k] = v; re[k] *= v; im[k] *= v; if (k > 0 && k < N / 2) { re[N - k] = re[k]; im[N - k] = -im[k]; }
+      }
+      fft(re, im, true); for (let i = 0; i < N && o + i < len; i++) y[o + i] += re[i] * win[i];
+      if (f % 300 === 0 && ui) { ui.set(p0 + (p1 - p0) * (c + f / nFr) / chs.length, 'Tolgo il rumore…'); await sleep(0); if (EX.cancel) throw new Error('Annullato'); }
+    }
+    for (let i = 0; i < len; i++) y[i] = norm[i] > 1e-3 ? y[i] / norm[i] : 0;
+  }
+  // filtri mirati
+  if (opt.type === 'ronzio' || opt.type === 'vento' || opt.type === 'ambiente') {
+    const O = window.OfflineAudioContext || window.webkitOfflineAudioContext, oc = new O(out.length, len, sr), b = oc.createBuffer(out.length, len, sr);
+    out.forEach((d, i) => b.copyToChannel(d, i)); const s = oc.createBufferSource(); s.buffer = b; let last = s;
+    const add = (type, f, q, gn) => { const n = oc.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; if (gn !== undefined) n.gain.value = gn; last.connect(n); last = n; };
+    if (opt.type === 'ronzio') { for (let hz = 50; hz <= 1000; hz += 50) add('notch', hz, hz <= 150 ? 18 : 30); add('highpass', 45, .7); }
+    if (opt.type === 'vento') add('highpass', 120, .8);
+    if (opt.type === 'ambiente') { add('highpass', 90, .7); add('peaking', 250, 1, -3); }
+    last.connect(oc.destination); s.start(); const r = await oc.startRendering();
+    for (let i = 0; i < out.length; i++) out[i] = r.getChannelData(i).slice();
+  }
+  return out;
+}
+function nrOpts(st, prof) { return { type: st.type, amt: st.amt / 100, db: 6 + st.amt / 100 * 24, keepVoice: st.voice, prof }; }
+
+async function noiseDialog(c) {
+  c = c || selClip();
+  if (!c || !hasAudio(c)) { toast('Seleziona una clip con audio (video o audio)'); return; }
+  const s = sources.get(c.src), buf = s && s.audioBuf; if (!buf) { toast('Audio non ancora pronto: riprova tra un attimo'); return; }
+  const sr = buf.sampleRate, chs = []; for (let i = 0; i < Math.min(2, buf.numberOfChannels); i++) chs.push(buf.getChannelData(i));
+  const st = Object.assign({ type: 'fondo', amt: 60, voice: true }, JSON.parse(localStorage.getItem('nwlcut-nr') || '{}'));
+  let prof = null, learned = null, ac = null, pl = null, cache = null;
+  const here = clamp(srcTime(c, clamp(S.playhead, c.start, c.start + c.dur - .01)), 0, buf.duration - .1);
+  const getProf = () => prof || (prof = nrProfile(chs[0], sr, 0, buf.duration));
+  const stop = () => { if (pl) { try { pl.stop(); } catch (e) { } pl = null; } bA.classList.remove('on'); bB.classList.remove('on'); };
+  async function listen(clean) {
+    stop(); ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const a0 = clamp(here - 1, 0, Math.max(0, buf.duration - 8)), n = Math.min(Math.floor(8 * sr), buf.length - Math.floor(a0 * sr)), i0 = Math.floor(a0 * sr);
+    let data = chs.map(d => d.slice(i0, i0 + n));
+    if (clean) {
+      const key = JSON.stringify(st) + (learned ? learned.join() : '');
+      if (!cache || cache.key !== key) { info.textContent = 'Preparo l\'ascolto…'; await sleep(10); cache = { key, d: await nrProcess(data, sr, nrOpts(st, getProf())) }; info.textContent = ''; }
+      data = cache.d;
+    }
+    const b = ac.createBuffer(data.length, n, sr); data.forEach((d, i) => b.copyToChannel(d, i));
+    pl = ac.createBufferSource(); pl.buffer = b; pl.connect(ac.destination); pl.start(); (clean ? bB : bA).classList.add('on'); pl.onended = stop;
+  }
+  const types = h('div', { class: 'enhp' }, NR_TYPES.map(([id, nm, tip]) => h('button', { class: st.type === id ? 'on primary' : '', title: tip, onclick: e => { st.type = id; types.querySelectorAll('button').forEach(b => b.classList.remove('on', 'primary')); e.currentTarget.classList.add('on', 'primary'); tipEl.textContent = tip; } }, nm)));
+  const tipEl = h('div', { class: 'hint' }, NR_TYPES.find(t => t[0] === st.type)[2]);
+  const amt = h('input', { type: 'range', min: 0, max: 100, value: st.amt, oninput: () => { st.amt = +amt.value; amtV.textContent = st.amt + '%'; } }), amtV = h('b', {}, st.amt + '%');
+  const voice = h('input', { type: 'checkbox', checked: st.voice, onchange: () => st.voice = voice.checked });
+  const lrn = h('button', { title: 'Metti il cursore su un pezzo dove c\'è solo il rumore (senza voce), poi premi qui', onclick: () => { const a = clamp(here, 0, buf.duration - 1); prof = nrProfile(chs[0], sr, a, Math.min(buf.duration, a + 1.5), true); learned = [a]; lrnInfo.textContent = '✓ Rumore imparato da ' + fmtDur(a) + ' (1,5 secondi)'; cache = null; } }, '🎯 Impara il rumore da qui');
+  const lrnInfo = h('span', { class: 'hint' }, 'Facoltativo: di solito lo trovo da solo.');
+  const bA = h('button', { onclick: () => listen(false) }, '▶ Originale'), bB = h('button', { onclick: () => listen(true) }, '▶ Senza rumore'), bS = h('button', { class: 'ghost', onclick: stop }, '■');
+  const info = h('span', { class: 'hint' });
+  const body = h('div', { class: 'nrd' },
+    h('p', { class: 'hint' }, 'Clip: ', h('b', {}, s.name), ' · ascolto di prova dal punto del cursore.'),
+    h('label', { class: 'lab' }, 'Che rumore c\'è?'), types, tipEl,
+    h('div', { class: 'row2', style: 'align-items:center;margin-top:10px' }, h('span', {}, 'Intensità'), amt, amtV),
+    h('label', { class: 'chk' }, voice, ' Proteggi la voce (consigliato: la voce resta piena e naturale)'),
+    h('div', { class: 'row2', style: 'align-items:center;margin-top:8px' }, lrn, lrnInfo),
+    h('div', { class: 'row2', style: 'align-items:center;margin-top:12px' }, bA, bB, bS, info));
+  const r = await ask('🔇 Riduzione del rumore', body, [['Annulla', 0], ['Applica alla clip', 1, 'primary']]);
+  stop(); if (ac) ac.close();
+  if (r !== 1) return;
+  localStorage.setItem('nwlcut-nr', JSON.stringify({ type: st.type, amt: st.amt, voice: st.voice }));
+  EX.cancel = false; const ui = progUI('Riduco il rumore');
+  try {
+    // si lavora solo sul pezzo di file usato dalla clip (+1 secondo per parte): più veloce
+    const a = Math.max(0, Math.min(srcTime(c, c.start), srcTime(c, c.start + c.dur)) - 1), e = Math.min(buf.duration, Math.max(srcTime(c, c.start), srcTime(c, c.start + c.dur)) + 1);
+    const i0 = Math.floor(a * sr), i1 = Math.ceil(e * sr), part = chs.map(d => d.slice(i0, i1));
+    ui.set(.03, 'Ascolto il rumore…'); await sleep(0); getProf();
+    const dn = await nrProcess(part, sr, nrOpts(st, prof), ui, .05, .92);
+    ui.set(.95, 'Salvo…');
+    const O = window.OfflineAudioContext || window.webkitOfflineAudioContext, oc = new O(2, i1 - i0, sr), b2 = oc.createBuffer(2, i1 - i0, sr);
+    b2.copyToChannel(dn[0], 0); b2.copyToChannel(dn[1] || dn[0], 1);
+    const ns = await addSourceFromBlob(wavBlob(b2), s.name.replace(/\.[^.]+$/, '') + ' (senza rumore).wav'); renderLib();
+    let target = c;
+    if (c.type === 'video') { select(c.id); doDetach(); target = selClip(); }
+    target.src = ns.id; target.offset = (target.offset || 0) - a;
+    ui.close(); commit(); renderAll(); if (P.playing) { pause(); play(); }
+    toast('Rumore ridotto. Ctrl+Z per tornare all\'originale.', 6000);
+  } catch (err) { ui.close(); if (err.message !== 'Annullato') { console.error(err); toast('Riduzione non riuscita: ' + err.message, 6000); } }
+}
+
 /* ================= modelli pronti: clip segnaposto, transizioni, testi e musica ================= */
 const isPhSrc = s => !!(s && s.name && s.name.startsWith('◌ '));
 const isPhClip = c => !!(c && (c.type === 'image' || c.type === 'video') && isPhSrc(sources.get(c.src)));
@@ -6474,6 +6602,7 @@ function renderInspector() {
         c.type === 'video' && !c.mute ? h('button', { onclick: doDetach, title: 'Copia il sonoro su una traccia audio e spegne quello del video' }, '♪ Estrai audio nella traccia') : null),
       h('div', { class: 'gsep' }, 'Strumenti'),
       h('div', { class: 'row2' }, h('button', { class: 'primary', title: 'Toglie fruscio e rumore di fondo, taglia i bassi, uniforma il volume', onclick: () => cleanVoice(c) }, '✨ Pulisci la voce'), h('button', { title: 'Toglie i silenzi lunghi e accosta le frasi', onclick: () => removePauses(c) }, '⏸ Togli le pause')),
+      h('button', { style: 'width:100%;margin-top:6px', title: 'Fruscio, ronzio, vento, traffico: con ascolto prima e dopo', onclick: () => noiseDialog(c) }, '🔇 Riduzione del rumore…'),
       c.type === 'audio' ? h('div', { class: 'row2' }, h('button', { onclick: () => markBeats(c) }, '♫ Segna i battiti'), proj.beats ? h('button', { onclick: () => montageOnBeats(2) }, 'Monta le foto a tempo') : null, proj.beats ? h('button', { class: 'ghost', onclick: () => { delete proj.beats; delete proj.bpm; commit(); drawRuler(); renderInspector(); } }, 'Togli i segni') : null) : null,
       h('div', { class: 'gsep' }, 'Volume nel tempo'),
       h('p', { class: 'hint' }, 'Ogni traccia ha la sua linea gialla del volume: premi 〰 accanto al nome della traccia, clicca sulla linea per mettere un punto e trascinalo su o giù. Doppio clic su un punto per toglierlo.'),
@@ -7536,6 +7665,7 @@ function menuDefs() {
       { label: 'Tutti gli effetti', run: () => { toggleSide(true); setSideTab('fx'); } }]],
     ['Audio', [
       { label: '🔊 Volume e audio della clip…', disabled: !(c && hasAudio(c)), run: () => floatSec('audio', 'Audio', true) },
+      { label: '🔇 Riduzione del rumore…', disabled: !(c && hasAudio(c)), run: () => noiseDialog(c) },
       { label: '✨ Pulisci la voce', disabled: !(c && hasAudio(c)), run: () => cleanVoice(c) },
       { label: '⏸ Togli le pause', disabled: !(c && hasAudio(c)), run: () => removePauses(c) },
       { label: '♪ Estrai l\'audio in una traccia', disabled: !(vid && hasAudio(c) && !c.mute), run: doDetach },

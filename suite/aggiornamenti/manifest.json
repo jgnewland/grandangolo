@@ -1,9 +1,8 @@
 {
- "version": "1.8.9",
- "date": "2026-11-28",
+ "version": "1.9.0",
+ "date": "2026-11-29",
  "notes": [
-  "NWLcut: barra dei menu in alto (File, Modifica, Clip, Video, Audio, Testo, Progetto, Vista, Aiuto) con le regolazioni che si aprono in una finestra a parte",
-  "NWLcut: «Progetto personalizzato» nella schermata iniziale: misure, fotogrammi al secondo e sfondo a scelta"
+  "NWLcut: nuova «Riduzione del rumore» per l'audio: rumore di fondo, ronzio elettrico, vento, strada e ambiente, con ascolto prima e dopo"
  ],
  "minShell": "1.2.0",
  "setupUrl": "https://edicola.grandangoloregionale.it/suite/Newland-Studio-Suite-Setup.exe",
@@ -11,8 +10,8 @@
  "files": [
   {
    "path": "NWLcut.html",
-   "sha256": "f152f48d1085455f6e324ef3abd9fc390bcfeaa749a96d5a14462ec536762ac0",
-   "size": 651292
+   "sha256": "80fa8f8f4b44802090c0316d7d43aa188554b3b3360e97e7378287ca1b1515c4",
+   "size": 662885
   },
   {
    "path": "NWLlive.html",
@@ -41,7 +40,7 @@
   },
   {
    "path": "versione.json",
-   "sha256": "61fe78e1c1584c82aed6abbe25476775bebfb6416e66a8c9d5d8d221934cfa4f",
+   "sha256": "dbb4526b7ddac5946748db561d6bfc2c08f8e8bb69316bae22cfb1b80cb1817a",
    "size": 20
   },
   {
