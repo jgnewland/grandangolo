@@ -1,0 +1,27 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#040922"><link rel="icon" href="assets/newland-64.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><title>Grazie! Il tuo codice Pro</title><meta name="robots" content="noindex"><style>:root{--lime:#b4fb0b;--cy:#40d6ff;--line:rgba(255,255,255,.12);--muted:#aab3d6}*{box-sizing:border-box}body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;color:#eef1ff;background:radial-gradient(900px 600px at 85% -10%,rgba(29,59,255,.45),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(180,251,11,.12),transparent 60%),#040922;min-height:100vh}a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 24px}nav{display:flex;align-items:center;gap:12px;padding:22px 0}nav img{width:38px;height:38px;border-radius:10px}nav b{font:700 15px Archivo;letter-spacing:.2em}nav span{flex:1}nav a{text-decoration:none;color:var(--muted);font-weight:600}h1{font:900 clamp(38px,6vw,64px)/1.02 Archivo;letter-spacing:-.02em;margin:30px 0 14px}.eb{font:800 13px Archivo;letter-spacing:.24em;color:var(--lime);text-transform:uppercase}.lead{font-size:19px;color:#c9d1f2;max-width:640px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px Inter;padding:14px 22px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;text-decoration:none;cursor:pointer}.btn.pri{background:var(--lime);color:#061000;border-color:transparent}.btn:disabled,.btn.off{opacity:.45;pointer-events:none}footer{padding:50px 0 30px;color:#7d86ab;font-size:13px}</style>
+<style>.card{max-width:640px;margin:60px auto;padding:34px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(170deg,#0d1640,#070b24 60%);text-align:center}
+.code{font:800 clamp(24px,5vw,36px) ui-monospace,Consolas,monospace;letter-spacing:.08em;padding:18px;border-radius:16px;background:#050920;border:1px dashed var(--lime);margin:20px 0;user-select:all}
+ol{text-align:left;color:#c9d1f2;line-height:1.8}.muted{color:var(--muted)}</style></head><body><div class="wrap">
+<nav><img src="assets/newland-clean.png" alt=""><b>NEWLAND STUDIO SUITE</b><span></span></nav>
+<div class="card" id="c"><div class="eb">★ Pro</div><h1 style="font-size:40px">Grazie!</h1><p class="muted" id="m">Preparo il tuo codice…</p></div>
+</div><script src="pro-cfg.js"></script><script>
+const sid = new URLSearchParams(location.search).get('session_id'), c = document.getElementById('c'), m = document.getElementById('m');
+async function ask(n) {
+  if (!sid) { m.textContent = 'Manca il riferimento del pagamento. Se hai già pagato, scrivi a redazione@grandangoloregionale.it e ti mandiamo il codice.'; return; }
+  try {
+    const r = await (await fetch(NWLPRO_CFG.api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'session', session: sid }) })).json();
+    if (r.ok) return show(r);
+    if (r.err === 'non_ancora' && n < 30) { m.textContent = 'Il pagamento è arrivato, sto creando il codice…'; return setTimeout(() => ask(n + 1), 2000); }
+    m.textContent = r.err === 'scaduto_link' ? 'Questo link non è più valido. Il tuo codice è nella suite (★ Pro) o scrivi a redazione@grandangoloregionale.it.' : 'Il codice non è ancora pronto. Ricarica la pagina tra un minuto; se non arriva, scrivi a redazione@grandangoloregionale.it.';
+  } catch (e) { m.textContent = 'Non riesco a collegarmi. Ricarica la pagina tra poco.'; }
+}
+function show(r) {
+  c.innerHTML = '<div class="eb">★ Pro attivo</div><h1 style="font-size:40px">Ecco il tuo codice</h1><p class="muted">Conservalo: ti serve per attivare Pro' + (r.plan === 'redazione' ? ' su 5 computer' : ' su 2 computer') + '.</p>' +
+    '<div class="code" id="k"></div><button class="btn pri" id="cp">Copia il codice</button>' +
+    '<ol><li>Apri <b>Newland Studio Suite</b> (se non l\'hai: <a href="./">scaricala qui</a>).</li><li>Clicca su <b>★ Passa a Pro</b> in alto.</li><li>Incolla il codice e premi <b>Attiva</b>.</li></ol>' +
+    '<p class="muted" style="font-size:14px">Ricevi la ricevuta del pagamento per email' + (r.email ? ' (' + r.email + ')' : '') + '. La prova gratuita dura 14 giorni: puoi annullare quando vuoi.</p>';
+  document.getElementById('k').textContent = r.code;
+  document.getElementById('cp').onclick = e => { navigator.clipboard.writeText(r.code); e.target.textContent = '✓ Copiato'; };
+}
+ask(0);
+</script></body></html>
