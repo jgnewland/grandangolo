@@ -1,21 +1,112 @@
 {
-  "updated": "2026-11-30T15:30:42.673796+00:00",
+  "updated": "2026-12-01T06:07:30.704799+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "Spedizione punitiva a Cammarata, la posizione degli aggressori al vaglio degli inquirenti",
+      "summary": "Al vaglio degli inquirenti c’è la posizione dei presunti aggressori e, in particolare, di chi materialmente ha colpito con una spranga alla testa il giovane",
+      "date": "2026-11-30T18:28:39Z",
+      "link": "https://www.grandangoloagrigento.it/apertura/spedizione-punitiva-a-cammarata-la-posizione-degli-aggressori-al-vaglio-degli-inquirenti",
+      "img": "/feed-images/756fecdd0fe751d5.jpg"
+    },
+    {
+      "title": "Santa Elisabetta festeggia i 101 anni di nonna Giuggia",
+      "summary": "Giuggia è rimasta sempre legata alla sua terra, crescendo figli e nipoti e custodendo i valori della famiglia, del sacrificio e delle tradizioni siciliane.",
+      "date": "2026-11-30T18:18:39Z",
+      "link": "https://www.grandangoloagrigento.it/santa-elisabetta/santa-elisabetta-festeggia-i-101-anni-di-nonna-giuggia",
+      "img": "/feed-images/6a07d15bb160b9e8.jpg"
+    },
+    {
+      "title": "Ordigni munizioni e jammer in casa, arrestato",
+      "summary": "Gli ordigni sono stati successivamente fatti brillare dagli artificieri del Comando provinciale dei carabinieri di Catania",
+      "date": "2026-11-30T17:59:20Z",
+      "link": "https://www.grandangoloagrigento.it/siracusa/ordigni-munizioni-e-jammer-in-casa-arrestato",
+      "img": "/feed-images/141db5f8a19ff7c3.jpg"
+    },
+    {
+      "title": "Stalking e minacce nei confronti dell’ex fidanzata e del nuovo compagno, assolto",
+      "summary": "L’indagato in sede di interrogatorio di garanzia aveva respinto le accuse e anche con documenti avrebbe dimostrato che le accuse erano infondate",
+      "date": "2026-11-30T17:49:32Z",
+      "link": "https://www.grandangoloagrigento.it/giudiziaria/stalking-e-minacce-nei-confronti-dellex-fidanzata-e-del-nuovo-compagno-assolto",
+      "img": "/feed-images/84796f8de12b6c5f.jpg"
+    },
+    {
+      "title": "“Ha violato l’ordinamento”, Regione rimuove sindaco “vannacciano”",
+      "summary": "A firmare il provvedimento è stato il governatore della Sicilia, Renato Schifani, su proposta dell’assessore alle Autonomie locali, a conclusione di un fase istruttoria condotta dagli uffici regionali",
+      "date": "2026-11-30T17:19:20Z",
+      "link": "https://www.grandangoloagrigento.it/politica/ha-violato-lordinamento-regione-rimuove-sindaco-vannacciano",
+      "img": "/feed-images/43b63b7fc01fde1c.jpg"
+    },
+    {
+      "title": "Tre atlete dell’Halikada allo stage della Federazione Italiana Gioco Handball",
+      "summary": "Si tratta di Diletta Barbera, Elena Marrali e Sofia Bonvissuto",
+      "date": "2026-11-30T17:10:57Z",
+      "link": "https://www.grandangoloagrigento.it/sport/tre-atlete-dellhalikada-allo-stage-della-federazione-italiana-gioco-handball",
+      "img": "/feed-images/00959e71accd5099.jpg"
+    },
+    {
+      "title": "Droga e cellulari in carcere, annullato l’arresto di Niko Pandetta",
+      "summary": "Nonostante l’annullamento dell’ordinanza, Pandetta non torna in libertà: resterà in comunità per scontare la parte residua di una condanna definitiva",
+      "date": "2026-11-30T17:04:36Z",
+      "link": "https://www.grandangoloagrigento.it/giudiziaria/droga-e-cellulari-in-carcere-annullato-larresto-di-niko-pandetta",
+      "img": "/feed-images/2c6ac81a7a82f064.jpg"
+    },
+    {
+      "title": "Lavori al Fanaco, interrotta la fornitura idrica a Canicattì, Campobello di Licata e Ravanusa",
+      "summary": "A comunicarlo ai comuni interessati ed alla Prefettura di Agrigento è stata Siciliacque.",
+      "date": "2026-11-30T17:02:04Z",
+      "link": "https://www.grandangoloagrigento.it/ultime-notizie/lavori-al-fanaco-interrotta-la-fornitura-idrica-a-canicatti-campobello-di-licata-e-ravanusa",
+      "img": "/feed-images/1bff9e125002f43b.jpg"
+    },
+    {
+      "title": "Mafia, il procuratore De Lucia: “Si vuole rifare la commissione provinciale”",
+      "summary": "Lo ha detto il procuratore della Repubblica, Maurizio de Lucia, nel corso di un incontro sul tema della criminalità internazionale che si è tenuto al Dipartimento di Scienze politiche dell’ateneo del…",
+      "date": "2026-11-30T17:01:12Z",
+      "link": "https://www.grandangoloagrigento.it/mafia/mafia-il-procuratore-de-lucia-si-vuole-rifare-la-commissione-provinciale",
+      "img": "/feed-images/221d0a3bb493bab4.jpg"
+    },
+    {
+      "title": "Agrigento, si presenta il nuovo servizio urbano TAG",
+      "summary": "Per l’Amministrazione comunale l’obiettivo è far tornare il mezzo pubblico una scelta quotidiana.",
+      "date": "2026-11-30T16:56:30Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/agrigento-si-presenta-il-nuovo-servizio-urbano-tag",
+      "img": "/feed-images/653ba8aab6a0cc2d.jpg"
+    },
+    {
+      "title": "Detenuto armato di coltello rudimentale aggredisce due agenti all’Ucciardone",
+      "summary": "Solo l’intervento di altro personale ha consentito di riportare l’uomo alla calma e di farlo rientrare in cella.",
+      "date": "2026-11-30T16:22:30Z",
+      "link": "https://www.grandangoloagrigento.it/palermo/detenuto-armato-di-coltello-rudimentale-aggredisce-due-agenti-allucciardone",
+      "img": "/feed-images/99dd6b5d70954013.jpg"
+    },
+    {
+      "title": "Palma di Montechiaro, inaugurata la nuova biblioteca comunale intitolata a Giovanni Falcone",
+      "summary": "A tagliare il nastro inaugurale è stato il sindaco Stefano Castellino, alla presenza delle autorità cittadine e degli studenti di tutte le scuole del territorio, che hanno partecipato alla cerimonia.",
+      "date": "2026-11-30T16:17:55Z",
+      "link": "https://www.grandangoloagrigento.it/palma-di-montechiaro/palma-di-montechiaro-inaugurata-la-nuova-biblioteca-comunale-intitolata-a-giovanni-falcone",
+      "img": "/feed-images/5647a5c0b792282e.png"
+    },
+    {
+      "title": "Il Pullman Azzurro della Polizia Stradale arriva a Favara e incontra gli studenti delle superiori",
+      "summary": "L’iniziativa, promossa dalla Consulta Giovanile e dall’Amministrazione Comunale, è stato un momento di confronto con i neopatentati",
+      "date": "2026-11-30T15:36:13Z",
+      "link": "https://www.grandangoloagrigento.it/favara/il-pullman-azzurro-della-polizia-stradale-arriva-a-favara-e-incontra-gli-studenti-delle-superiori",
+      "img": "/feed-images/02cc8cb6bbe69d89.jpg"
+    },
     {
       "title": "Agrigento, Iolanda Barba nuovo assessore della giunta Sodano",
       "summary": "Oggi è arrivata la nomina formale da parte dell’amministrazione dopo le dimissioni, non senza polemiche, di Elisabetta Torregrossa",
       "date": "2026-11-30T15:07:13Z",
       "link": "https://www.grandangoloagrigento.it/agrigento-notizie/agrigento-iolanda-barba-nuovo-assessore-della-giunta-sodano",
-      "img": "/feed-images/9750d47805dd95c2.jpg"
+      "img": "/feed-images/101758b75df6f924.jpg"
     },
     {
       "title": "Santa Barbara, i Vigili del fuoco e la Capitaneria festeggiano la Patrona",
       "summary": "La cerimonia si celebrerà congiuntamente nella giornata di venerdì 4 dicembre 2026",
       "date": "2026-11-30T14:54:29Z",
       "link": "https://www.grandangoloagrigento.it/agrigento-notizie/santa-barbara-i-vigili-del-fuoco-e-la-capitaneria-festeggiano-la-patrona",
-      "img": "/feed-images/66f2afb8c9b97e5d.jpg"
+      "img": "/feed-images/050a0208f682dcdc.png"
     },
     {
       "title": "Smarrito lungo strada per l’aeroporto catanese, polizia salva un cane",
@@ -121,97 +212,6 @@
       "date": "2026-11-30T10:53:18Z",
       "link": "https://www.grandangoloagrigento.it/siracusa/ordigni-esplosivi-e-disturbatore-di-frequenze-in-casa-arrestato-46enne",
       "img": "/feed-images/137bf6ebe70ddd0f.jpg"
-    },
-    {
-      "title": "Burraco e solidarietà, circa 50 coppie al torneo benefico del Centro culturale Renato Guttuso",
-      "summary": "Un appuntamento che si rinnova da anni, coniugando socialità, divertimento e attenzione verso chi vive situazioni di difficoltà",
-      "date": "2026-11-30T10:49:49Z",
-      "link": "https://www.grandangoloagrigento.it/favara/burraco-e-solidarieta-circa-50-coppie-al-torneo-benefico-del-centro-culturale-renato-guttuso",
-      "img": "/feed-images/0f7c9362b0d597b7.jpg"
-    },
-    {
-      "title": "Cassa Edile di Agrigento, al via la gratifica natalizia per 4.300 lavoratori per un importo di 3.2 milioni di euro",
-      "summary": "Con oltre 3 milioni e 250 mila euro destinati a circa 4.300 lavoratori, la gratifica natalizia rappresenta un’importante iniezione di liquidità per il territorio agrigentino e un aiuto concreto per…",
-      "date": "2026-11-30T10:35:30Z",
-      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/cassa-edile-di-agrigento-al-via-la-gratifica-natalizia-per-4-300-lavoratori-per-un-importo-di-3-2-milioni-di-euro",
-      "img": "/feed-images/0e5a9f089354ef89.jpg"
-    },
-    {
-      "title": "Agrigento, il benvenuto della UIL al nuovo questore Andrea Nicola Lo Iacono",
-      "summary": "La UIL ringrazia il Questore uscente, Tommaso Palumbo, per l’impegno e l’equilibrio dimostrati in questi anni",
-      "date": "2026-11-30T10:20:10Z",
-      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/agrigento-il-benvenuto-della-uil-al-nuovo-questore-andrea-nicola-lo-iacono",
-      "img": "/feed-images/c0817b5a92a1c9cf.png"
-    },
-    {
-      "title": "“Mancato allestimento delle opere provvisorie di cantiere”, denunciato imprenditore edile",
-      "summary": "Per le violazioni riscontrate, oltre al deferimento, è stata disposta un’ammenda di 2.280 euro",
-      "date": "2026-11-30T10:17:57Z",
-      "link": "https://www.grandangoloagrigento.it/catania/mancato-allestimento-delle-opere-provvisorie-di-cantiere-denunciato-imprenditore-edile",
-      "img": "/feed-images/4b0bb57963c8fceb.jpg"
-    },
-    {
-      "title": "Ruba 25 biglietti della lotteria da una tabaccheria, denunciato",
-      "summary": "Solo successivamente il rivenditore, nel rifornire l’espositore, si era reso contro dell’ammanco quantificato in 360 euro corrispondente al valore dei 25 biglietti rubati",
-      "date": "2026-11-30T10:15:22Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/ruba-25-biglietti-della-lotteria-da-una-tabaccheria-denunciato",
-      "img": "/feed-images/1d422a0813e4b561.jpg"
-    },
-    {
-      "title": "Gira a piedi con un chilo di marijuana nello zaino, arrestato un 21enne",
-      "summary": "E’ scattata la perquisizione nei confronti del giovane che, nello zaino, nascondeva una busta di plastica contenente 1 kg di marijuana",
-      "date": "2026-11-30T10:13:44Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/gira-a-piedi-con-un-chilo-di-marijuana-nello-zaino-arrestato-un-21enne",
-      "img": "/feed-images/4f29f4cdca33f4a8.jpg"
-    },
-    {
-      "title": "Si spaccia per operatrice bancaria e sottrae 20 mila euro dal conto con un click, denunciata",
-      "summary": "Tramite applicazione on line, erano stati disposti bonifici a favore di diversi soggetti, del tutto sconosciuti alla vittima, per un importo complessivo di 20.000 euro",
-      "date": "2026-11-30T10:10:36Z",
-      "link": "https://www.grandangoloagrigento.it/catania/si-spaccia-per-operatrice-bancaria-e-sottrae-20-mila-euro-dal-conto-con-un-click-denunciata",
-      "img": "/feed-images/e0b37121ea49a53a.jpg"
-    },
-    {
-      "title": "Trovato con droga e soldi in contanti nel borsello: arrestato 22enne",
-      "summary": "La droga è stata posta sotto sequestro come pure il denaro, in quanto ritenuto provento dell’attività di spaccio portata avanti dal giovane.",
-      "date": "2026-11-30T09:40:07Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/trovato-con-droga-e-soldi-in-contanti-nel-borsello-arrestato-22enne",
-      "img": "/feed-images/e81d1925bb6d6672.jpg"
-    },
-    {
-      "title": "Lotto, a Menfi centrata una vincita da oltre 124mila euro",
-      "summary": "Entrambe le giocate vincenti sono state effettuate in Via Michelangelo Buonarrot",
-      "date": "2026-11-30T09:34:55Z",
-      "link": "https://www.grandangoloagrigento.it/menfi/lotto-a-menfi-centrata-una-vincita-da-oltre-124mila-euro",
-      "img": "/feed-images/87f82a1c1be4b8ad.jpg"
-    },
-    {
-      "title": "Pallavolo serie B: Scalia Volley travolge il Cus Cosenza e sogna il primato",
-      "summary": "Ottimo esordio davanti ai tifosi per il nuovo opposto Edy Vaskelis",
-      "date": "2026-11-30T09:32:54Z",
-      "link": "https://www.grandangoloagrigento.it/sport/pallavolo-serie-b-scalia-volley-travolge-il-cus-cosenza-e-sogna-il-primato",
-      "img": "/feed-images/9f70a58ac01977ee.jpg"
-    },
-    {
-      "title": "Giustizia, l’agrigentina Loredana Miccichè resta alla guida della Corte di appello di Firenze",
-      "summary": "Per effetto della sentenza, la dottoressa Loredana Micciché – originaria di Agrigento – resta saldamente al suo posto alla guida della Corte d’appello di Firenze",
-      "date": "2026-11-30T08:45:55Z",
-      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/giustizia-lagrigentina-loredana-micciche-resta-alla-guida-della-corte-di-appello-di-firenze",
-      "img": "/feed-images/8240b2168e11abb0.jpg"
-    },
-    {
-      "title": "Akragas, un nuovo under a disposizione di mister Cammarata: ecco Giuseppe Cuffaro",
-      "summary": "L’Akragas SLP dà il benvenuto a Giuseppe Cuffaro Piscitello, classe 2008, nuovo under a disposizione di mister Fabrizio Cammarata",
-      "date": "2026-11-30T08:43:15Z",
-      "link": "https://www.grandangoloagrigento.it/sport/akragas-un-nuovo-under-a-disposizione-di-mister-cammarata-ecco-giuseppe-cuffaro",
-      "img": "/feed-images/1b18e27dc7eb80ec.jpg"
-    },
-    {
-      "title": "Frana di Niscemi, nominato esperto per il versante sud",
-      "summary": "Scandaliato si occuperà di dare seguito a tutte le attività tecniche che porteranno alla gara per affidare i lavori di mitigazione del rischio idrogeologico",
-      "date": "2026-11-30T08:37:17Z",
-      "link": "https://www.grandangoloagrigento.it/caltanisetta/la-frana-di-niscemi/frana-di-niscemi-nominato-esperto-per-il-versante-sud",
-      "img": "/feed-images/6ad1a2007f686047.jpg"
     }
   ]
 }
