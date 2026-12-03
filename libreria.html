@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <title>Libreria – Grandangolo</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gli ultimi cinquant'anni di mafia raccontati da Franco Castaldo: il cofanetto con tre libri a 35 euro invece di 52, nelle migliori edicole e librerie.">
+  <meta property="og:title" content="Cofanetto speciale · Gli ultimi cinquant'anni di mafia raccontati da Franco Castaldo">
+  <meta property="og:description" content="Tre libri a 35 € invece di 52 €. Offerta valida solo nelle edicole e librerie.">
+  <meta property="og:image" content="https://edicola.grandangoloregionale.it/widget/libri/cofanetto-sidebar-300x600.jpg">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YMXRKS286V"></script>
@@ -14,580 +18,229 @@
     gtag('config', 'G-YMXRKS286V');
   </script>
 
-  <!-- Google AdSense -->
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9807260775949508"
-    crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,400;1,600&family=Oswald:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 
   <style>
-    :root {
-      --bg: #050509;
-      --bg-alt: #101018;
-      --accent: #00a651;
-      --text: #f5f5f5;
-      --muted: #b0b0b0;
-      --card: #0b0b12;
-      --border-soft: rgba(255,255,255,0.08);
+    :root{
+      --nero:#0d0d0d; --nero2:#151514; --carta:#f4efe4; --grigio:#a8a296; --linea:rgba(244,239,228,.12);
+      --rosso:#b8211b; --rosso2:#d2352b; --giallo:#FFE11E; --verde:#00a651;
+      --serif:'Playfair Display',Georgia,'Times New Roman',serif; --sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
     }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--nero);color:var(--carta);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 
-    * {
-      box-sizing: border-box;
+    /* testata */
+    header{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+    .nav img{height:54px;width:auto}
+    .nav nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+    .nav nav a{font:600 12px/1 var(--sans);letter-spacing:.12em;padding:9px 12px;border-radius:99px;color:var(--grigio);transition:background .2s,color .2s}
+    .nav nav a:hover{color:var(--carta);background:rgba(255,255,255,.06)}
+    .nav nav a.on{color:var(--carta);border:1px solid var(--linea)}
+
+    /* striscia avviso */
+    .avviso{background:var(--giallo);color:#141310;text-align:center;font:800 13px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:11px 16px}
+
+    /* apertura */
+    .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--linea)}
+    .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 78% 30%,rgba(184,33,27,.22),transparent 70%);pointer-events:none}
+    .hero-g{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-block:56px 64px}
+    .k{display:flex;align-items:center;gap:14px;font:700 13px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rosso2);margin-bottom:22px}
+    .k::before{content:"";width:44px;height:2px;background:var(--rosso2)}
+    h1{font:900 clamp(42px,6.4vw,82px)/.98 var(--serif);letter-spacing:-.015em;margin:0;text-wrap:balance}
+    .firma{font:italic 400 clamp(22px,2.6vw,32px)/1.2 var(--serif);margin:18px 0 0;color:#e8e1d2}
+    .firma b{font-weight:600;color:var(--rosso2)}
+    .intro{font-size:17px;line-height:1.6;color:#d6cfc0;max-width:540px;margin:24px 0 30px}
+
+    .offerta{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+    .bollo{width:168px;height:168px;flex:none;border-radius:50%;background:var(--rosso);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Oswald,'Arial Narrow',Impact,sans-serif;color:#fff;transform:rotate(-7deg);box-shadow:0 14px 36px rgba(0,0,0,.6),inset 0 0 0 6px rgba(255,255,255,.08)}
+    .bollo i{font-style:normal;font-size:13px;letter-spacing:.2em;font-weight:600;white-space:nowrap}
+    .bollo b{font-size:50px;line-height:1;font-weight:700}
+    .bollo s{font-size:17px;text-decoration:none}
+    .bollo s span{text-decoration:line-through;text-decoration-thickness:2px}
+    .dove{flex:1;min-width:240px}
+    .dove-tag{display:inline-block;background:var(--giallo);color:#141310;font:800 17px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+    .dove p{margin:12px 0 0;font-size:14px;line-height:1.55;color:var(--grigio)}
+    .dove p b{color:var(--carta)}
+
+    .foto{position:relative;align-self:stretch;min-height:420px}
+    .foto img.ritr{position:absolute;inset:-56px -20px -64px 0;width:calc(100% + 20px);height:calc(100% + 120px);object-fit:cover;object-position:top center;filter:grayscale(1) contrast(1.05)}
+    .foto::after{content:"";position:absolute;inset:-56px -21px -65px -1px;background:linear-gradient(90deg,var(--nero) 0,rgba(13,13,13,0) 30%,rgba(13,13,13,0) 80%,var(--nero) 100%),linear-gradient(0deg,var(--nero) 0,rgba(13,13,13,0) 40%);pointer-events:none}
+    .foto .didas{position:absolute;right:0;bottom:-30px;font:italic 13px/1.3 var(--serif);color:var(--grigio)}
+
+    /* i tre libri */
+    section.libri{padding:72px 0 30px}
+    .tit-sez{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+    .tit-sez h2{font:800 clamp(30px,3.6vw,44px)/1.05 var(--serif);margin:0}
+    .tit-sez p{margin:0;color:var(--grigio);font-size:15px;max-width:440px;line-height:1.5}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+    .libro{background:var(--nero2);border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease}
+    .libro:hover{transform:translateY(-4px);border-color:rgba(244,239,228,.25)}
+    .cop{background:radial-gradient(70% 60% at 50% 45%,#232220,#0d0d0d);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:26px}
+    .cop img{max-height:100%;width:auto;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.7)}
+    .libro .txt{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .num{font:700 11px/1 var(--sans);letter-spacing:.2em;color:var(--rosso2);text-transform:uppercase}
+    .libro h3{font:800 23px/1.15 var(--serif);margin:0}
+    .libro .sot{font-size:14px;line-height:1.55;color:#cfc8b8;margin:0}
+    .libro .note{margin-top:auto;padding-top:14px;border-top:1px solid var(--linea);font-size:13px;color:var(--grigio)}
+    .libro .note b{color:var(--carta)}
+    .compra{display:inline-block;margin-left:6px;background:var(--verde);color:#fff;font:700 12px/1 var(--sans);padding:7px 12px;border-radius:99px}
+
+    /* autore */
+    section.autore{padding:70px 0}
+    .aut{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center;background:linear-gradient(120deg,#171615,#0f0f0e);border:1px solid var(--linea);border-radius:18px;padding:40px}
+    .aut img{border-radius:12px;filter:grayscale(1);aspect-ratio:4/5;object-fit:cover;object-position:top;width:100%}
+    .aut blockquote{margin:0 0 20px;font:italic 600 clamp(22px,2.4vw,30px)/1.3 var(--serif);color:var(--carta)}
+    .aut blockquote::before{content:"\201C";display:block;font:900 70px/0.6 var(--serif);color:var(--rosso2);margin-bottom:14px}
+    .aut p{font-size:16px;line-height:1.65;color:#d6cfc0;margin:0 0 14px}
+
+    /* chiusura */
+    .chiusa{text-align:center;padding:10px 0 80px}
+    .chiusa .box{display:inline-block;max-width:720px;border:2px solid var(--giallo);border-radius:16px;padding:34px 30px;background:repeating-linear-gradient(135deg,rgba(255,225,30,.04) 0 14px,transparent 14px 28px)}
+    .chiusa h2{font:800 clamp(26px,3vw,36px)/1.15 var(--serif);margin:0 0 12px}
+    .chiusa p{margin:0;color:#d6cfc0;font-size:16px;line-height:1.6}
+    .chiusa .presto{display:inline-block;margin-top:18px;font:700 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--giallo)}
+    .chiusa .info{margin-top:22px;font-size:14px;color:var(--grigio)}
+    .chiusa .info a{color:var(--carta);border-bottom:1px solid var(--linea)}
+
+    footer{border-top:1px solid var(--linea);padding:22px 20px 30px;text-align:center;font-size:12px;color:var(--grigio)}
+    footer img{height:40px;width:auto;margin:0 auto 10px}
+
+    @media (max-width:900px){
+      .hero-g{grid-template-columns:1fr;padding-block:36px 46px;gap:10px}
+      .foto{order:-1;min-height:300px;margin:-36px -20px 0}
+      .foto img.ritr{inset:0;width:100%;height:100%}
+      .foto::after{inset:-1px;background:linear-gradient(0deg,var(--nero) 0,rgba(13,13,13,0) 55%)}
+      .offerta{padding-left:8px}
+      .foto .didas{display:none}
+      .grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+      .aut{grid-template-columns:1fr;padding:26px}
+      .aut img{max-width:320px}
+      .nav img{height:44px}
+      .nav nav a{padding:8px 9px;font-size:11px;letter-spacing:.08em}
     }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #141428 0, #050509 55%);
-      color: var(--text);
+    @media (max-width:520px){
+      .bollo{width:140px;height:140px}.bollo b{font-size:41px}.bollo i{font-size:11px;letter-spacing:.12em}
+      .dove-tag{font-size:15px}
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* HEADER */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(16px);
-      background: linear-gradient(to bottom, rgba(5,5,9,0.95), rgba(5,5,9,0.85));
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .nav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 6px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-    }
-
-    .brand img {
-      height: 80px;
-      width: auto;
-      display: block;
-    }
-
-    nav {
-      display: flex;
-      gap: 16px;
-      font-size: 13px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    nav a {
-      padding: 6px 10px;
-      border-radius: 999px;
-      color: var(--muted);
-      transition: background .2s ease, color .2s ease;
-    }
-
-    nav a:hover {
-      background: rgba(255,255,255,0.06);
-      color: var(--text);
-    }
-
-    .nav-current {
-      background: rgba(255,255,255,0.04);
-      color: var(--text);
-      border: 1px solid var(--border-soft);
-    }
-
-    /* LAYOUT BASE */
-
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 22px 18px 40px;
-    }
-
-    /* HERO LIBRERIA */
-
-    .hero-shop {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
-      gap: 32px;
-      align-items: center;
-      margin-top: 10px;
-      margin-bottom: 32px;
-    }
-
-    @media (max-width: 900px) {
-      .hero-shop {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .hero-shop-title {
-      font-size: clamp(26px, 4vw, 34px);
-      margin-bottom: 10px;
-      line-height: 1.1;
-    }
-
-    .hero-highlight {
-      color: var(--accent);
-    }
-
-    .hero-shop-subtitle {
-      font-size: 14px;
-      color: var(--muted);
-      max-width: 520px;
-      margin-bottom: 16px;
-    }
-
-    .hero-shop-badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .hero-pill {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      color: var(--muted);
-      background: rgba(255,255,255,0.02);
-    }
-
-    .hero-shop-meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .hero-shop-card {
-      background: radial-gradient(circle at top, #19192b 0, #050509 60%);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.65);
-      border: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .hero-shop-card-header {
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .hero-shop-card-tag {
-      font-size: 10px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(0,166,81,0.7);
-      color: #8fffc1;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-    }
-
-    .hero-shop-card-text {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .hero-shop-card-foot {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .hero-shop-card-foot strong {
-      color: #fff;
-    }
-
-    /* SEZIONE LIBRI */
-
-    .section-shop {
-      margin-top: 10px;
-    }
-
-    .section-shop-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .section-shop-header h2 {
-      font-size: 20px;
-      margin: 0;
-    }
-
-    .section-shop-header p {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 22px;
-    }
-
-    .book-card {
-      background: var(--card);
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 8px 22px rgba(0,0,0,0.5);
-      display: flex;
-      flex-direction: column;
-      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
-    }
-
-    .book-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.7);
-      border-color: rgba(255,255,255,0.20);
-    }
-
-    .book-cover-wrap {
-      position: relative;
-      width: 100%;
-      padding-top: 140%;
-      overflow: hidden;
-      background: #000;
-    }
-
-    .book-cover-wrap img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .35s ease;
-    }
-
-    .book-card:hover .book-cover-wrap img {
-      transform: scale(1.03);
-    }
-
-    .book-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      background: rgba(0,0,0,0.65);
-      border: 1px solid rgba(255,255,255,0.4);
-      color: #fff;
-    }
-
-    .book-badge.green {
-      background: rgba(0,166,81,0.85);
-      border-color: rgba(0,0,0,0.4);
-    }
-
-    .book-content {
-      padding: 12px 14px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .book-title {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .book-subtitle {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .book-meta {
-      font-size: 11px;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .book-desc {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .book-footer {
-      margin-top: 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .book-price {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .book-price .old {
-      font-size: 11px;
-      text-decoration: line-through;
-      color: var(--muted);
-      margin-right: 4px;
-    }
-
-    .book-format {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .btn-buy {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      box-shadow: 0 6px 18px rgba(0,166,81,0.5);
-      transition: filter .2s ease, transform .12s ease, box-shadow .2s ease;
-    }
-
-    .btn-buy:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(0,166,81,0.65);
-    }
-
-    .btn-buy .icon {
-      font-size: 13px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      border-top: 1px solid var(--border-soft);
-      padding: 12px 18px 18px;
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-      background: radial-gradient(circle at bottom, #151525 0, #050509 55%);
-      margin-top: 32px;
-    }
-
-    @media (max-width: 600px) {
-      .brand img {
-        height: 70px;
-      }
-    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
   <header>
-    <div class="nav-inner">
-      <a href="https://www.grandangoloagrigento.it/" class="brand" target="_blank" rel="noopener">
-        <img src="https://raw.githubusercontent.com/jgnewland/grandangolo/refs/heads/main/logo-grandangolo.png.png"
-             alt="Grandangolo">
+    <div class="wrap nav">
+      <a href="https://www.grandangoloagrigento.it/" target="_blank" rel="noopener">
+        <img src="/logo-grandangolo.png.png" alt="Grandangolo">
       </a>
       <nav>
         <a href="https://edicola.grandangoloregionale.it">EDICOLA</a>
         <a href="/podcast.html">PODCAST</a>
-        <a href="#" class="nav-current">LIBRI</a>
-        <a href="https://www.grandangoloagrigento.it/">SITO PRINCIPALE</a>
+        <a href="#" class="on">LIBRI</a>
+        <a href="https://www.grandangoloagrigento.it/">SITO</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero-shop">
+  <div class="avviso">Offerta cofanetto valida solo nelle edicole e librerie</div>
+
+  <!-- APERTURA: il cofanetto -->
+  <section class="hero">
+    <div class="wrap hero-g">
       <div>
-        <h1 class="hero-shop-title">
-          La <span class="hero-highlight">libreria</span> di Grandangolo.
-        </h1>
-        <p class="hero-shop-subtitle">
-          Libri inchiesta, racconti e approfondimenti sul territorio. Una selezione di titoli
-          firmati dall’autore, acquistabili online con pagamento sicuro.
-        </p>
+        <div class="k">Cofanetto speciale · 3 libri</div>
+        <h1>Gli ultimi cinquant'anni di mafia</h1>
+        <p class="firma">raccontati da <b>Franco Castaldo</b></p>
+        <p class="intro">Dalla cattura dei boss alla guerra tra Cosa nostra e Stidda, fino agli affari di oggi. Tre libri, una sola voce: quella del giornalista che ha raccontato la mafia agrigentina quando farlo costava caro.</p>
 
-        <div class="hero-shop-badge-row">
-          <div class="hero-pill">Pagamento sicuro</div>
-          <div class="hero-pill">Ricevuta immediata via email</div>
-          <div class="hero-pill">Supporto dell'editore</div>
-        </div>
-
-        <div class="hero-shop-meta">
-          Scegli un libro, clicca su <strong>“COMPRA ORA”</strong> e completa il pagamento
-          nella pagina sicura. Nessuna registrazione obbligatoria.
+        <div class="offerta">
+          <div class="bollo" aria-label="Offerta promo: 35 euro invece di 52"><i>OFFERTA PROMO</i><b>35,00€</b><s>anziché <span>52€</span></s></div>
+          <div class="dove">
+            <span class="dove-tag">Nelle migliori edicole<br>e librerie</span>
+            <p>Il cofanetto a <b>35 €</b> si trova <b>solo nelle edicole e nelle librerie</b>: non si compra online. Chiedilo al tuo edicolante o al tuo libraio di fiducia.</p>
+          </div>
         </div>
       </div>
-
-      <aside class="hero-shop-card">
-        <div class="hero-shop-card-header">
-          <span>Come funziona l’acquisto</span>
-          <span class="hero-shop-card-tag">Guida rapida</span>
-        </div>
-        <div class="hero-shop-card-text">
-          1. Seleziona un titolo e clicca su “Compra ora”.<br>
-          2. Verrai reindirizzato in una pagina di pagamento protetta.<br>
-          3. Inserisci i dati richiesti e conferma il pagamento.<br>
-          4. Riceverai la conferma d’ordine (e, se previsto, il file digitale) via email.
-        </div>
-        <div class="hero-shop-card-foot">
-          <strong>Hai dubbi o problemi?</strong><br>
-          Contatta la redazione di Grandangolo per assistenza sugli ordini libri a
-          <strong>redazione@grandangoloregionale.it</strong>.
-        </div>
-      </aside>
-    </section>
-
-    <!-- LIBRI -->
-    <section class="section-shop">
-      <div class="section-shop-header">
-        <h2>La libreria</h2>
-        <p>Sfoglia il catalogo e acquista.</p>
+      <div class="foto">
+        <img class="ritr" src="/widget/libri/castaldo-ritratto.jpg" alt="Franco Castaldo">
       </div>
+    </div>
+  </section>
 
-      <div class="books-grid">
-        <!-- LIBRO 1 -->
-        <article class="book-card">
-          <div class="book-cover-wrap">
-            <img
-              src="https://www.grandangoloagrigento.it/wp-content/uploads/sites/3/2025/11/COPERTINA-MAFIARE-1.png"
-              alt="Titolo libro 1">
-            <div class="book-badge green">ULTIMA USCITA</div>
-          </div>
-          <div class="book-content">
-            <div class="book-title">Mafiare, cosa nostra e stidda, lo stato delle cose 1</div>
-            <div class="book-subtitle">
-            
-            </div>
-            <div class="book-meta">
-              <span>📖 STORIA DELLA MAFIA</span>
-            </div>
-            <div class="book-desc">
-              la storia della mafia agrigentina degli ultimi 50 anni analizzando dinamiche e trasformazioni avvenute nel tempo!
-            </div>
-            <div class="book-footer">
-              <div>
-                <div class="book-price">€ 18,00</div>
-                <div class="book-format">Formato: cartaceo</div>
-              </div>
-              <a
-                href="https://buy.stripe.com/6oU3cx2S46oh2SV5kQ9MY0e"
-                class="btn-buy"
-                target="_blank"
-                rel="noopener">
-                <span class="icon"></span>
-                <span>COMPRA ORA</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- LIBRO 2 -->
-        <article class="book-card">
-          <div class="book-cover-wrap">
-            <img
-              src="https://m.media-amazon.com/images/I/81CV+6c7ADL._SL1328_.jpg"
-              alt="Titolo libro 2">
-            <div class="book-badge">Best seller</div>
-          </div>
-          <div class="book-content">
-            <div class="book-title">La Mafia, la "Stidda"</div>
-            <div class="book-subtitle"></div>
-            <div class="book-meta">
-              <span>STORIA DELLA MAFIA</span>
-            </div>
-            <div class="book-desc">
-              in arrivo!
-            </div>
-            <div class="book-footer">
-              <div>
-                <div class="book-price">
-                  <span class="old">€ 12,00</span>
-                  € 14,00
-                </div>
-                <div class="book-format">Formato: cartaceo </div>
-              </div>
-              <a
-                href="https://buy.stripe.com/TEST_LINK_LIBRO2"
-                class="btn-buy"
-                target="_blank"
-                rel="noopener">
-                <span class="icon"></span>
-                <span>COMPRA ORA</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- LIBRO 3 -->
-        <article class="book-card">
-          <div class="book-cover-wrap">
-            <img
-              src="https://www.unilibro.it/cover/libro/9788890523502B.jpg"
-              alt="Da Falsone a Messina, strade senza ritorno>
-            <div class="book-badge">BEST SELLER</div>
-          </div>
-          <div class="book-content">
-            <div class="book-title">Da Falsone a Messina, strade senza ritorno</div>
-            <div class="book-subtitle"></div>
-            <div class="book-meta">
-              <span>STORIA DELLA MAFIA</span>
-            </div>
-            <div class="book-desc">
-              in arrivo!
-            </div>
-            <div class="book-footer">
-              <div>
-                <div class="book-price">€ 10,00</div>
-                <div class="book-format">Formato: cartaceo </div>
-              </div>
-              <a
-                href="https://buy.stripe.com/TEST_LINK_LIBRO3"
-                class="btn-buy"
-                target="_blank"
-                rel="noopener">
-                <span class="icon"></span>
-                <span>COMPRA ORA</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- altri libri qui... -->
+  <!-- I TRE LIBRI -->
+  <section class="libri">
+    <div class="wrap">
+      <div class="tit-sez">
+        <h2>Nel cofanetto</h2>
+        <p>Tre libri che, letti insieme, ricostruiscono mezzo secolo di mafia in provincia di Agrigento.</p>
       </div>
-    </section>
-  </main>
+      <div class="grid">
+        <article class="libro">
+          <div class="cop"><img src="/widget/libri/cover-falsone.jpg" alt="Copertina di Da Falsone a Messina, strade senza ritorno"></div>
+          <div class="txt">
+            <span class="num">Libro 1</span>
+            <h3>Da Falsone a Messina, strade senza ritorno</h3>
+            <p class="sot">La cattura, la storia, gli interessi, la successione: vite e destini paralleli di due boss della mafia. Con la prefazione di Enrico Deaglio.</p>
+            <div class="note">Edizioni Grandangolo</div>
+          </div>
+        </article>
+        <article class="libro">
+          <div class="cop"><img src="/widget/libri/cover-mafiare.jpg" alt="Copertina di Mafiare"></div>
+          <div class="txt">
+            <span class="num">Libro 2</span>
+            <h3>Mafiare</h3>
+            <p class="sot">Cosa nostra e Stidda: lo stato delle cose. Gli ultimi cinquant'anni della mafia agrigentina, con le sue trasformazioni. Saggio introduttivo di Luigi Patronaggio.</p>
+            <div class="note">Edizioni Grandangolo · da solo anche online, <b>18 €</b> <a class="compra" href="https://buy.stripe.com/6oU3cx2S46oh2SV5kQ9MY0e" target="_blank" rel="noopener">Compra →</a></div>
+          </div>
+        </article>
+        <article class="libro">
+          <div class="cop"><img src="/widget/libri/cover-stidda.jpg" alt="Copertina di La Mafia, la Stidda"></div>
+          <div class="txt">
+            <span class="num">Libro 3</span>
+            <h3>La Mafia, la «Stidda»</h3>
+            <p class="sot">I delitti, i rapporti con la politica, l'imprenditoria e l'informazione. Il libro da cui nasce anche il podcast di Grandangolo.</p>
+            <div class="note">Associazione Siciliana della Stampa · Sezione di Agrigento</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- L'AUTORE -->
+  <section class="autore">
+    <div class="wrap">
+      <div class="aut">
+        <img src="/widget/libri/castaldo-ritratto.jpg" alt="Franco Castaldo">
+        <div>
+          <blockquote>Raccontare la mafia per quello che è: senza sconti, senza paura.</blockquote>
+          <p><b>Franco Castaldo</b> ha fondato Grandangolo e per oltre vent'anni ne ha guidato la redazione. Le sue «Storie di piccola mafia» sono andate in onda su Mixer, su Rai 2, con Giovanni Minoli ed Enrico Deaglio, e poi sulle televisioni di Svezia, Giappone e Germania.</p>
+          <p>Ci ha lasciati nell'ottobre del 2026. Questi libri sono la sua eredità: il racconto più completo della mafia agrigentina, scritto da chi l'ha vista da vicino.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHIUSURA -->
+  <section class="chiusa">
+    <div class="wrap">
+      <div class="box">
+        <h2>Lo trovi in edicola e in libreria</h2>
+        <p>Il cofanetto con i tre libri costa <b>35 € invece di 52 €</b>. L'offerta è valida solo nei punti vendita: edicole e librerie.</p>
+        <span class="presto">A breve l'elenco dei punti vendita</span>
+        <div class="info">Per informazioni: <a href="mailto:redazione@grandangoloregionale.it">redazione@grandangoloregionale.it</a></div>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    Libreria di Grandangolo – Vendita libri dell’autore. Tutti i diritti riservati.
+    <img src="/logo-settimanale.png" alt="Grandangolo">
+    Libreria di Grandangolo · Fondato da Franco Castaldo
   </footer>
 
 </body>
