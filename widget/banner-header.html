@@ -56,9 +56,27 @@
   .st-d{font-size:3cqw;line-height:1;text-transform:uppercase;color:#fff}
   .st-p{font:600 1.05cqw/1.25 Inter,system-ui,sans-serif;color:#cfcac0;letter-spacing:.02em}
   .st-btn[hidden]{display:none}
+  /* banner «Cofanetto speciale · 3 libri» di Franco Castaldo — stessa grafica del post */
+  .cf{position:relative;aspect-ratio:2046/297;border-radius:8px;overflow:hidden;container-type:inline-size;background:#0d0d0d;color:#f4efe4;font-family:'Playfair Display',Georgia,serif}
+  .cf-foto{position:absolute;left:0;top:0;height:100%;width:auto;border-radius:0;-webkit-mask-image:linear-gradient(90deg,#000 65%,transparent);mask-image:linear-gradient(90deg,#000 65%,transparent)}
+  .cf-txt{position:absolute;left:14cqw;top:50%;transform:translateY(-50%);width:31cqw}
+  .cf-k{display:flex;align-items:center;gap:.8cqw;font:700 .95cqw/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:#d2352b;text-transform:uppercase;margin-bottom:.9cqw;white-space:nowrap}
+  .cf-k::before{content:"";width:2.4cqw;height:.14cqw;background:#d2352b}
+  .cf-h{font-weight:800;font-size:2.45cqw;line-height:1.04}
+  .cf-s{font-style:italic;font-size:1.45cqw;line-height:1.2;margin-top:.7cqw;color:#e8e1d2}
+  .cf-s b{color:#d2352b;font-weight:600}
+  .cf-libri{position:absolute;left:44cqw;top:6%;height:88%;width:auto;border-radius:.2cqw}
+  .cf-prezzo{position:absolute;left:70.5cqw;top:50%;transform:translateY(-50%) rotate(-6deg);width:11cqw;height:11cqw;border-radius:50%;background:#b8211b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Oswald,'Arial Narrow',Impact,sans-serif;color:#fff;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.6)}
+  .cf-prezzo i{font-style:normal;font-size:.95cqw;letter-spacing:.18em;font-weight:600}
+  .cf-prezzo b{font-size:3.5cqw;line-height:1;font-weight:700}
+  .cf-prezzo s{font-size:1.15cqw;text-decoration:none}
+  .cf-prezzo s span{text-decoration:line-through;text-decoration-thickness:.12cqw}
+  .cf-dx{position:absolute;right:2.4cqw;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:.8cqw;text-align:right}
+  .cf-dove{font:700 .95cqw/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f4efe4}
+  .cf-btn{background:#b8211b;color:#fff;font:800 1.3cqw/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:1.05cqw 1.8cqw;border-radius:99cqw;white-space:nowrap}
   .st-btn{background:#FFE11E;color:#111;font:800 1.35cqw/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:1.05cqw 2cqw;border-radius:99cqw;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Playfair+Display:ital,wght@0,800;1,400;1,600&family=Oswald:wght@600;700&family=Inter:wght@700;800&display=swap">
 </head>
 <body>
   <!-- target="_top" apre il sito nella finestra intera, non dentro l'iframe -->
@@ -79,11 +97,28 @@
         </div>
       </div>
     </a>
-    <!-- 2) la nuova app: porta all'invito per installarla -->
+    <!-- 2) il cofanetto dei tre libri di Franco Castaldo: porta alla libreria dell'edicola -->
+    <a href="https://edicola.grandangoloregionale.it/libreria" target="_top" rel="noopener" aria-label="Cofanetto speciale: tre libri di Franco Castaldo a 35 euro anziché 52">
+      <div class="cf">
+        <img class="cf-foto" src="libri/castaldo-foto.jpg" alt="">
+        <div class="cf-txt">
+          <div class="cf-k">Cofanetto speciale · 3 libri</div>
+          <div class="cf-h">Gli ultimi cinquant'anni<br>di mafia</div>
+          <div class="cf-s">raccontati da <b>Franco Castaldo</b></div>
+        </div>
+        <img class="cf-libri" src="libri/cofanetto-libri.jpg" alt="Da Falsone a Messina, Mafiare, La Mafia, la Stidda">
+        <div class="cf-prezzo"><i>OFFERTA PROMO</i><b>35,00€</b><s>anziché <span>52€</span></s></div>
+        <div class="cf-dx">
+          <div class="cf-dove">In edicola<br>e in libreria</div>
+          <span class="cf-btn">ACQUISTALO →</span>
+        </div>
+      </div>
+    </a>
+    <!-- 3) la nuova app: porta all'invito per installarla -->
     <a href="https://www.grandangoloregionale.it/scarica-app/" target="_top" rel="noopener">
       <img src="banner-app.jpg" alt="Scarica la nuova app Grandangolo">
     </a>
-    <!-- 3) Grandangolo Regionale -->
+    <!-- 4) Grandangolo Regionale -->
     <a href="https://www.grandangoloregionale.it/" target="_top" rel="noopener">
       <img src="https://www.grandangoloagrigento.it/wp-content/uploads/sites/3/2026/09/ChatGPT-Image-7-set-2026-16_38_39-e1788792867827.png" alt="Grandangolo Regionale">
     </a>
