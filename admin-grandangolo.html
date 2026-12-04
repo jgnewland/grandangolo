@@ -2746,6 +2746,8 @@ function buildGrazieHtml(num, data, codice, cover){
   return lines.join(NL);
 }
 
+/* per la sezione «Invia via Gmail», che sta fuori da questo blocco */
+window.showRes=showRes; window.loadNumeri=loadNumeri; window._gmDati=function(){ return {users:users,prefs:prefs}; };
 }); // end DOMContentLoaded
 var GM_CODICE_GS="/* Grandangolo — invio del giornale dalla tua Gmail.\n   Lo usa il pannello Admin Grandangolo (sezione «Invia via Gmail»).\n   Nessuno dei destinatari vede gli indirizzi degli altri. */\n\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var chiave = PropertiesService.getScriptProperties().getProperty('CHIAVE');\n    if (!chiave || d.chiave !== chiave) return risposta({ ok: false, errore: 'Chiave segreta sbagliata.' });\n\n    if (d.azione === 'stato') {\n      return risposta({ ok: true, quota: MailApp.getRemainingDailyQuota(), email: Session.getEffectiveUser().getEmail() });\n    }\n\n    if (d.azione === 'pdf') {\n      var blob = Utilities.newBlob(Utilities.base64Decode(d.base64), 'application/pdf', d.nome || 'Grandangolo.pdf');\n      var file = cartella().createFile(blob);\n      return risposta({ ok: true, fileId: file.getId() });\n    }\n\n    if (d.azione === 'invia') {\n      var opz = { htmlBody: d.html, name: d.mittente || 'Grandangolo' };\n      if (d.rispondiA) opz.replyTo = d.rispondiA;\n      if (d.fileId) opz.attachments = [DriveApp.getFileById(d.fileId).getBlob()];\n      var inviati = [], falliti = [];\n      if (d.modo === 'ccn') {\n        var io = Session.getEffectiveUser().getEmail();\n        opz.bcc = d.destinatari.join(',');\n        try { GmailApp.sendEmail(io, d.oggetto, d.testo, opz); inviati = d.destinatari; }\n        catch (err) { falliti = d.destinatari.map(function (a) { return { a: a, e: String(err) }; }); }\n      } else {\n        d.destinatari.forEach(function (a) {\n          try { GmailApp.sendEmail(a, d.oggetto, d.testo, opz); inviati.push(a); }\n          catch (err) { falliti.push({ a: a, e: String(err) }); }\n        });\n      }\n      return risposta({ ok: true, inviati: inviati, falliti: falliti, quota: MailApp.getRemainingDailyQuota() });\n    }\n    return risposta({ ok: false, errore: 'Azione sconosciuta.' });\n  } catch (err) {\n    return risposta({ ok: false, errore: String(err) });\n  }\n}\n\nfunction doGet() { return risposta({ ok: true, messaggio: 'Servizio di invio Grandangolo attivo.' }); }\n\nfunction cartella() {\n  var it = DriveApp.getFoldersByName('Grandangolo - PDF inviati');\n  return it.hasNext() ? it.next() : DriveApp.createFolder('Grandangolo - PDF inviati');\n}\n\nfunction risposta(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n\n/* Esegui questa funzione UNA volta dall'editor: chiede i permessi a Gmail e Drive. */\nfunction autorizza() {\n  Logger.log('Invii rimasti oggi: ' + MailApp.getRemainingDailyQuota());\n  cartella();\n}\n";
 // ── INVIA VIA GMAIL ───────────────────────────────────────────────
@@ -2886,8 +2888,9 @@ function gmConta(){
   document.getElementById("gm-conta").textContent=t;
 }
 function gmAggiungiUtenti(soloAvvisi){
-  var pm={}; (prefs||[]).forEach(function(p){ pm[p.user_id]=p.data; });
-  var l=(users||[]).filter(function(u){ if(!soloAvvisi) return true; var p=pm[u.id]; return !p||p.nuova_uscita!==false; }).map(function(u){ return u.email; });
+  var D=window._gmDati?window._gmDati():{users:[],prefs:[]};
+  var pm={}; (D.prefs||[]).forEach(function(p){ pm[p.user_id]=p.data; });
+  var l=(D.users||[]).filter(function(u){ if(!soloAvvisi) return true; var p=pm[u.id]; return !p||p.nuova_uscita!==false; }).map(function(u){ return u.email; });
   var ta=document.getElementById("gm-dest");
   var tutti=gmIndirizzi(ta.value+"\n"+l.join("\n"));
   ta.value=tutti.join("\n"); gmConta();
