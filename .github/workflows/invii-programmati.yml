@@ -22,7 +22,8 @@ jobs:
     steps:
       - name: Spedisce gli invii scaduti
         run: |
-          curl -sSL --max-time 400 -X POST \
+          # -d senza -X POST: dopo il rinvio di Google curl legge la risposta con GET, come vuole Apps Script
+          curl -sSL --max-time 400 \
             -H "Content-Type: text/plain;charset=utf-8" \
             -d '{"azione":"esegui"}' \
             "https://script.google.com/macros/s/AKfycbzJfsx5SsGXvVe1Swl7recqG0kEzFw_yPVkbFkmR18VoMDjwxqWFxdLfOdsbUvwk5pAzw/exec"
