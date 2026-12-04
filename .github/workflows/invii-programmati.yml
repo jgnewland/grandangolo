@@ -1,0 +1,29 @@
+name: Invii programmati Gmail
+
+# Ogni 10 minuti (circa) chiede allo script Google «Grandangolo invii» di spedire
+# gli invii programmati dall'Admin la cui ora è arrivata. Lo script manda solo
+# ciò che è già programmato: questa chiamata non contiene dati né chiavi.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: invii-programmati
+  cancel-in-progress: false
+
+jobs:
+  esegui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Spedisce gli invii scaduti
+        run: |
+          curl -sSL --max-time 400 -X POST \
+            -H "Content-Type: text/plain;charset=utf-8" \
+            -d '{"azione":"esegui"}' \
+            "https://script.google.com/macros/s/AKfycbzJfsx5SsGXvVe1Swl7recqG0kEzFw_yPVkbFkmR18VoMDjwxqWFxdLfOdsbUvwk5pAzw/exec"
+          echo
