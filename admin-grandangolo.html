@@ -44,6 +44,19 @@ a{color:inherit;text-decoration:none}
 .sb-ft button{width:100%;padding:9px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);color:#888;font-size:12px;cursor:pointer;font-family:inherit}
 .sb-ft button:hover{background:rgba(255,80,80,0.08);border-color:rgba(255,80,80,0.3);color:#ff9090}
 .main{margin-left:220px;padding:28px;min-height:100vh}
+.gm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.gm-prev-col{position:sticky;top:20px}
+.gm-prev-wrap{background:#ece8df;border-radius:10px;overflow:hidden;height:calc(100vh - 140px);min-height:520px;display:flex;justify-content:center}
+.gm-prev-wrap iframe{width:100%;height:100%;border:0;background:#ece8df;transition:width .2s}
+.gm-prev-wrap.tel iframe{width:380px;max-width:100%}
+.gm-vista.on{background:rgba(0,166,81,0.15);border-color:rgba(0,166,81,0.4);color:#8fffc1}
+.gm-chk{display:flex;align-items:center;gap:9px;font-size:13px;color:#ddd;margin-top:8px;cursor:pointer}
+.gm-bar{height:8px;border-radius:99px;background:rgba(255,255,255,0.07);overflow:hidden;margin-top:14px}
+.gm-bar div{height:100%;background:#00a651;width:0;transition:width .3s}
+.gm-log{max-height:160px;overflow:auto;font-size:12px;color:#aaa;margin-top:10px;font-family:monospace;line-height:1.6}
+.gm-log .ko{color:#ff9090}
+.f input[type=file]{padding:9px 12px}
+@media(max-width:1100px){.gm-grid{grid-template-columns:1fr}.gm-prev-col{position:static}.gm-prev-wrap{height:640px}}
 .pg{display:none}
 .pg.on{display:block}
 .pg-title{font-size:22px;font-weight:800;margin-bottom:4px}
@@ -165,6 +178,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:#00a651;cursor:pointer}
     <div class="nav-i" data-pg="grazie">&#127881; Pagina ringraziamento</div>
     <div class="nav-i" data-pg="widget">&#128248; Widget settimanale</div>
     <div class="nav-i" data-pg="avvisi">&#128226; Bacheca avvisi</div>
+    <div class="nav-i" data-pg="gmail">&#9993;&#65039; Invia via Gmail</div>
     <div class="nav-i" data-pg="offerta">&#127873; Offerta speciale</div>
     <div class="nav-i" data-pg="analytics">&#128200; Visite sito</div>
     <div class="nav-i" data-pg="stripe">&#128179; Storico vendite</div>
@@ -184,6 +198,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:#00a651;cursor:pointer}
     <div class="nav-i" data-pg="grazie">&#127881; Pagina ringraziamento</div>
     <div class="nav-i" data-pg="widget">&#128248; Widget settimanale</div>
     <div class="nav-i" data-pg="avvisi">&#128226; Bacheca avvisi</div>
+    <div class="nav-i" data-pg="gmail">&#9993;&#65039; Invia via Gmail</div>
     <div class="nav-i" data-pg="offerta">&#127873; Offerta speciale</div>
     <div class="nav-i" data-pg="analytics">&#128200; Visite sito</div>
     <div class="nav-i" data-pg="stripe">&#128179; Storico vendite</div>
@@ -746,6 +761,102 @@ input[type=checkbox]{width:16px;height:16px;accent-color:#00a651;cursor:pointer}
     </div>
 
     <!-- STRIPE -->
+    <!-- INVIA VIA GMAIL -->
+    <div class="pg" id="pg-gmail">
+      <div class="pg-title">Invia il giornale via Gmail</div>
+      <div class="pg-sub">Un'email curata con la copertina e il PDF in allegato, spedita dalla tua Gmail. Nessun destinatario vede gli indirizzi degli altri.</div>
+
+      <div class="card" id="gm-conf-card">
+        <div class="card-hdr"><div><div class="card-t">Collegamento a Gmail</div><div class="card-s" id="gm-stato">Non collegato</div></div><button class="ghost" id="gm-guida-btn">Come si collega (una volta sola)</button></div>
+        <div id="gm-guida" style="display:none;font-size:13px;line-height:1.6;color:#ccc;margin-bottom:16px">
+          <ol style="padding-left:20px;display:flex;flex-direction:column;gap:6px">
+            <li>Con l'account Gmail da cui vuoi spedire apri <a href="https://script.google.com/home/projects/create" target="_blank" style="color:#4cde8a">script.google.com → Nuovo progetto</a>. Chiamalo «Grandangolo invii».</li>
+            <li>Cancella quello che c'è e incolla il codice qui sotto (bottone <em>Copia il codice</em>). Salva con il dischetto.</li>
+            <li>A sinistra: <em>Impostazioni progetto</em> (l'ingranaggio) → in fondo <em>Proprietà script</em> → <em>Aggiungi proprietà</em>: nome <strong>CHIAVE</strong>, valore una parola segreta che scegli tu. Salva.</li>
+            <li>Torna nell'editor, scegli la funzione <strong>autorizza</strong> in alto e premi <em>Esegui</em>: Google ti chiede i permessi per Gmail e Drive. Accetta (se dice «app non verificata»: <em>Avanzate → Vai a Grandangolo invii</em>).</li>
+            <li>In alto a destra <em>Esegui il deployment → Nuovo deployment</em> → tipo <em>App web</em>. «Esegui come»: <strong>Me</strong>. «Chi ha accesso»: <strong>Chiunque</strong>. Premi <em>Esegui il deployment</em> e copia l'<em>URL dell'app web</em>.</li>
+            <li>Incolla qui sotto l'URL e la parola segreta, poi <em>Collega</em>. Restano salvati su questo computer.</li>
+          </ol>
+          <textarea id="gm-codice" readonly style="width:100%;height:120px;margin-top:12px;font-family:monospace;font-size:11px;background:#000;color:#8fffc1;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px"></textarea>
+          <button class="ghost" id="gm-copia-codice" style="margin-top:8px">Copia il codice</button>
+        </div>
+        <div class="row2">
+          <div class="f"><label>URL dell'app web (Google Apps Script)</label><input type="url" id="gm-url" placeholder="https://script.google.com/macros/s/.../exec"></div>
+          <div class="f"><label>Parola segreta (CHIAVE)</label><input type="password" id="gm-chiave" placeholder="La parola che hai scelto"></div>
+        </div>
+        <button class="btn btn-sm" id="gm-collega">Collega e controlla</button>
+        <div class="res" id="gm-conf-res"></div>
+      </div>
+
+      <div class="gm-grid">
+        <div>
+          <div class="card">
+            <div class="card-t" style="margin-bottom:16px">1 · Il numero</div>
+            <div class="f"><label>Numero da inviare</label><select id="gm-numero"><option value="">Caricamento numeri…</option></select></div>
+            <div class="f"><label>Allegato PDF del giornale</label>
+              <input type="file" id="gm-pdf" accept="application/pdf">
+              <div class="card-s" id="gm-pdf-info" style="margin-top:6px">Massimo 24 MB (limite di Gmail). Se non alleghi nulla parte solo l'email con il link all'edicola.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-t" style="margin-bottom:16px">2 · Il messaggio</div>
+            <div class="row2">
+              <div class="f"><label>Nome del mittente</label><input type="text" id="gm-mittente" value="Grandangolo"></div>
+              <div class="f"><label>Rispondi a (facoltativo)</label><input type="email" id="gm-rispondi" placeholder="redazione@grandangoloagrigento.it"></div>
+            </div>
+            <div class="f"><label>Oggetto</label><input type="text" id="gm-oggetto"></div>
+            <div class="f"><label>Occhiello</label><input type="text" id="gm-occhiello" value="È in edicola il nuovo numero"></div>
+            <div class="f"><label>Testo (una riga vuota separa i paragrafi)</label><textarea id="gm-testo" style="min-height:150px"></textarea></div>
+            <div class="row2">
+              <div class="f"><label>Bottone</label><input type="text" id="gm-btn-testo" value="Sfoglia il giornale"></div>
+              <div class="f"><label>Link del bottone</label><input type="url" id="gm-btn-link" value="https://edicola.grandangoloregionale.it"></div>
+            </div>
+            <label class="gm-chk"><input type="checkbox" id="gm-cofanetto" checked> Aggiungi il riquadro del cofanetto di Franco Castaldo</label>
+            <label class="gm-chk"><input type="checkbox" id="gm-podcast" checked> Aggiungi il riquadro del podcast «La Mafia, la Stidda»</label>
+          </div>
+
+          <div class="card">
+            <div class="card-t" style="margin-bottom:6px">3 · I destinatari</div>
+            <div class="card-s" style="margin-bottom:14px">Incolla gli indirizzi come vuoi (uno per riga, o separati da virgole). Doppioni e indirizzi sbagliati vengono scartati da soli.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+              <button class="ghost" id="gm-add-iscritti">+ Iscritti con avvisi attivi</button>
+              <button class="ghost" id="gm-add-tutti">+ Tutti gli utenti registrati</button>
+              <button class="ghost" id="gm-svuota">Svuota</button>
+            </div>
+            <div class="f"><textarea id="gm-dest" style="min-height:130px;font-family:monospace;font-size:12px" placeholder="mario.rossi@email.it&#10;giulia@esempio.it"></textarea></div>
+            <div class="card-s" id="gm-conta">0 destinatari</div>
+            <div class="f" style="margin-top:14px"><label>Modo di invio</label>
+              <select id="gm-modo">
+                <option value="singole">Un'email per ciascuno (consigliato: più personale, finisce meno nello spam)</option>
+                <option value="ccn">Un'unica email con tutti in Ccn (copia nascosta)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-t" style="margin-bottom:6px">4 · Invio</div>
+            <div class="card-s" style="margin-bottom:14px">Prima manda una prova a te stesso. Gmail permette un numero limitato di destinatari al giorno (circa 100 con un account Gmail normale, 1.500 con Google Workspace): se finiscono, l'invio si ferma e domani riprendi da dove eri rimasto.</div>
+            <div class="row2">
+              <div class="f"><label>Email per la prova</label><input type="email" id="gm-prova-a" placeholder="la-tua@gmail.com"></div>
+              <div class="f" style="display:flex;align-items:flex-end"><button class="ghost" id="gm-prova" style="width:100%;padding:11px">Invia una prova</button></div>
+            </div>
+            <button class="btn btn-lg btn-w" id="gm-invia">Invia a tutti</button>
+            <div class="gm-bar" id="gm-bar" style="display:none"><div id="gm-bar-in"></div></div>
+            <div class="res" id="gm-res"></div>
+            <div id="gm-log" class="gm-log"></div>
+          </div>
+        </div>
+
+        <div class="gm-prev-col">
+          <div class="card" style="padding:14px">
+            <div class="card-hdr" style="margin-bottom:10px"><div class="card-t">Anteprima</div><div style="display:flex;gap:6px"><button class="ghost gm-vista on" data-v="pc">Computer</button><button class="ghost gm-vista" data-v="tel">Telefono</button></div></div>
+            <div class="gm-prev-wrap"><iframe id="gm-prev" title="Anteprima email"></iframe></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="pg" id="pg-stripe">
       <div class="pg-title">Storico vendite</div>
       <div class="pg-sub">Ultimi pagamenti ricevuti tramite Stripe.</div>
@@ -874,6 +985,7 @@ document.querySelectorAll(".nav-i[data-pg]").forEach(function(el){
     if(pg==="stripe") loadStripe();
     if(pg==="grazie") initGrazie();
     if(pg==="widget") wgCaricaNumeri();
+    if(pg==="gmail") initGmail();
   };
 });
 
@@ -1942,6 +2054,7 @@ mobDrawer&&mobDrawer.querySelectorAll(".nav-i[data-pg]").forEach(function(el){
     if(pg==="stripe") loadStripe();
     if(pg==="grazie") initGrazie();
     if(pg==="widget") wgCaricaNumeri();
+    if(pg==="gmail") initGmail();
   };
 });
 var mobLogout=document.getElementById("mob-logout-btn");
@@ -2634,6 +2747,240 @@ function buildGrazieHtml(num, data, codice, cover){
 }
 
 }); // end DOMContentLoaded
+var GM_CODICE_GS="/* Grandangolo — invio del giornale dalla tua Gmail.\n   Lo usa il pannello Admin Grandangolo (sezione «Invia via Gmail»).\n   Nessuno dei destinatari vede gli indirizzi degli altri. */\n\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var chiave = PropertiesService.getScriptProperties().getProperty('CHIAVE');\n    if (!chiave || d.chiave !== chiave) return risposta({ ok: false, errore: 'Chiave segreta sbagliata.' });\n\n    if (d.azione === 'stato') {\n      return risposta({ ok: true, quota: MailApp.getRemainingDailyQuota(), email: Session.getEffectiveUser().getEmail() });\n    }\n\n    if (d.azione === 'pdf') {\n      var blob = Utilities.newBlob(Utilities.base64Decode(d.base64), 'application/pdf', d.nome || 'Grandangolo.pdf');\n      var file = cartella().createFile(blob);\n      return risposta({ ok: true, fileId: file.getId() });\n    }\n\n    if (d.azione === 'invia') {\n      var opz = { htmlBody: d.html, name: d.mittente || 'Grandangolo' };\n      if (d.rispondiA) opz.replyTo = d.rispondiA;\n      if (d.fileId) opz.attachments = [DriveApp.getFileById(d.fileId).getBlob()];\n      var inviati = [], falliti = [];\n      if (d.modo === 'ccn') {\n        var io = Session.getEffectiveUser().getEmail();\n        opz.bcc = d.destinatari.join(',');\n        try { GmailApp.sendEmail(io, d.oggetto, d.testo, opz); inviati = d.destinatari; }\n        catch (err) { falliti = d.destinatari.map(function (a) { return { a: a, e: String(err) }; }); }\n      } else {\n        d.destinatari.forEach(function (a) {\n          try { GmailApp.sendEmail(a, d.oggetto, d.testo, opz); inviati.push(a); }\n          catch (err) { falliti.push({ a: a, e: String(err) }); }\n        });\n      }\n      return risposta({ ok: true, inviati: inviati, falliti: falliti, quota: MailApp.getRemainingDailyQuota() });\n    }\n    return risposta({ ok: false, errore: 'Azione sconosciuta.' });\n  } catch (err) {\n    return risposta({ ok: false, errore: String(err) });\n  }\n}\n\nfunction doGet() { return risposta({ ok: true, messaggio: 'Servizio di invio Grandangolo attivo.' }); }\n\nfunction cartella() {\n  var it = DriveApp.getFoldersByName('Grandangolo - PDF inviati');\n  return it.hasNext() ? it.next() : DriveApp.createFolder('Grandangolo - PDF inviati');\n}\n\nfunction risposta(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n\n/* Esegui questa funzione UNA volta dall'editor: chiede i permessi a Gmail e Drive. */\nfunction autorizza() {\n  Logger.log('Invii rimasti oggi: ' + MailApp.getRemainingDailyQuota());\n  cartella();\n}\n";
+// ── INVIA VIA GMAIL ───────────────────────────────────────────────
+// L'email parte dalla Gmail di chi ha collegato il proprio Google Apps Script (vedi la guida nella pagina).
+var GM_BASE="https://edicola.grandangoloregionale.it";
+var GM_LOGO="https://www.grandangoloagrigento.it/wp-content/uploads/sites/3/2025/11/Progetto-senza-titolo-8.png";
+var gmPronto=false, gmPdf=null, gmInvioInCorso=false;
+
+function gmLS(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){ return null; } }
+function gmEsc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function gmIndirizzi(txt){
+  var visti={}, out=[];
+  (txt||"").split(/[\s,;]+/).forEach(function(a){
+    a=a.trim().replace(/^<|>$/g,"").toLowerCase();
+    if(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(a) && !visti[a]){ visti[a]=1; out.push(a); }
+  });
+  return out;
+}
+function gmNumeroScelto(){ var i=document.getElementById("gm-numero").value; return (window._numeri||[])[+i]||null; }
+
+function initGmail(){
+  if(!gmPronto){
+    gmPronto=true;
+    document.getElementById("gm-codice").value=GM_CODICE_GS;
+    document.getElementById("gm-url").value=gmLS("gm_url")||"";
+    document.getElementById("gm-chiave").value=gmLS("gm_chiave")||"";
+    document.getElementById("gm-prova-a").value=gmLS("gm_prova")||"";
+    document.getElementById("gm-guida-btn").onclick=function(){ var g=document.getElementById("gm-guida"); g.style.display=g.style.display==="none"?"block":"none"; };
+    document.getElementById("gm-copia-codice").onclick=function(){ var b=this; navigator.clipboard.writeText(GM_CODICE_GS).then(function(){ b.textContent="Copiato!"; setTimeout(function(){ b.textContent="Copia il codice"; },2000); }); };
+    document.getElementById("gm-collega").onclick=gmCollega;
+    document.getElementById("gm-numero").onchange=function(){ gmCompilaDaNumero(); gmAggiorna(); };
+    ["gm-oggetto","gm-occhiello","gm-testo","gm-btn-testo","gm-btn-link","gm-cofanetto","gm-podcast","gm-mittente"].forEach(function(id){ var el=document.getElementById(id); el.oninput=gmAggiorna; el.onchange=gmAggiorna; });
+    document.getElementById("gm-dest").oninput=gmConta;
+    document.getElementById("gm-add-iscritti").onclick=function(){ gmAggiungiUtenti(true); };
+    document.getElementById("gm-add-tutti").onclick=function(){ gmAggiungiUtenti(false); };
+    document.getElementById("gm-svuota").onclick=function(){ document.getElementById("gm-dest").value=""; gmConta(); };
+    document.getElementById("gm-pdf").onchange=gmLeggiPdf;
+    document.getElementById("gm-prova").onclick=function(){ var a=gmIndirizzi(document.getElementById("gm-prova-a").value); if(!a.length){ showRes("gm-res","Scrivi l'indirizzo a cui mandare la prova.","err"); return; } gmLS("gm_prova",a[0]); gmInvia([a[0]],true); };
+    document.getElementById("gm-invia").onclick=function(){ gmInvia(gmIndirizzi(document.getElementById("gm-dest").value),false); };
+    document.querySelectorAll(".gm-vista").forEach(function(b){ b.onclick=function(){ document.querySelectorAll(".gm-vista").forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on"); document.querySelector(".gm-prev-wrap").classList.toggle("tel", b.getAttribute("data-v")==="tel"); }; });
+    if(gmLS("gm_url")&&gmLS("gm_chiave")) gmCollega(true);
+  }
+  gmCaricaNumeri();
+}
+
+async function gmCaricaNumeri(){
+  var sel=document.getElementById("gm-numero");
+  if(!window._numeri) { try{ await loadNumeri(); }catch(e){} }
+  var nn=(window._numeri||[]).filter(function(n){ return n.status!=="draft"; });
+  var prima=sel.value;
+  sel.innerHTML=nn.length?"":'<option value="">Nessun numero trovato</option>';
+  nn.forEach(function(n){ var i=window._numeri.indexOf(n); var o=document.createElement("option"); o.value=i; o.textContent=n.title+(n.subtitle?" · "+n.subtitle:""); sel.appendChild(o); });
+  if(prima!=="" && sel.querySelector('option[value="'+prima+'"]')) sel.value=prima; else { gmCompilaDaNumero(); }
+  gmAggiorna(); gmConta();
+}
+function gmCompilaDaNumero(){
+  var n=gmNumeroScelto(); if(!n) return;
+  var t=n.title.replace(/\s+/g," ");
+  document.getElementById("gm-oggetto").value=t+(n.subtitle?" · "+n.subtitle:"")+" — il giornale in allegato";
+  document.getElementById("gm-testo").value="Ciao,\n\nè uscito "+t+(n.subtitle?" del "+n.subtitle:"")+". Te lo mandiamo in allegato, in PDF: lo puoi leggere sul telefono, sul tablet o sul computer, anche senza connessione.\n\nDentro trovi la cronaca, le inchieste e le storie di Agrigento e della provincia, raccontate come le raccontiamo da ventidue anni: senza giri di parole.\n\nBuona lettura,\nla redazione di Grandangolo";
+}
+
+function gmComponi(){
+  var n=gmNumeroScelto()||{title:"Grandangolo Settimanale",subtitle:"",cover:""};
+  var v=function(id){ return document.getElementById(id).value; };
+  var link=v("gm-btn-link")||GM_BASE;
+  var par=v("gm-testo").split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(Boolean)
+    .map(function(p){ return '<p style="margin:0 0 16px;font-family:Georgia,\'Times New Roman\',serif;font-size:17px;line-height:1.6;color:#2a2a2a">'+gmEsc(p).replace(/\n/g,"<br>")+'</p>'; }).join("");
+  var conPdf=!!gmPdf;
+  var F='font-family:Helvetica,Arial,sans-serif;';
+  var h='<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+gmEsc(v("gm-oggetto"))+'</title></head>'
+  +'<body style="margin:0;padding:0;background:#ece8df">'
+  +'<div style="display:none;max-height:0;overflow:hidden;color:#ece8df">'+gmEsc(v("gm-occhiello")+": "+n.title+(n.subtitle?" · "+n.subtitle:""))+'</div>'
+  +'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ece8df"><tr><td align="center" style="padding:24px 12px">'
+  +'<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:6px;overflow:hidden">'
+  // testata
+  +'<tr><td align="center" style="background:#0b0b0b;padding:26px 24px 22px"><a href="'+gmEsc(GM_BASE)+'"><img src="'+GM_LOGO+'" width="230" alt="Grandangolo Settimanale" style="display:block;width:230px;max-width:70%;height:auto;border:0"></a></td></tr>'
+  +'<tr><td style="background:#00a651;height:5px;line-height:5px;font-size:0">&nbsp;</td></tr>'
+  // titolo
+  +'<tr><td align="center" style="padding:34px 36px 8px">'
+  +'<div style="'+F+'font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#00a651">'+gmEsc(v("gm-occhiello"))+'</div>'
+  +'<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:32px;line-height:1.15;font-weight:700;color:#111;margin-top:12px">'+gmEsc(n.title)+'</div>'
+  +(n.subtitle?'<div style="font-family:Georgia,serif;font-style:italic;font-size:18px;color:#666;margin-top:8px">'+gmEsc(n.subtitle)+'</div>':'')
+  +'</td></tr>'
+  // copertina
+  +(n.cover?'<tr><td align="center" style="padding:22px 36px 6px"><a href="'+gmEsc(link)+'"><img src="'+gmEsc(n.cover)+'" width="360" alt="La prima pagina" style="display:block;width:360px;max-width:100%;height:auto;border:1px solid #ddd;box-shadow:0 10px 30px rgba(0,0,0,.25)"></a></td></tr>':'')
+  // allegato
+  +(conPdf?'<tr><td align="center" style="padding:18px 36px 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="background:#f4f1ea;border:1px solid #e3ddd0;border-radius:6px"><tr>'
+    +'<td style="padding:10px 12px 10px 14px"><div style="'+F+'background:#c62828;color:#fff;font-size:11px;font-weight:700;padding:6px 7px;border-radius:3px">PDF</div></td>'
+    +'<td style="padding:10px 16px 10px 0;'+F+'font-size:14px;color:#333"><strong>Il giornale è in allegato</strong><br><span style="color:#777;font-size:12px">'+gmEsc(gmPdf.name)+' · '+(gmPdf.size/1048576).toFixed(1).replace(".",",")+' MB</span></td></tr></table></td></tr>':'')
+  // testo
+  +'<tr><td style="padding:28px 40px 6px">'+par+'</td></tr>'
+  // bottone
+  +(v("gm-btn-testo")?'<tr><td align="center" style="padding:6px 36px 34px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#00a651;border-radius:999px"><a href="'+gmEsc(link)+'" style="display:inline-block;padding:15px 34px;'+F+'font-size:15px;font-weight:700;color:#ffffff;text-decoration:none">'+gmEsc(v("gm-btn-testo"))+' &rarr;</a></td></tr></table></td></tr>':'');
+  // riquadri
+  if(document.getElementById("gm-cofanetto").checked){
+    h+='<tr><td style="padding:0 24px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0d0d0d;border-radius:6px"><tr>'
+    +'<td width="200" style="padding:16px 0 16px 16px;vertical-align:middle"><a href="'+GM_BASE+'/libreria"><img src="'+GM_BASE+'/widget/libri/cofanetto-libri.jpg" width="184" alt="Il cofanetto" style="display:block;width:184px;max-width:100%;height:auto;border:0"></a></td>'
+    +'<td style="padding:16px 18px;vertical-align:middle">'
+    +'<div style="'+F+'font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e0392e">Cofanetto · 3 libri</div>'
+    +'<div style="font-family:Georgia,serif;font-size:20px;line-height:1.15;font-weight:700;color:#f4efe4;margin-top:6px">Gli ultimi cinquant’anni di mafia raccontati da Franco Castaldo</div>'
+    +'<div style="'+F+'font-size:13px;color:#cfc9bd;margin-top:8px"><strong style="color:#FFE11E;font-size:17px">35 €</strong> anziché <s>52 €</s> · in edicola, in libreria e online</div>'
+    +'<a href="'+GM_BASE+'/libreria" style="display:inline-block;margin-top:10px;'+F+'font-size:13px;font-weight:700;color:#FFE11E;text-decoration:none">Scopri il cofanetto &rarr;</a>'
+    +'</td></tr></table></td></tr>';
+  }
+  if(document.getElementById("gm-podcast").checked){
+    h+='<tr><td style="padding:0 24px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#151515;border-radius:6px"><tr>'
+    +'<td width="130" style="padding:14px 0 14px 14px;vertical-align:middle"><a href="'+GM_BASE+'/podcast"><img src="'+GM_BASE+'/widget/podcast/stidda-copertina.jpg" width="116" alt="La Mafia, la Stidda" style="display:block;width:116px;height:auto;border:0;border-radius:4px"></a></td>'
+    +'<td style="padding:14px 18px;vertical-align:middle">'
+    +'<div style="'+F+'font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ff3b3b">Il nuovo podcast di Grandangolo</div>'
+    +'<div style="margin-top:7px"><span style="'+F+'display:inline-block;background:#FFE11E;color:#0b0b0b;font-size:17px;font-weight:800;text-transform:uppercase;padding:3px 7px">La Mafia, la Stidda</span></div>'
+    +'<div style="'+F+'font-size:13px;color:#cfc9bd;margin-top:8px">Un podcast di Franco Castaldo, dall’11 dicembre su Spotify e su tutte le piattaforme.</div>'
+    +'<a href="'+GM_BASE+'/podcast" style="display:inline-block;margin-top:8px;'+F+'font-size:13px;font-weight:700;color:#FFE11E;text-decoration:none">Ascolta &rarr;</a>'
+    +'</td></tr></table></td></tr>';
+  }
+  // piede
+  h+='<tr><td style="background:#0b0b0b;padding:24px 30px;'+F+'font-size:11px;line-height:1.6;color:#9a9a9a" align="center">'
+  +'<div style="font-family:Georgia,serif;font-style:italic;font-size:14px;color:#e6e1d6;margin-bottom:10px">Da ventidue anni, l’informazione senza giri di parole.</div>'
+  +'<a href="https://www.grandangoloagrigento.it" style="color:#4cde8a;text-decoration:none">grandangoloagrigento.it</a> &nbsp;·&nbsp; <a href="'+GM_BASE+'" style="color:#4cde8a;text-decoration:none">Edicola digitale</a><br><br>'
+  +'Edizioni Grandangolo · Via Mazzini, 187 · 92100 Agrigento · Tel. 0922 822788<br>Registrazione al Tribunale di Agrigento n. 264/04 · ISSN 2499-8907 · R.O.C. 34513<br><br>'
+  +'Ricevi questa email perché sei in contatto con Grandangolo. Se non vuoi riceverne altre, rispondi con «CANCELLAMI».'
+  +'</td></tr></table></td></tr></table></body></html>';
+  return h;
+}
+function gmTestoSemplice(){
+  var n=gmNumeroScelto()||{title:"",subtitle:""};
+  return document.getElementById("gm-occhiello").value+": "+n.title+(n.subtitle?" · "+n.subtitle:"")+"\n\n"+document.getElementById("gm-testo").value+"\n\n"+(document.getElementById("gm-btn-link").value||GM_BASE)+"\n\n—\nEdizioni Grandangolo · Via Mazzini, 187 · 92100 Agrigento\nSe non vuoi ricevere altre email, rispondi con «CANCELLAMI».";
+}
+function gmAggiorna(){
+  var f=document.getElementById("gm-prev"); if(!f) return;
+  f.srcdoc=gmComponi();
+}
+function gmConta(){
+  var a=gmIndirizzi(document.getElementById("gm-dest").value), giaInv=gmGiaInviati();
+  var rest=a.filter(function(x){ return !giaInv[x]; }).length;
+  var t=a.length===1?"1 destinatario":a.length+" destinatari";
+  if(rest<a.length) t+=" · "+(a.length-rest)+" hanno già ricevuto questo numero, ne restano "+rest;
+  document.getElementById("gm-conta").textContent=t;
+}
+function gmAggiungiUtenti(soloAvvisi){
+  var pm={}; (prefs||[]).forEach(function(p){ pm[p.user_id]=p.data; });
+  var l=(users||[]).filter(function(u){ if(!soloAvvisi) return true; var p=pm[u.id]; return !p||p.nuova_uscita!==false; }).map(function(u){ return u.email; });
+  var ta=document.getElementById("gm-dest");
+  var tutti=gmIndirizzi(ta.value+"\n"+l.join("\n"));
+  ta.value=tutti.join("\n"); gmConta();
+}
+function gmLeggiPdf(){
+  var f=document.getElementById("gm-pdf").files[0], info=document.getElementById("gm-pdf-info");
+  gmPdf=null;
+  if(f){
+    if(f.size>24*1048576){ info.innerHTML='<span style="color:#ff9090">Il PDF pesa '+(f.size/1048576).toFixed(1).replace(".",",")+' MB: Gmail non accetta allegati sopra i 25 MB. Usa una versione più leggera del PDF.</span>'; document.getElementById("gm-pdf").value=""; }
+    else { gmPdf={file:f,name:f.name,size:f.size,fileId:null}; info.textContent="Pronto: "+f.name+" · "+(f.size/1048576).toFixed(1).replace(".",",")+" MB"; }
+  }
+  gmAggiorna();
+}
+function gmChiaveNumero(){ var n=gmNumeroScelto(); return "gm_inviati_"+(n?(n.unlockCode||n.title):"x"); }
+function gmGiaInviati(){ try{ return JSON.parse(gmLS(gmChiaveNumero())||"{}"); }catch(e){ return {}; } }
+function gmSegnaInviati(lista){ var g=gmGiaInviati(); lista.forEach(function(a){ g[a]=1; }); gmLS(gmChiaveNumero(),JSON.stringify(g)); }
+
+async function gmChiama(dati){
+  var url=gmLS("gm_url"), chiave=gmLS("gm_chiave");
+  if(!url||!chiave) throw new Error("Prima collega Gmail (in alto).");
+  dati.chiave=chiave;
+  var r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(dati)});
+  var j; try{ j=await r.json(); }catch(e){ throw new Error("Lo script di Google non ha risposto bene. Controlla che il deployment sia «App web», accesso «Chiunque»."); }
+  if(!j.ok) throw new Error(j.errore||"Errore sconosciuto");
+  return j;
+}
+async function gmCollega(silenzioso){
+  var url=document.getElementById("gm-url").value.trim(), chiave=document.getElementById("gm-chiave").value;
+  if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){ if(silenzioso!==true) showRes("gm-conf-res","L'URL deve essere quello dell'app web di Google Apps Script (finisce con /exec).","err"); return; }
+  if(!chiave){ if(silenzioso!==true) showRes("gm-conf-res","Scrivi la parola segreta.","err"); return; }
+  gmLS("gm_url",url); gmLS("gm_chiave",chiave);
+  var st=document.getElementById("gm-stato"); st.textContent="Controllo…";
+  try{
+    var j=await gmChiama({azione:"stato"});
+    st.innerHTML='<span style="color:#4cde8a">● Collegato a '+gmEsc(j.email)+'</span> · invii rimasti oggi: <strong>'+j.quota+'</strong>';
+    if(!document.getElementById("gm-prova-a").value) document.getElementById("gm-prova-a").value=j.email;
+    if(silenzioso!==true) showRes("gm-conf-res","Collegato. Le email partiranno da "+j.email+".","ok");
+    document.getElementById("gm-guida").style.display="none";
+  }catch(e){ st.textContent="Non collegato"; showRes("gm-conf-res",e.message,"err"); }
+}
+function gmLog(t,cl){ var d=document.createElement("div"); if(cl) d.className=cl; d.textContent=t; var l=document.getElementById("gm-log"); l.appendChild(d); l.scrollTop=l.scrollHeight; }
+
+async function gmInvia(lista,prova){
+  if(gmInvioInCorso) return;
+  var oggetto=document.getElementById("gm-oggetto").value.trim();
+  if(!oggetto){ showRes("gm-res","Manca l'oggetto.","err"); return; }
+  if(!gmNumeroScelto()){ showRes("gm-res","Scegli il numero da inviare.","err"); return; }
+  var g=prova?{}:gmGiaInviati();
+  var daFare=lista.filter(function(a){ return !g[a]; });
+  if(!daFare.length){ showRes("gm-res",lista.length?"Tutti questi destinatari hanno già ricevuto questo numero.":"Non ci sono destinatari validi.","err"); return; }
+  var modo=prova?"singole":document.getElementById("gm-modo").value;
+  if(!prova && !confirm("Invio "+(gmPdf?"con il PDF in allegato ":"")+"a "+daFare.length+" destinatari"+(modo==="ccn"?" (in copia nascosta)":", un'email per ciascuno")+". Procedo?")) return;
+  gmInvioInCorso=true;
+  var btns=[document.getElementById("gm-invia"),document.getElementById("gm-prova")]; btns.forEach(function(b){ b.disabled=true; });
+  var bar=document.getElementById("gm-bar"), barIn=document.getElementById("gm-bar-in");
+  bar.style.display="block"; barIn.style.width="0%";
+  document.getElementById("gm-log").innerHTML=""; document.getElementById("gm-res").className="res";
+  var ok=0, ko=0;
+  try{
+    var stato=await gmChiama({azione:"stato"});
+    if(stato.quota<1) throw new Error("Per oggi Gmail non permette altri invii. Riprova domani: chi ha già ricevuto l'email viene saltato.");
+    if(daFare.length>stato.quota){
+      if(!prova && !confirm("Oggi Gmail permette ancora "+stato.quota+" invii su "+daFare.length+". Mando i primi "+stato.quota+" e gli altri domani?")) throw new Error("Invio annullato.");
+      daFare=daFare.slice(0,stato.quota);
+    }
+    if(gmPdf && !gmPdf.fileId){
+      gmLog("Carico il PDF su Google Drive…");
+      var b64=await new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(",")[1]); }; r.onerror=rej; r.readAsDataURL(gmPdf.file); });
+      var up=await gmChiama({azione:"pdf",nome:gmPdf.name,base64:b64});
+      gmPdf.fileId=up.fileId; gmLog("PDF pronto.");
+    }
+    var html=gmComponi(), testo=gmTestoSemplice();
+    var base={azione:"invia",oggetto:(prova?"[PROVA] ":"")+oggetto,html:html,testo:testo,mittente:document.getElementById("gm-mittente").value||"Grandangolo",rispondiA:document.getElementById("gm-rispondi").value.trim(),fileId:gmPdf?gmPdf.fileId:null,modo:modo};
+    var passo=modo==="ccn"?50:15;
+    for(var i=0;i<daFare.length;i+=passo){
+      var pezzo=daFare.slice(i,i+passo);
+      gmLog("Invio "+(i+1)+"–"+(i+pezzo.length)+" di "+daFare.length+"…");
+      var dati=Object.assign({},base,{destinatari:pezzo});
+      var j=await gmChiama(dati);
+      ok+=j.inviati.length; ko+=j.falliti.length;
+      if(!prova) gmSegnaInviati(j.inviati);
+      j.falliti.forEach(function(f){ gmLog("✗ "+f.a+": "+f.e,"ko"); });
+      barIn.style.width=Math.round(100*(i+pezzo.length)/daFare.length)+"%";
+      document.getElementById("gm-stato").innerHTML='<span style="color:#4cde8a">● Collegato a '+gmEsc(stato.email)+'</span> · invii rimasti oggi: <strong>'+j.quota+'</strong>';
+    }
+    var resto=gmIndirizzi(document.getElementById("gm-dest").value).filter(function(a){ return !gmGiaInviati()[a]; }).length;
+    showRes("gm-res",prova?("Prova inviata a "+lista[0]+". Controlla la posta (anche lo spam)."):("Fatto: "+ok+" email inviate"+(ko?", "+ko+" non riuscite":"")+"."+(resto?" Ne restano "+resto+" da mandare: ripremi «Invia a tutti» domani.":"")),ko&&!ok?"err":"ok");
+  }catch(e){
+    showRes("gm-res",(ok?ok+" email inviate prima dell'errore. ":"")+e.message,"err");
+  }
+  gmInvioInCorso=false; btns.forEach(function(b){ b.disabled=false; }); gmConta();
+}
+
 </script>
 <script>
 /* Numero GRATUITO: il codice diventa «GRATIS» e il link Stripe si svuota.
