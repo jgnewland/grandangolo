@@ -55,6 +55,12 @@ a{color:inherit;text-decoration:none}
 .gm-bar div{height:100%;background:#00a651;width:0;transition:width .3s}
 .gm-log{max-height:160px;overflow:auto;font-size:12px;color:#aaa;margin-top:10px;font-family:monospace;line-height:1.6}
 .gm-log .ko{color:#ff9090}
+.gm-prog{display:flex;gap:10px;align-items:flex-end;margin-top:14px;flex-wrap:wrap}
+.gm-prog input[type=datetime-local]{color-scheme:dark}
+.gm-job{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06);flex-wrap:wrap}
+.gm-job:last-child{border-bottom:none}
+.gm-job-t{flex:1;min-width:200px;font-size:13px}
+.gm-job-t div{font-size:12px;color:#888;margin-top:3px}
 .f input[type=file]{padding:9px 12px}
 @media(max-width:1100px){.gm-grid{grid-template-columns:1fr}.gm-prev-col{position:static}.gm-prev-wrap{height:640px}}
 .pg{display:none}
@@ -809,8 +815,8 @@ input[type=checkbox]{width:16px;height:16px;accent-color:#00a651;cursor:pointer}
             <div class="f"><label>Occhiello</label><input type="text" id="gm-occhiello" value="È in edicola il nuovo numero"></div>
             <div class="f"><label>Testo (una riga vuota separa i paragrafi)</label><textarea id="gm-testo" style="min-height:150px"></textarea></div>
             <div class="row2">
-              <div class="f"><label>Bottone</label><input type="text" id="gm-btn-testo" value="Sfoglia il giornale"></div>
-              <div class="f"><label>Link del bottone</label><input type="url" id="gm-btn-link" value="https://edicola.grandangoloregionale.it"></div>
+              <div class="f"><label>Bottone per il PDF (vuoto = niente bottone)</label><input type="text" id="gm-btn-testo" value="Sfoglia o scarica il giornale"></div>
+              <div class="f" style="display:flex;align-items:flex-end"><div class="card-s" style="padding-bottom:8px">Il bottone e la copertina aprono il PDF allegato su Google Drive, da leggere o scaricare: nessun passaggio dall'edicola e dal pagamento. Senza PDF non compaiono.</div></div>
             </div>
             <label class="gm-chk"><input type="checkbox" id="gm-cofanetto" checked> Aggiungi il riquadro del cofanetto di Franco Castaldo</label>
             <label class="gm-chk"><input type="checkbox" id="gm-podcast" checked> Aggiungi il riquadro del podcast «La Mafia, la Stidda»</label>
@@ -841,10 +847,20 @@ input[type=checkbox]{width:16px;height:16px;accent-color:#00a651;cursor:pointer}
               <div class="f"><label>Email per la prova</label><input type="email" id="gm-prova-a" placeholder="la-tua@gmail.com"></div>
               <div class="f" style="display:flex;align-items:flex-end"><button class="ghost" id="gm-prova" style="width:100%;padding:11px">Invia una prova</button></div>
             </div>
-            <button class="btn btn-lg btn-w" id="gm-invia">Invia a tutti</button>
+            <button class="btn btn-lg btn-w" id="gm-invia">Invia a tutti adesso</button>
+            <div class="gm-prog">
+              <div class="f" style="margin:0;flex:1"><label>Oppure programma l'invio per</label><input type="datetime-local" id="gm-quando"></div>
+              <button class="btn" id="gm-programma" style="background:#d4a843;box-shadow:0 4px 16px rgba(212,168,67,0.3);color:#111">Programma l'invio</button>
+            </div>
+            <div class="card-s" style="margin-top:6px">L'invio programmato parte da solo dalla Gmail di Grandangolo, anche a computer spento. Se i destinatari superano il limite del giorno, continua da solo il giorno dopo.</div>
             <div class="gm-bar" id="gm-bar" style="display:none"><div id="gm-bar-in"></div></div>
             <div class="res" id="gm-res"></div>
             <div id="gm-log" class="gm-log"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-hdr"><div><div class="card-t">Invii programmati</div><div class="card-s">Quelli in attesa, in corso e conclusi.</div></div><button class="ghost" id="gm-elenco-agg">Aggiorna</button></div>
+            <div id="gm-elenco"><div class="empty">Collega Gmail per vedere gli invii programmati.</div></div>
           </div>
         </div>
 
@@ -2749,7 +2765,7 @@ function buildGrazieHtml(num, data, codice, cover){
 /* per la sezione «Invia via Gmail», che sta fuori da questo blocco */
 window.showRes=showRes; window.loadNumeri=loadNumeri; window._gmDati=function(){ return {users:users,prefs:prefs}; };
 }); // end DOMContentLoaded
-var GM_CODICE_GS="/* Grandangolo — invio del giornale dalla tua Gmail.\n   Lo usa il pannello Admin Grandangolo (sezione «Invia via Gmail»).\n   Nessuno dei destinatari vede gli indirizzi degli altri. */\n\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var chiave = PropertiesService.getScriptProperties().getProperty('CHIAVE');\n    if (!chiave || d.chiave !== chiave) return risposta({ ok: false, errore: 'Chiave segreta sbagliata.' });\n\n    if (d.azione === 'stato') {\n      return risposta({ ok: true, quota: MailApp.getRemainingDailyQuota(), email: Session.getEffectiveUser().getEmail() });\n    }\n\n    if (d.azione === 'pdf') {\n      var blob = Utilities.newBlob(Utilities.base64Decode(d.base64), 'application/pdf', d.nome || 'Grandangolo.pdf');\n      var file = cartella().createFile(blob);\n      return risposta({ ok: true, fileId: file.getId() });\n    }\n\n    if (d.azione === 'invia') {\n      var opz = { htmlBody: d.html, name: d.mittente || 'Grandangolo' };\n      if (d.rispondiA) opz.replyTo = d.rispondiA;\n      if (d.fileId) opz.attachments = [DriveApp.getFileById(d.fileId).getBlob()];\n      var inviati = [], falliti = [];\n      if (d.modo === 'ccn') {\n        var io = Session.getEffectiveUser().getEmail();\n        opz.bcc = d.destinatari.join(',');\n        try { GmailApp.sendEmail(io, d.oggetto, d.testo, opz); inviati = d.destinatari; }\n        catch (err) { falliti = d.destinatari.map(function (a) { return { a: a, e: String(err) }; }); }\n      } else {\n        d.destinatari.forEach(function (a) {\n          try { GmailApp.sendEmail(a, d.oggetto, d.testo, opz); inviati.push(a); }\n          catch (err) { falliti.push({ a: a, e: String(err) }); }\n        });\n      }\n      return risposta({ ok: true, inviati: inviati, falliti: falliti, quota: MailApp.getRemainingDailyQuota() });\n    }\n    return risposta({ ok: false, errore: 'Azione sconosciuta.' });\n  } catch (err) {\n    return risposta({ ok: false, errore: String(err) });\n  }\n}\n\nfunction doGet() { return risposta({ ok: true, messaggio: 'Servizio di invio Grandangolo attivo.' }); }\n\nfunction cartella() {\n  var it = DriveApp.getFoldersByName('Grandangolo - PDF inviati');\n  return it.hasNext() ? it.next() : DriveApp.createFolder('Grandangolo - PDF inviati');\n}\n\nfunction risposta(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n\n/* Esegui questa funzione UNA volta dall'editor: chiede i permessi a Gmail e Drive. */\nfunction autorizza() {\n  Logger.log('Invii rimasti oggi: ' + MailApp.getRemainingDailyQuota());\n  cartella();\n}\n";
+var GM_CODICE_GS="/* Grandangolo — invio del giornale dalla Gmail di Grandangolo.\n   Lo usa il pannello Admin Grandangolo (sezione «Invia via Gmail»).\n   Nessuno dei destinatari vede gli indirizzi degli altri.\n   Gli invii programmati restano in Drive, nella cartella «Grandangolo - invii programmati». */\n\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var chiave = PropertiesService.getScriptProperties().getProperty('CHIAVE');\n    if (!chiave || d.chiave !== chiave) return risposta({ ok: false, errore: 'Chiave segreta sbagliata.' });\n\n    if (d.azione === 'stato') {\n      return risposta({ ok: true, quota: MailApp.getRemainingDailyQuota(), email: Session.getEffectiveUser().getEmail(), versione: 2 });\n    }\n\n    if (d.azione === 'pdf') {\n      var blob = Utilities.newBlob(Utilities.base64Decode(d.base64), 'application/pdf', d.nome || 'Grandangolo.pdf');\n      var file = cartella('Grandangolo - PDF inviati').createFile(blob);\n      try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {}\n      return risposta({ ok: true, fileId: file.getId(), link: 'https://drive.google.com/file/d/' + file.getId() + '/view' });\n    }\n\n    if (d.azione === 'invia') {\n      var esito = spedisci(d, d.destinatari);\n      return risposta({ ok: true, inviati: esito.inviati, falliti: esito.falliti, quota: MailApp.getRemainingDailyQuota() });\n    }\n\n    if (d.azione === 'programma') {\n      var quando = new Date(d.quando);\n      if (isNaN(quando.getTime()) || quando.getTime() < Date.now() + 60000) return risposta({ ok: false, errore: 'Scegli una data e un’ora nel futuro.' });\n      var lavoro = { id: Utilities.getUuid(), quando: quando.toISOString(), creato: new Date().toISOString(), titolo: d.titolo || d.oggetto,\n        oggetto: d.oggetto, html: d.html, testo: d.testo, mittente: d.mittente, rispondiA: d.rispondiA, fileId: d.fileId, modo: d.modo,\n        daInviare: d.destinatari, inviati: [], falliti: [], stato: 'programmato' };\n      salvaLavoro(lavoro);\n      sveglia(quando);\n      return risposta({ ok: true, id: lavoro.id });\n    }\n\n    if (d.azione === 'elenco') {\n      return risposta({ ok: true, lavori: lavori().map(function (l) {\n        return { id: l.id, quando: l.quando, titolo: l.titolo, oggetto: l.oggetto, stato: l.stato,\n          totale: l.daInviare.length + l.inviati.length + l.falliti.length, inviati: l.inviati.length, falliti: l.falliti.length, restano: l.daInviare.length };\n      }) });\n    }\n\n    if (d.azione === 'annulla') {\n      var f = fileLavoro(d.id);\n      if (f) f.setTrashed(true);\n      return risposta({ ok: true });\n    }\n\n    return risposta({ ok: false, errore: 'Azione sconosciuta.' });\n  } catch (err) {\n    return risposta({ ok: false, errore: String(err) });\n  }\n}\n\nfunction doGet() { return risposta({ ok: true, messaggio: 'Servizio di invio Grandangolo attivo.' }); }\n\n/* Spedisce a una lista di destinatari: una email per ciascuno, oppure una sola in copia nascosta */\nfunction spedisci(d, lista) {\n  var opz = { htmlBody: d.html, name: d.mittente || 'Grandangolo' };\n  if (d.rispondiA) opz.replyTo = d.rispondiA;\n  if (d.fileId) opz.attachments = [DriveApp.getFileById(d.fileId).getBlob()];\n  var inviati = [], falliti = [];\n  if (d.modo === 'ccn') {\n    opz.bcc = lista.join(',');\n    try { GmailApp.sendEmail(Session.getEffectiveUser().getEmail(), d.oggetto, d.testo, opz); inviati = lista.slice(); }\n    catch (err) { falliti = lista.map(function (a) { return { a: a, e: String(err) }; }); }\n  } else {\n    lista.forEach(function (a) {\n      try { GmailApp.sendEmail(a, d.oggetto, d.testo, opz); inviati.push(a); }\n      catch (err) { falliti.push({ a: a, e: String(err) }); }\n    });\n  }\n  return { inviati: inviati, falliti: falliti };\n}\n\n/* Parte da sola all'ora programmata: manda quello che è scaduto, nei limiti di Gmail.\n   Se i destinatari sono troppi per oggi, riprende da sola il giorno dopo. */\nfunction inviaProgrammati() {\n  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'inviaProgrammati') ScriptApp.deleteTrigger(t); });\n  var inizio = Date.now(), prossima = null;\n  lavori().forEach(function (l) {\n    if (l.stato === 'completato') return;\n    var q = new Date(l.quando);\n    if (q.getTime() > Date.now()) { prossima = minimo(prossima, q); return; }\n    while (l.daInviare.length && Date.now() - inizio < 4.5 * 60000) {\n      var quota = MailApp.getRemainingDailyQuota();\n      if (quota < 1) break;\n      var pezzo = l.daInviare.slice(0, Math.min(quota, l.modo === 'ccn' ? 50 : 20));\n      var esito = spedisci(l, pezzo);\n      l.daInviare = l.daInviare.slice(pezzo.length);\n      l.inviati = l.inviati.concat(esito.inviati);\n      l.falliti = l.falliti.concat(esito.falliti);\n    }\n    if (!l.daInviare.length) { l.stato = 'completato'; l.finito = new Date().toISOString(); }\n    else {\n      l.stato = 'in corso';\n      var dopo = MailApp.getRemainingDailyQuota() < 1 ? new Date(Date.now() + 24 * 3600000) : new Date(Date.now() + 2 * 60000);\n      prossima = minimo(prossima, dopo);\n    }\n    salvaLavoro(l);\n  });\n  if (prossima) sveglia(prossima);\n}\n\nfunction minimo(a, b) { return !a || b < a ? b : a; }\nfunction sveglia(quando) {\n  var esiste = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'inviaProgrammati'; });\n  if (esiste) {\n    // tiene una sola sveglia: la rifà se quella nuova è prima\n    ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'inviaProgrammati') ScriptApp.deleteTrigger(t); });\n    var primo = quando;\n    lavori().forEach(function (l) { if (l.stato !== 'completato') { var q = new Date(l.quando); if (q < primo) primo = q; } });\n    quando = primo;\n  }\n  if (quando.getTime() < Date.now() + 60000) quando = new Date(Date.now() + 60000);\n  ScriptApp.newTrigger('inviaProgrammati').timeBased().at(quando).create();\n}\n\nfunction lavori() {\n  var out = [], it = cartella('Grandangolo - invii programmati').getFiles();\n  while (it.hasNext()) { var f = it.next(); if (f.isTrashed()) continue; try { out.push(JSON.parse(f.getBlob().getDataAsString())); } catch (e) {} }\n  out.sort(function (a, b) { return a.quando < b.quando ? -1 : 1; });\n  return out;\n}\nfunction fileLavoro(id) {\n  var it = cartella('Grandangolo - invii programmati').getFilesByName(id + '.json');\n  while (it.hasNext()) { var f = it.next(); if (!f.isTrashed()) return f; }\n  return null;\n}\nfunction salvaLavoro(l) {\n  var f = fileLavoro(l.id), testo = JSON.stringify(l);\n  if (f) f.setContent(testo); else cartella('Grandangolo - invii programmati').createFile(l.id + '.json', testo, 'application/json');\n}\n\nfunction cartella(nome) {\n  var it = DriveApp.getFoldersByName(nome);\n  return it.hasNext() ? it.next() : DriveApp.createFolder(nome);\n}\n\nfunction risposta(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n\n/* Esegui questa funzione UNA volta dall'editor: chiede i permessi a Gmail, Drive e agli attivatori. */\nfunction autorizza() {\n  Logger.log('Invii rimasti oggi: ' + MailApp.getRemainingDailyQuota());\n  cartella('Grandangolo - PDF inviati');\n  cartella('Grandangolo - invii programmati');\n  ScriptApp.getProjectTriggers();\n}\n";
 // ── INVIA VIA GMAIL ───────────────────────────────────────────────
 // L'email parte dalla Gmail di chi ha collegato il proprio Google Apps Script (vedi la guida nella pagina).
 var GM_BASE="https://edicola.grandangoloregionale.it";
@@ -2779,13 +2795,17 @@ function initGmail(){
     document.getElementById("gm-copia-codice").onclick=function(){ var b=this; navigator.clipboard.writeText(GM_CODICE_GS).then(function(){ b.textContent="Copiato!"; setTimeout(function(){ b.textContent="Copia il codice"; },2000); }); };
     document.getElementById("gm-collega").onclick=gmCollega;
     document.getElementById("gm-numero").onchange=function(){ gmCompilaDaNumero(); gmAggiorna(); };
-    ["gm-oggetto","gm-occhiello","gm-testo","gm-btn-testo","gm-btn-link","gm-cofanetto","gm-podcast","gm-mittente"].forEach(function(id){ var el=document.getElementById(id); el.oninput=gmAggiorna; el.onchange=gmAggiorna; });
+    ["gm-oggetto","gm-occhiello","gm-testo","gm-btn-testo","gm-cofanetto","gm-podcast","gm-mittente"].forEach(function(id){ var el=document.getElementById(id); el.oninput=gmAggiorna; el.onchange=gmAggiorna; });
     document.getElementById("gm-dest").oninput=gmConta;
     document.getElementById("gm-add-iscritti").onclick=function(){ gmAggiungiUtenti(true); };
     document.getElementById("gm-add-tutti").onclick=function(){ gmAggiungiUtenti(false); };
     document.getElementById("gm-svuota").onclick=function(){ document.getElementById("gm-dest").value=""; gmConta(); };
     document.getElementById("gm-pdf").onchange=gmLeggiPdf;
     document.getElementById("gm-prova").onclick=function(){ var a=gmIndirizzi(document.getElementById("gm-prova-a").value); if(!a.length){ showRes("gm-res","Scrivi l'indirizzo a cui mandare la prova.","err"); return; } gmLS("gm_prova",a[0]); gmInvia([a[0]],true); };
+    document.getElementById("gm-programma").onclick=gmProgramma;
+    document.getElementById("gm-elenco-agg").onclick=gmElenco;
+    var dom=new Date(); dom.setDate(dom.getDate()+1); dom.setHours(8,0,0,0);
+    document.getElementById("gm-quando").value=new Date(dom.getTime()-dom.getTimezoneOffset()*60000).toISOString().slice(0,16);
     document.getElementById("gm-invia").onclick=function(){ gmInvia(gmIndirizzi(document.getElementById("gm-dest").value),false); };
     document.querySelectorAll(".gm-vista").forEach(function(b){ b.onclick=function(){ document.querySelectorAll(".gm-vista").forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on"); document.querySelector(".gm-prev-wrap").classList.toggle("tel", b.getAttribute("data-v")==="tel"); }; });
     if(gmLS("gm_url")&&gmLS("gm_chiave")) gmCollega(true);
@@ -2813,7 +2833,7 @@ function gmCompilaDaNumero(){
 function gmComponi(){
   var n=gmNumeroScelto()||{title:"Grandangolo Settimanale",subtitle:"",cover:""};
   var v=function(id){ return document.getElementById(id).value; };
-  var link=v("gm-btn-link")||GM_BASE;
+  var link=(gmPdf&&gmPdf.link)||(gmPdf?"#":"");
   var par=v("gm-testo").split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(Boolean)
     .map(function(p){ return '<p style="margin:0 0 16px;font-family:Georgia,\'Times New Roman\',serif;font-size:17px;line-height:1.6;color:#2a2a2a">'+gmEsc(p).replace(/\n/g,"<br>")+'</p>'; }).join("");
   var conPdf=!!gmPdf;
@@ -2833,7 +2853,7 @@ function gmComponi(){
   +(n.subtitle?'<div style="font-family:Georgia,serif;font-style:italic;font-size:18px;color:#666;margin-top:8px">'+gmEsc(n.subtitle)+'</div>':'')
   +'</td></tr>'
   // copertina
-  +(n.cover?'<tr><td align="center" style="padding:22px 36px 6px"><a href="'+gmEsc(link)+'"><img src="'+gmEsc(n.cover)+'" width="360" alt="La prima pagina" style="display:block;width:360px;max-width:100%;height:auto;border:1px solid #ddd;box-shadow:0 10px 30px rgba(0,0,0,.25)"></a></td></tr>':'')
+  +(n.cover?'<tr><td align="center" style="padding:22px 36px 6px">'+(link?'<a href="'+gmEsc(link)+'">':'')+'<img src="'+gmEsc(n.cover)+'" width="360" alt="La prima pagina" style="display:block;width:360px;max-width:100%;height:auto;border:1px solid #ddd;box-shadow:0 10px 30px rgba(0,0,0,.25)">'+(link?'</a>':'')+'</td></tr>':'')
   // allegato
   +(conPdf?'<tr><td align="center" style="padding:18px 36px 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="background:#f4f1ea;border:1px solid #e3ddd0;border-radius:6px"><tr>'
     +'<td style="padding:10px 12px 10px 14px"><div style="'+F+'background:#c62828;color:#fff;font-size:11px;font-weight:700;padding:6px 7px;border-radius:3px">PDF</div></td>'
@@ -2841,7 +2861,7 @@ function gmComponi(){
   // testo
   +'<tr><td style="padding:28px 40px 6px">'+par+'</td></tr>'
   // bottone
-  +(v("gm-btn-testo")?'<tr><td align="center" style="padding:6px 36px 34px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#00a651;border-radius:999px"><a href="'+gmEsc(link)+'" style="display:inline-block;padding:15px 34px;'+F+'font-size:15px;font-weight:700;color:#ffffff;text-decoration:none">'+gmEsc(v("gm-btn-testo"))+' &rarr;</a></td></tr></table></td></tr>':'');
+  +(v("gm-btn-testo")&&link?'<tr><td align="center" style="padding:6px 36px 34px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#00a651;border-radius:999px"><a href="'+gmEsc(link)+'" style="display:inline-block;padding:15px 34px;'+F+'font-size:15px;font-weight:700;color:#ffffff;text-decoration:none">'+gmEsc(v("gm-btn-testo"))+' &rarr;</a></td></tr></table></td></tr>':'');
   // riquadri
   if(document.getElementById("gm-cofanetto").checked){
     h+='<tr><td style="padding:0 24px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0d0d0d;border-radius:6px"><tr>'
@@ -2866,7 +2886,7 @@ function gmComponi(){
   // piede
   h+='<tr><td style="background:#0b0b0b;padding:24px 30px;'+F+'font-size:11px;line-height:1.6;color:#9a9a9a" align="center">'
   +'<div style="font-family:Georgia,serif;font-style:italic;font-size:14px;color:#e6e1d6;margin-bottom:10px">Da ventidue anni, l’informazione senza giri di parole.</div>'
-  +'<a href="https://www.grandangoloagrigento.it" style="color:#4cde8a;text-decoration:none">grandangoloagrigento.it</a> &nbsp;·&nbsp; <a href="'+GM_BASE+'" style="color:#4cde8a;text-decoration:none">Edicola digitale</a><br><br>'
+  +'<a href="https://www.grandangoloagrigento.it" style="color:#4cde8a;text-decoration:none">grandangoloagrigento.it</a><br><br>'
   +'Edizioni Grandangolo · Via Mazzini, 187 · 92100 Agrigento · Tel. 0922 822788<br>Registrazione al Tribunale di Agrigento n. 264/04 · ISSN 2499-8907 · R.O.C. 34513<br><br>'
   +'Ricevi questa email perché sei in contatto con Grandangolo. Se non vuoi riceverne altre, rispondi con «CANCELLAMI».'
   +'</td></tr></table></td></tr></table></body></html>';
@@ -2874,7 +2894,7 @@ function gmComponi(){
 }
 function gmTestoSemplice(){
   var n=gmNumeroScelto()||{title:"",subtitle:""};
-  return document.getElementById("gm-occhiello").value+": "+n.title+(n.subtitle?" · "+n.subtitle:"")+"\n\n"+document.getElementById("gm-testo").value+"\n\n"+(document.getElementById("gm-btn-link").value||GM_BASE)+"\n\n—\nEdizioni Grandangolo · Via Mazzini, 187 · 92100 Agrigento\nSe non vuoi ricevere altre email, rispondi con «CANCELLAMI».";
+  return document.getElementById("gm-occhiello").value+": "+n.title+(n.subtitle?" · "+n.subtitle:"")+"\n\n"+document.getElementById("gm-testo").value+(gmPdf&&gmPdf.link?"\n\nSfoglia o scarica il giornale: "+gmPdf.link:"")+"\n\n—\nEdizioni Grandangolo · Via Mazzini, 187 · 92100 Agrigento\nSe non vuoi ricevere altre email, rispondi con «CANCELLAMI».";
 }
 function gmAggiorna(){
   var f=document.getElementById("gm-prev"); if(!f) return;
@@ -2908,6 +2928,66 @@ function gmChiaveNumero(){ var n=gmNumeroScelto(); return "gm_inviati_"+(n?(n.un
 function gmGiaInviati(){ try{ return JSON.parse(gmLS(gmChiaveNumero())||"{}"); }catch(e){ return {}; } }
 function gmSegnaInviati(lista){ var g=gmGiaInviati(); lista.forEach(function(a){ g[a]=1; }); gmLS(gmChiaveNumero(),JSON.stringify(g)); }
 
+
+async function gmPreparaPdf(){
+  if(gmPdf && !gmPdf.fileId){
+    gmLog("Carico il PDF su Google Drive…");
+    var b64=await new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(",")[1]); }; r.onerror=rej; r.readAsDataURL(gmPdf.file); });
+    var up=await gmChiama({azione:"pdf",nome:gmPdf.name,base64:b64});
+    gmPdf.fileId=up.fileId; gmPdf.link=up.link||null; gmLog("PDF pronto.");
+  }
+}
+async function gmProgramma(){
+  if(gmInvioInCorso) return;
+  var oggetto=document.getElementById("gm-oggetto").value.trim(), n=gmNumeroScelto();
+  if(!oggetto||!n){ showRes("gm-res","Scegli il numero e scrivi l'oggetto.","err"); return; }
+  var q=document.getElementById("gm-quando").value; var quando=q?new Date(q):null;
+  if(!quando||isNaN(quando)||quando.getTime()<Date.now()+120000){ showRes("gm-res","Scegli una data e un'ora nel futuro (almeno fra 2 minuti).","err"); return; }
+  var g=gmGiaInviati(), lista=gmIndirizzi(document.getElementById("gm-dest").value).filter(function(a){ return !g[a]; });
+  if(!lista.length){ showRes("gm-res","Non ci sono destinatari da programmare.","err"); return; }
+  var modo=document.getElementById("gm-modo").value;
+  var qt=quando.toLocaleString("it-IT",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+  if(!confirm("Programmo l'invio "+(gmPdf?"con il PDF in allegato ":"")+"a "+lista.length+" destinatari per "+qt+". Procedo?")) return;
+  gmInvioInCorso=true; var bt=document.getElementById("gm-programma"); bt.disabled=true;
+  document.getElementById("gm-log").innerHTML=""; document.getElementById("gm-res").className="res";
+  try{
+    await gmPreparaPdf();
+    var j=await gmChiama({azione:"programma",quando:quando.toISOString(),titolo:n.title+(n.subtitle?" · "+n.subtitle:""),oggetto:oggetto,html:gmComponi(),testo:gmTestoSemplice(),
+      mittente:document.getElementById("gm-mittente").value||"Grandangolo",rispondiA:document.getElementById("gm-rispondi").value.trim(),fileId:gmPdf?gmPdf.fileId:null,modo:modo,destinatari:lista});
+    gmSegnaInviati(lista);
+    showRes("gm-res","Programmato: partirà "+qt+" verso "+lista.length+" destinatari. Lo vedi qui sotto in «Invii programmati».","ok");
+    gmElenco();
+  }catch(e){
+    var m=e.message;
+    if(/azione sconosciuta/i.test(m)) m="Lo script di Google è la versione vecchia: va aggiornato (vedi la guida in alto) per poter programmare.";
+    showRes("gm-res",m,"err");
+  }
+  gmInvioInCorso=false; bt.disabled=false; gmConta();
+}
+async function gmElenco(){
+  var el=document.getElementById("gm-elenco");
+  if(!gmLS("gm_url")||!gmLS("gm_chiave")) return;
+  el.innerHTML='<div class="empty">Caricamento…</div>';
+  try{
+    var j=await gmChiama({azione:"elenco"});
+    var ll=(j.lavori||[]).slice().reverse();
+    if(!ll.length){ el.innerHTML='<div class="empty">Nessun invio programmato.</div>'; return; }
+    el.innerHTML="";
+    ll.forEach(function(l){
+      var q=new Date(l.quando).toLocaleString("it-IT",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+      var col=l.stato==="completato"?"badge-b":(l.stato==="in corso"?"badge-p":"badge-f");
+      var d=document.createElement("div"); d.className="gm-job";
+      d.innerHTML='<div class="gm-job-t"><strong>'+gmEsc(l.titolo||l.oggetto)+'</strong><div>'+gmEsc(q)+' · '+l.inviati+' inviate su '+l.totale+(l.falliti?' · '+l.falliti+' non riuscite':'')+(l.restano&&l.stato!=="programmato"?' · ne restano '+l.restano+' (riprende da solo)':'')+'</div></div>'
+        +'<span class="badge '+col+'">'+gmEsc(l.stato)+'</span>'
+        +(l.stato!=="completato"?'<button class="ghost" data-id="'+gmEsc(l.id)+'">Annulla</button>':'');
+      var b=d.querySelector("button");
+      if(b) b.onclick=async function(){ if(!confirm("Annullo questo invio programmato? Chi non l'ha ancora ricevuto non lo riceverà.")) return; b.disabled=true; try{ await gmChiama({azione:"annulla",id:l.id}); }catch(e){ alert(e.message); } gmElenco(); };
+      el.appendChild(d);
+    });
+  }catch(e){
+    el.innerHTML='<div class="empty">'+gmEsc(/azione sconosciuta/i.test(e.message)?"Per programmare gli invii va aggiornato lo script di Google.":e.message)+'</div>';
+  }
+}
 async function gmChiama(dati){
   var url=gmLS("gm_url"), chiave=gmLS("gm_chiave");
   if(!url||!chiave) throw new Error("Prima collega Gmail (in alto).");
@@ -2929,6 +3009,7 @@ async function gmCollega(silenzioso){
     if(!document.getElementById("gm-prova-a").value) document.getElementById("gm-prova-a").value=j.email;
     if(silenzioso!==true) showRes("gm-conf-res","Collegato. Le email partiranno da "+j.email+".","ok");
     document.getElementById("gm-guida").style.display="none";
+    gmElenco();
   }catch(e){ st.textContent="Non collegato"; showRes("gm-conf-res",e.message,"err"); }
 }
 function gmLog(t,cl){ var d=document.createElement("div"); if(cl) d.className=cl; d.textContent=t; var l=document.getElementById("gm-log"); l.appendChild(d); l.scrollTop=l.scrollHeight; }
@@ -2956,12 +3037,7 @@ async function gmInvia(lista,prova){
       if(!prova && !confirm("Oggi Gmail permette ancora "+stato.quota+" invii su "+daFare.length+". Mando i primi "+stato.quota+" e gli altri domani?")) throw new Error("Invio annullato.");
       daFare=daFare.slice(0,stato.quota);
     }
-    if(gmPdf && !gmPdf.fileId){
-      gmLog("Carico il PDF su Google Drive…");
-      var b64=await new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(",")[1]); }; r.onerror=rej; r.readAsDataURL(gmPdf.file); });
-      var up=await gmChiama({azione:"pdf",nome:gmPdf.name,base64:b64});
-      gmPdf.fileId=up.fileId; gmLog("PDF pronto.");
-    }
+    await gmPreparaPdf();
     var html=gmComponi(), testo=gmTestoSemplice();
     var base={azione:"invia",oggetto:(prova?"[PROVA] ":"")+oggetto,html:html,testo:testo,mittente:document.getElementById("gm-mittente").value||"Grandangolo",rispondiA:document.getElementById("gm-rispondi").value.trim(),fileId:gmPdf?gmPdf.fileId:null,modo:modo};
     var passo=modo==="ccn"?50:15;
