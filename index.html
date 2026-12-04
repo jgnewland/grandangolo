@@ -3444,10 +3444,48 @@ h1,h2,.hero-title,#edicola h2,#about h2{font-family:var(--gx-serif);font-weight:
       .mf-pod .mf-nome{font-size:24px}
       .mf-app .mf-nome{font-size:30px}
     }
+    /* v cofanetto Castaldo: tre copertine a ventaglio */
+    .mf-ban__in.mf-cof{padding-left:232px}
+    .mf-cof .mf-libri{position:absolute;left:20px;bottom:12px;width:190px;height:112px;z-index:2}
+    .mf-cof .mf-libri img{position:absolute;bottom:0;width:66px;height:auto;border-radius:2px;box-shadow:8px 12px 22px rgba(0,0,0,.7)}
+    .mf-cof .mf-libri img:nth-child(1){left:0;transform:rotate(-9deg);transform-origin:bottom center}
+    .mf-cof .mf-libri img:nth-child(2){left:58px;z-index:2;width:70px;bottom:6px}
+    .mf-cof .mf-libri img:nth-child(3){left:120px;transform:rotate(8deg);transform-origin:bottom center}
+    .mf-cof .mf-nome{font-size:36px;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#f4f1e8;animation:none}
+    .mf-cof .mf-nome em{font-style:italic;color:#e0392e}
+    .mf-cof .mf-prezzo{flex-shrink:0;position:relative;z-index:1;width:92px;height:92px;border-radius:50%;background:#b8211b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-7deg);box-shadow:0 8px 22px rgba(0,0,0,.5);font-family:Oswald,'Arial Narrow',Impact,sans-serif;line-height:1}
+    .mf-cof .mf-prezzo i{font-style:normal;font-size:9px;letter-spacing:.14em;font-weight:600}
+    .mf-cof .mf-prezzo b{font-size:27px;font-weight:700;margin:2px 0}
+    .mf-cof .mf-prezzo s{font-size:11px;text-decoration:none}.mf-cof .mf-prezzo s span{text-decoration:line-through}
+    .mf-cof .mf-btn{background:#b8211b;color:#fff!important;box-shadow:0 8px 24px rgba(184,33,27,.35)}
+    .mf-cof .mf-giro b{color:#ff6b5e}
+    @media (max-width:760px){
+      .mf-ban__in.mf-cof{padding-left:118px}
+      .mf-cof .mf-libri{left:6px;width:108px;height:84px;bottom:14px}
+      .mf-cof .mf-libri img{width:46px}.mf-cof .mf-libri img:nth-child(2){left:32px;width:48px}.mf-cof .mf-libri img:nth-child(3){left:64px}
+      .mf-cof .mf-nome{font-size:21px}
+      .mf-cof .mf-prezzo{display:none}
+    }
     @media (prefers-reduced-motion:reduce){.mf-ban,.mf-ban *,.mf-ban *::before,.mf-ban *::after{animation:none!important;transition:none!important}}
   </style>
   <div class="mf-ban" id="mf-ban" role="complementary" aria-label="Autopromozione Grandangolo">
-    <a class="mf-ban__in mf-slide attivo" href="/libreria" aria-label="Mafiare di Franco Castaldo: acquistalo online">
+    <a class="mf-ban__in mf-slide mf-cof attivo" href="/libreria" aria-label="Cofanetto speciale: tre libri di Franco Castaldo a 35 euro anziché 52">
+      <span class="mf-libri" aria-hidden="true"><img src="/widget/libri/cover-falsone.jpg" alt="" loading="lazy"><img src="/widget/libri/cover-mafiare.jpg" alt="" loading="lazy"><img src="/widget/libri/cover-stidda.jpg" alt="" loading="lazy"></span>
+      <span class="mf-testo">
+        <span class="mf-kick"><span class="mf-lungo">Cofanetto speciale · </span>3 libri di Franco Castaldo</span>
+        <span class="mf-tit"><span class="mf-nome">Gli ultimi cinquant'anni di <em>mafia</em></span><span class="mf-sotto">In edicola, in libreria e online</span></span>
+        <span class="mf-mob" style="display:none">35 € anziché 52 € · edicola, libreria, online</span>
+      </span>
+      <span class="mf-prezzo" aria-hidden="true"><i>OFFERTA</i><b>35€</b><s>anziché <span>52€</span></s></span>
+      <span class="mf-giro" aria-hidden="true">
+        <span class="on">Dalla cattura dei boss alla guerra tra <b>Cosa nostra</b> e <b>Stidda</b></span>
+        <span>Fino agli <b>affari di oggi</b></span>
+        <span>Tre libri, <b>una sola voce</b></span>
+        <span>Nelle migliori <b>edicole</b> e <b>librerie</b>, e <b>online</b></span>
+      </span>
+      <span class="mf-btn"><span class="mf-lungo">Scopri il cofanetto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="mf-ban__in mf-slide" href="/libreria" aria-label="Mafiare di Franco Castaldo: acquistalo online">
       <span class="mf-cover"><img src="/mafiare-copertina.jpg" alt="Copertina di Mafiare" width="118" height="176"></span>
       <span class="mf-testo">
         <span class="mf-kick"><span class="mf-lungo">Il libro di </span>Franco Castaldo</span>
