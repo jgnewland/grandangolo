@@ -2776,9 +2776,9 @@ function gmLS(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v=
 function gmEsc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function gmIndirizzi(txt){
   var visti={}, out=[];
-  (txt||"").split(/[\s,;]+/).forEach(function(a){
-    a=a.trim().replace(/^<|>$/g,"").toLowerCase();
-    if(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(a) && !visti[a]){ visti[a]=1; out.push(a); }
+  ((txt||"").match(/[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g)||[]).forEach(function(a){
+    a=a.toLowerCase();
+    if(!visti[a]){ visti[a]=1; out.push(a); }
   });
   return out;
 }
