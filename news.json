@@ -1,8 +1,15 @@
 {
-  "updated": "2026-12-04T21:39:30.867281+00:00",
+  "updated": "2026-12-05T03:05:16.843990+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "Il clan Rizzuto alla resa dei conti",
+      "summary": "Il nuovo numero di Grandangolo Settimanale è disponibile per l’acquisto. Clicca su “acquista ora” per ottenere il codice di sblocco o richiedi il tuo abbonamento",
+      "date": "2026-12-04T22:30:00Z",
+      "link": "https://www.grandangoloagrigento.it/apertura/il-clan-rizzuto-alla-resa-dei-conti",
+      "img": "/feed-images/7b725fa40dda7b3c.jpg"
+    },
     {
       "title": "Climatizzatori nelle scuole, fondi per i Comuni dell’Agrigentino",
       "summary": "Licata guida le richieste con 506.400 euro; coinvolti anche Menfi, Racalmuto, Grotte e altri centri",
@@ -205,13 +212,6 @@
       "date": "2026-12-04T08:55:45Z",
       "link": "https://www.grandangoloagrigento.it/ultime-notizie/trovato-con-la-cocaina-negli-slip-arrestato-18enne",
       "img": "/feed-images/73bac94f12f15b38.jpg"
-    },
-    {
-      "title": "Slalom Città di Sciacca: nel 2027 vale per il campionato siciliano",
-      "summary": "La gara sarà valida per il Campionato Siciliano e per la Coppa ACI Sport 5ª Zona.",
-      "date": "2026-12-04T08:52:17Z",
-      "link": "https://www.grandangoloagrigento.it/sport/slalom-citta-di-sciacca-nel-2027-vale-per-il-campionato-siciliano",
-      "img": "/feed-images/c9014ce9acade7f7.jpg"
     }
   ]
 }
