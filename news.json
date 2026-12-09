@@ -1,8 +1,22 @@
 {
-  "updated": "2026-12-08T18:55:32.869250+00:00",
+  "updated": "2026-12-09T03:59:56.231416+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "Agrigento accende il suo albero di Natale in piazza Stazione",
+      "summary": "Emozione per il sindaco Michele Sodano accompagnato dalla giunta",
+      "date": "2026-12-08T20:45:06Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/agrigento-accende-il-suo-albero-di-natale-in-piazza-stazione",
+      "img": "/feed-images/981c5327df96609b.jpg"
+    },
+    {
+      "title": "“Eventopoli”, l’ombra dell’ex assessore dietro l’associazione che riceveva contributi pubblici?",
+      "summary": "In un’informativa della polizia i sospetti sull’ex assessore alla cultura, i rapporti con un’associazione che riceveva contributi pubblici e l’ipotesi di un “prestanome”",
+      "date": "2026-12-08T19:00:00Z",
+      "link": "https://www.grandangoloagrigento.it/apertura/eventopoli-lombra-dellex-assessore-dietro-lassociazione-che-riceveva-contributi-pubblici",
+      "img": "/feed-images/1d5bd17684934c19.jpg"
+    },
     {
       "title": "Favara, grande partecipazione al “Taglio Solidale”: anche il sindaco Palumbo si sottopone al taglio dei capelli",
       "summary": "Il taglio solidale si è svolto in memoria di Salvatore Vetro",
@@ -198,20 +212,6 @@
       "date": "2026-12-08T06:00:00Z",
       "link": "https://www.grandangoloagrigento.it/agrigento-notizie/guida-senza-assicurazione-sono-senza-soldi-scatta-multa-di-oltre-800-euro",
       "img": "/feed-images/565b76a8f41b7e39.jpg"
-    },
-    {
-      "title": "Giardina Gallotti, dopo oltre tre mesi torna l’acqua",
-      "summary": "Il sindaco Sodano Sodano ha accompagnato in Prefettura una delegazione di cittadini della frazione per rappresentare le difficoltà vissute dai residenti e sollecitare una soluzione al problema",
-      "date": "2026-12-07T20:32:28Z",
-      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/giardina-gallotti-dopo-oltre-tre-mesi-torna-lacqua",
-      "img": "/feed-images/3f5e3403c91620a4.jpg"
-    },
-    {
-      "title": "Mafia, ecco perchè è stato condannato il favarese Caramazza: “Seria affidabilità criminale”",
-      "summary": "Il favarese Francesco Caramazza, già arrestato nell’operazione Maginot sui fiancheggiatori del boss Falsone, è stato condannato nel processo sul mandamento di Lucca Sicula. Ecco perchè",
-      "date": "2026-12-07T19:15:42Z",
-      "link": "https://www.grandangoloagrigento.it/mafia/mafia-ecco-perche-e-stato-condannato-il-favarese-caramazza-seria-affidabilita-criminale",
-      "img": "/feed-images/fdf198ceecdde82d.jpg"
     }
   ]
 }
