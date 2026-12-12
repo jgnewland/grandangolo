@@ -1,17 +1,17 @@
 {
- "version": "1.9.1",
- "date": "2026-11-29",
+ "version": "1.9.2",
+ "date": "2026-12-12",
  "notes": [
-  "Newland Studio Suite Pro: Migliora video, riduzione del rumore, 4K, kit grafico, sottotitoli e dirette senza limiti, con 14 giorni gratis"
+  "NWLcut: esportazione video molto più veloce (lettura diretta dei fotogrammi)"
  ],
  "minShell": "1.2.0",
  "setupUrl": "https://edicola.grandangoloregionale.it/suite/Newland-Studio-Suite-Setup.exe",
- "setupUrlMac": "https://edicola.grandangoloregionale.it/suite/#mac",
+ "setupUrlMac": "https://newlandsuite.com/#mac",
  "files": [
   {
    "path": "NWLcut.html",
-   "sha256": "d7c54734a1617aba27549fc61edfe0d6ae472ae0e0fb524f2b37cf9a6d1726af",
-   "size": 686996
+   "sha256": "bb5d792366b1078afc1459861b9069606c5265ac448348de23871e80ba36d7fc",
+   "size": 849872
   },
   {
    "path": "NWLlive.html",
@@ -40,7 +40,7 @@
   },
   {
    "path": "versione.json",
-   "sha256": "b9552290d930622a97bb9986465e0b340a61a910a48d0fffe04c8ec784c03cdb",
+   "sha256": "de2aa6f76e68f7582df7699bef707fdfe2b9c269476ea98d5aef5c36d6cce210",
    "size": 20
   },
   {
