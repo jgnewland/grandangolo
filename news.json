@@ -1,8 +1,106 @@
 {
-  "updated": "2026-12-12T23:39:28.321517+00:00",
+  "updated": "2026-12-13T10:17:36.782805+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "Cuccioli abbandonati in un cassonetto, salvati dai carabinieri",
+      "summary": "Un intervento che conferma l’attenzione costante dell’Arma dei Carabinieri per la tutela degli animali e il valore della collaborazione tra cittadini e istituzioni",
+      "date": "2026-12-13T10:07:16Z",
+      "link": "https://www.grandangoloagrigento.it/palermo/cuccioli-abbandonati-in-un-cassonetto-salvati-dai-carabinieri",
+      "img": "/feed-images/bc184f984a2723d9.jpg"
+    },
+    {
+      "title": "Minacce di morte e 5 mila chiamate al giorno all’ex compagna, arrestato",
+      "summary": "Già lo scorso anno, la donna aveva ritirato due precedenti denunce per paura, temendo soprattutto per l’incolumità dei suoi familiari",
+      "date": "2026-12-13T09:44:37Z",
+      "link": "https://www.grandangoloagrigento.it/catania/minacce-di-morte-e-5-mila-chiamate-al-giorno-allex-compagna-arrestato",
+      "img": "/feed-images/c112e02209d4eab6.jpg"
+    },
+    {
+      "title": "Un’altra auto in fiamme a Licata, è la nona nell’ultimo mese e mezzo",
+      "summary": "Un’auto è stata danneggiata da un incendio divampato in viale Martiri della Libertà, nel quartiere Playa",
+      "date": "2026-12-13T09:27:17Z",
+      "link": "https://www.grandangoloagrigento.it/notizie-licata/unaltra-auto-in-fiamme-a-licata-e-la-nona-nellultimo-mese-e-mezzo",
+      "img": "/feed-images/a60ec0d92a868562.jpg"
+    },
+    {
+      "title": "Spari contro la vetrata di un bar a Sciacca, trovata la pistola: era nello scarico di un wc",
+      "summary": "L’arma è stata rivenuta nello scarico del gabinetto della stanza di un b&b dove alloggiava uno degli indagati.",
+      "date": "2026-12-13T09:10:25Z",
+      "link": "https://www.grandangoloagrigento.it/sciacca/spari-contro-la-vetrata-di-un-bar-a-sciacca-trovata-la-pistola-era-nello-scarico-di-un-wc",
+      "img": "/feed-images/0cd59a8c6d232b71.jpg"
+    },
+    {
+      "title": "Nella camera da letto con 3 chili di droga e un fucile, arrestata 22enne",
+      "summary": "Gli accertamenti effettuati in relazione al fucile hanno permesso di appurare che l’arma era stata rubata nel 2020 in provincia di Ascoli Piceno",
+      "date": "2026-12-13T08:41:25Z",
+      "link": "https://www.grandangoloagrigento.it/catania/nella-camera-da-letto-con-3-chili-di-droga-e-un-fucile-arrestata-22enne",
+      "img": "/feed-images/59e38228471be73a.jpg"
+    },
+    {
+      "title": "Fermata l’attività di spaccio in una casa, due arresti",
+      "summary": "Bloccati entrambi sono stati perquisiti e trovati in possesso di quasi 5 grammi di cocaina e 2,65 di crack e della somma di circa 20 euro",
+      "date": "2026-12-13T08:38:21Z",
+      "link": "https://www.grandangoloagrigento.it/catania/fermata-lattivita-di-spaccio-in-una-casa-due-arresti",
+      "img": "/feed-images/dc1f83c7f214cb39.jpg"
+    },
+    {
+      "title": "Restituisce portafogli smarrito ma solo dopo aver usato le carte di credito, denunciato",
+      "summary": "Avrebbe approfittato dello smarrimento di un portadocumenti per utilizzare indebitamente alcune carte di pagamento custodite al suo interno",
+      "date": "2026-12-13T08:35:25Z",
+      "link": "https://www.grandangoloagrigento.it/catania/restituisce-portafogli-smarrito-ma-solo-dopo-aver-usato-le-carte-di-credito-denunciato",
+      "img": "/feed-images/8f7613f509697ab7.jpg"
+    },
+    {
+      "title": "Proiettile kalashnikov nel comodino e droga, arrestato",
+      "summary": "La cartuccia era nel cassetto del comodino, insieme ad una busta in plastica con 1.055 euro, in banconote di vario taglio, probabilmente provento dell’attività di spaccio",
+      "date": "2026-12-13T08:30:24Z",
+      "link": "https://www.grandangoloagrigento.it/catania/proiettile-kalashnikov-nel-comodino-e-droga-arrestato",
+      "img": "/feed-images/b1b3353da63ea4c2.jpg"
+    },
+    {
+      "title": "Schianto nella notte alla Rotonda degli Scrittori, tre auto coinvolte",
+      "summary": "Un brutto incidente stradale si è verificato la scorsa notte lungo la strada statale 640, poco prima della Rotonda degli Scrittori",
+      "date": "2026-12-13T07:34:05Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/schianto-nella-notte-alla-rotonda-degli-scrittori-tre-auto-coinvolte",
+      "img": "/feed-images/9d51c4a6dfb428e0.jpg"
+    },
+    {
+      "title": "Scontro tra un’auto e un trattore, conducente estratto dalle lamiere",
+      "summary": "Alla luce del violento impatto la sala operativa aveva fatto atterrare anche un elisoccorso ma il ferito è stato trasferito all’ospedale Sant’Elia in ambulanza",
+      "date": "2026-12-13T07:14:12Z",
+      "link": "https://www.grandangoloagrigento.it/caltanisetta/scontro-tra-unauto-e-un-trattore-conducente-estratto-dalle-lamiere",
+      "img": "/feed-images/3ca3040c71a58618.jpg"
+    },
+    {
+      "title": "Fenomenologia del sindaco in diretta. Di puritani e reduci.",
+      "summary": "Al centro un sindaco che sta imparando a sue spese una verità banale e spesso ripetuta, cioè che un’elezione si può vincere da influencer, ma una città non si governa con un reel",
+      "date": "2026-12-13T06:45:31Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/fenomenologia-del-sindaco-in-diretta-di-puritani-e-reduci",
+      "img": "/feed-images/1c98794aff1a2cf2.jpg"
+    },
+    {
+      "title": "Finisce la corsa contro 4 auto parcheggiate e poi scappa, familiare si assume la responsabilità",
+      "summary": "Una donna si è assunta la responsabilità di quanto accaduto, venendo pesantemente sanzionata, ma c’è il sospetto che a guidare fosse un’altra persona",
+      "date": "2026-12-13T06:33:10Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/finisce-la-corsa-contro-4-auto-parcheggiate-e-poi-scappa-familiare-si-assume-la-responsabilita",
+      "img": "/feed-images/7636a2618c7df43d.jpg"
+    },
+    {
+      "title": "Sorpresa a gettare rifiuti in strada, casalinga dovrà pagare 4 mila euro",
+      "summary": "La donna venne immortalata dalle “fototrappole” in una zona periferica della città: scese dall’auto, prese i rifiuti e li gettò in strada",
+      "date": "2026-12-13T06:24:21Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/sorpresa-a-gettare-rifiuti-in-strada-casalinga-dovra-pagare-4-mila-euro",
+      "img": "/feed-images/53ccb6c8d986313c.jpg"
+    },
+    {
+      "title": "Ancora un furto all’ex ospedale, è il sesto in due mesi: scassinati i distributori di snack",
+      "summary": "Nuovo raid notturno all’ex ospedale di Agrigento, in via Giovanni XXIII. È il sesto furto in appena due mesi",
+      "date": "2026-12-13T06:15:21Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/ancora-un-furto-allex-ospedale-e-il-sesto-in-due-mesi-scassinati-i-distributori-di-snack",
+      "img": "/feed-images/309b22f11d8beb32.png"
+    },
     {
       "title": "Rissa tra ragazzi, 22enne accoltellato: grave in ospedale",
       "summary": "Durante il litigio un 22enne è stato colpito, probabilmente con un coltello, all’addome e all’altezza del torace",
@@ -114,104 +212,6 @@
       "date": "2026-12-12T11:57:00Z",
       "link": "https://www.grandangoloagrigento.it/ultime-notizie/manomette-il-braccialetto-elettronico-per-rendersi-irreperibile-arrestato",
       "img": "/feed-images/90266c8ca82161ac.jpg"
-    },
-    {
-      "title": "Migranti rifiutano protezione internazionale dopo sbarco a Lampedusa, rimpatriati",
-      "summary": "Nei loro confronti si applica ora il divieto assoluto di reingresso in Italia e nell’area Schengen per i prossimi 3 anni.",
-      "date": "2026-12-12T11:48:31Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/migranti-rifiutano-protezione-internazionale-dopo-sbarco-a-lampedusa-rimpatriati",
-      "img": "/feed-images/31ae53609cf6802e.png"
-    },
-    {
-      "title": "Camion del servizio di igiene urbana sprofonda in una voragine, illeso il conducente",
-      "summary": "Il recupero è stato realizzato con un’autogru dei Vigili del Fuoco",
-      "date": "2026-12-12T11:12:15Z",
-      "link": "https://www.grandangoloagrigento.it/sicilia-by-italpress/a-marina-di-modica-un-camion-del-servizio-di-igiene-urbana-sprofonda-in-una-voragine-illeso-il-conducente",
-      "img": "/feed-images/3d32c619096c6ea2.jpg"
-    },
-    {
-      "title": "Lo stadio La Mantia ancora chiuso ai tifosi, Petrotto: “Perso il finanziamento per rilanciare la struttura”",
-      "summary": "Petrotto sollecita quindi un intervento concreto, affinché i tifosi racalmutesi possano finalmente tornare sugli spalti e sostenere la propria squadra.",
-      "date": "2026-12-12T11:10:05Z",
-      "link": "https://www.grandangoloagrigento.it/racalmuto/lo-stadio-la-mantia-ancora-chiuso-ai-tifosi-petrotto-perso-il-finanziamento-per-rilanciare-la-struttura",
-      "img": "/feed-images/d29012cad6bba390.webp"
-    },
-    {
-      "title": "Tentato furto di una moto al centro commerciale: due minori denunciati",
-      "summary": "Il 14enne e il 15enne sono stati denunciati alla Procura presso il Tribunale per i Minorenni per il reato di tentato furto.",
-      "date": "2026-12-12T10:51:23Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/tentato-furto-di-una-moto-al-centro-commerciale-due-minori-denunciati",
-      "img": "/feed-images/4fe210ddb39c420b.jpg"
-    },
-    {
-      "title": "Gli studenti di Grotte e Racalmuto a lezione di legalità e sicurezza con la Polizia Ferroviaria",
-      "summary": "Gli incontri rientrano nell’ambito del progetto “Train… to be cool”",
-      "date": "2026-12-12T10:24:59Z",
-      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/gli-studenti-di-grotte-e-racalmuto-a-lezione-di-legalita-e-sicurezza-con-la-polizia-ferroviaria",
-      "img": "/feed-images/20bf8764ce190af5.jpg"
-    },
-    {
-      "title": "Nel bagagliaio dell’auto aveva quasi 12 chili di hashish, arrestato",
-      "summary": "I poliziotti hanno scoperto una busta al cui interno era occultato un ingente carico di hashish, per un peso complessivo di circa 11,8 chili",
-      "date": "2026-12-12T09:40:53Z",
-      "link": "https://www.grandangoloagrigento.it/palermo/nel-bagagliaio-dellauto-aveva-quasi-12-chili-di-hashish-arrestato",
-      "img": "/feed-images/ff7ff2f704106b3b.jpg"
-    },
-    {
-      "title": "Natale a Sciacca, presentato il cartellone degli eventi: ecco tutte le iniziative",
-      "summary": "Un calendario di appuntamenti che accompagnerà la città per tutto il periodo delle festività, fino al 6 gennaio 2027",
-      "date": "2026-12-12T09:25:05Z",
-      "link": "https://www.grandangoloagrigento.it/sciacca/natale-a-sciacca-presentato-il-cartellone-degli-eventi-ecco-tutte-le-iniziative",
-      "img": "/feed-images/666a2f86d0851afd.jpg"
-    },
-    {
-      "title": "Lei lo lascia, lui comincia a maltrattare e molestare tutti: arrestato",
-      "summary": "Ha iniziato a minacciare e molestare le figlie, rivolgendo indiscriminatamente minacce di morte ai familiari e paventando intenzioni suicidiarie, anche tramite la pubblicazione di dirette su Tik Tok",
-      "date": "2026-12-12T09:22:38Z",
-      "link": "https://www.grandangoloagrigento.it/catania/lei-lo-lascia-lui-comincia-a-maltrattare-e-molestare-tutti-arrestato",
-      "img": "/feed-images/28d3e159e6921861.jpg"
-    },
-    {
-      "title": "Camera di Commercio, il premio Progresso Economico in memoria di Franco Castaldo",
-      "summary": "Si svolgerà giorno 21 dicembre alle ore 16.00 presso la Sala Conferenze della Camera di commercio di Agrigento la cerimonia ufficiale di consegna del “Premio Progresso Economico”, istituito in…",
-      "date": "2026-12-12T09:10:34Z",
-      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/camera-di-commercio-il-premio-progresso-economico-in-memoria-di-franco-castaldo",
-      "img": "/feed-images/39e584da7bd385a7.jpg"
-    },
-    {
-      "title": "La febbre dell’“oro rosso” colpisce ancora: due denunciati",
-      "summary": "I due devono rispondere per ricettazione e possesso ingiustificato di chiavi alterate o di grimaldelli in concorso.",
-      "date": "2026-12-12T08:46:02Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/la-febbre-delloro-rosso-colpisce-ancora-due-denunciati",
-      "img": "/feed-images/72ca23f9aa0871be.jpg"
-    },
-    {
-      "title": "In auto lui con patente ritirata e lei con coltellino multiuso: denunciata coppia",
-      "summary": "Il 50enne deve rispondere di “false attestazioni a Pubblico Ufficiale” e la 39enne per “porto di oggetti atti ad offendere” e “ricettazione”.",
-      "date": "2026-12-12T08:43:11Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/in-auto-lui-con-patente-ritirata-e-lei-con-coltellino-multiuso-denunciata-coppia",
-      "img": "/feed-images/5f6bd063a57201e5.jpg"
-    },
-    {
-      "title": "Sorpreso alla guida in stato di ebbrezza: denunciato un 76enne",
-      "summary": "Oltre alla denuncia penale, è scattato il ritiro della patente di guida per la successiva sospensione, mentre il veicolo è stato affidato al fratello",
-      "date": "2026-12-12T08:39:46Z",
-      "link": "https://www.grandangoloagrigento.it/catania/sorpreso-alla-guida-in-stato-di-ebbrezza-denunciato-un-76enne",
-      "img": "/feed-images/d8d1a8248222ae4c.jpg"
-    },
-    {
-      "title": "La magia del Natale si accende a Ravanusa, il 26 dicembre concerto di Lello Analfino: tutti gli eventi",
-      "summary": "L’evento di punta è il concerto di Lello Analfino & T-Orkestar, atteso sabato 26 dicembre alle 22:00 in Piazza I Maggio per una grande serata di festa nel giorno di Santo Stefano",
-      "date": "2026-12-12T08:07:35Z",
-      "link": "https://www.grandangoloagrigento.it/ravanusa/la-magia-del-natale-si-accende-a-ravanusa-il-26-dicembre-concerto-di-lello-analfino-tutti-gli-eventi",
-      "img": "/feed-images/5a9e4228652fed71.jpg"
-    },
-    {
-      "title": "Interdittiva antimafia a società di costruzioni, Tar ordina alla Prefettura di “riesaminare” il caso",
-      "summary": "Per questo il Tribunale ha ordinato alla Prefettura un riesame della posizione dell’impresa, nel contraddittorio tra le parti, da compiersi entro trenta giorni dalla comunicazione",
-      "date": "2026-12-12T07:59:07Z",
-      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/interdittiva-antimafia-a-societa-di-costruzioni-tar-ordina-alla-prefettura-di-riesaminare-il-caso",
-      "img": "/feed-images/ba8769e4a3f66a10.jpg"
     }
   ]
 }
