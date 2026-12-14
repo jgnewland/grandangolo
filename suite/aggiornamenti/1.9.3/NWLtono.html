@@ -2610,5 +2610,188 @@ async function nwlSend(blob, name, from) {
 const nwlInbox = async () => (await NWLX.tx('readonly', st => st.getAll())) || [];
 const nwlTake = id => NWLX.tx('readwrite', st => st.delete(id));
 </script>
+<!--nwlpro--><script>(()=>{var lt={p:0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffedn,n:0x1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3edn,h:8n,a:0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffecn,d:0x52036cee2b6ffe738cc740797779e89800700a4d4141d8ab75eb4dca135978a3n,Gx:0x216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51an,Gy:0x6666666666666666666666666666666666666666666666666666666666666658n},{p:h,n:S,Gx:M,Gy:j,a:C,d:H}=lt,dt=8n,R=32,O=64,p=(t="")=>{throw new Error(t)},ut=t=>typeof t=="bigint",$=t=>typeof t=="string",yt=t=>t instanceof Uint8Array||ArrayBuffer.isView(t)&&t.constructor.name==="Uint8Array",v=(t,n)=>!yt(t)||typeof n=="number"&&n>0&&t.length!==n?p("Uint8Array expected"):t,P=t=>new Uint8Array(t),q=t=>Uint8Array.from(t),tt=(t,n)=>t.toString(16).padStart(n,"0"),G=t=>Array.from(v(t)).map(n=>tt(n,2)).join(""),m={_0:48,_9:57,A:65,F:70,a:97,f:102},D=t=>{if(t>=m._0&&t<=m._9)return t-m._0;if(t>=m.A&&t<=m.F)return t-(m.A-10);if(t>=m.a&&t<=m.f)return t-(m.a-10)},K=t=>{let n="hex invalid";if(!$(t))return p(n);let s=t.length,o=s/2;if(s%2)return p(n);let f=P(o);for(let c=0,r=0;c<o;c++,r+=2){let a=D(t.charCodeAt(r)),i=D(t.charCodeAt(r+1));if(a===void 0||i===void 0)return p(n);f[c]=a*16+i}return f},T=(t,n)=>v($(t)?K(t):q(v(t)),n),nt=()=>globalThis?.crypto,ht=()=>nt()?.subtle??p("crypto.subtle must be defined"),F=(...t)=>{let n=P(t.reduce((o,f)=>o+v(f).length,0)),s=0;return t.forEach(o=>{n.set(o,s),s+=o.length}),n},bt=(t=R)=>nt().getRandomValues(P(t)),X=BigInt,A=(t,n,s,o="bad number: out of range")=>ut(t)&&n<=t&&t<s?t:p(o),e=(t,n=h)=>{let s=t%n;return s>=0n?s:n+s},pt=t=>e(t,S),st=(t,n)=>{(t===0n||n<=0n)&&p("no inverse n="+t+" mod="+n);let s=e(t,n),o=n,f=0n,c=1n,r=1n,a=0n;for(;s!==0n;){let i=o/s,l=o%s,d=f-r*i,u=c-a*i;o=s,s=l,f=r,c=a,r=d,a=u}return o===1n?e(f,n):p("no inverse")};var I=t=>t instanceof B?t:p("Point expected"),U=2n**256n,B=class t{static BASE;static ZERO;ex;ey;ez;et;constructor(n,s,o,f){let c=U;this.ex=A(n,0n,c),this.ey=A(s,0n,c),this.ez=A(o,1n,c),this.et=A(f,0n,c),Object.freeze(this)}static fromAffine(n){return new t(n.x,n.y,1n,e(n.x*n.y))}static fromBytes(n,s=!1){let o=H,f=q(v(n,R)),c=n[31];f[31]=c&-129;let r=L(f);A(r,0n,s?U:h);let i=e(r*r),l=e(i-1n),d=e(o*i+1n),{isValid:u,value:y}=mt(l,d);u||p("bad point: y not sqrt");let b=(y&1n)===1n,x=(c&128)!==0;return!s&&y===0n&&x&&p("bad point: x==0, isLastByteOdd"),x!==b&&(y=e(-y)),new t(y,r,1n,e(y*r))}assertValidity(){let n=C,s=H,o=this;if(o.is0())throw new Error("bad point: ZERO");let{ex:f,ey:c,ez:r,et:a}=o,i=e(f*f),l=e(c*c),d=e(r*r),u=e(d*d),y=e(i*n),b=e(d*e(y+l)),x=e(u+e(s*e(i*l)));if(b!==x)throw new Error("bad point: equation left != right (1)");let g=e(f*c),E=e(r*a);if(g!==E)throw new Error("bad point: equation left != right (2)");return this}equals(n){let{ex:s,ey:o,ez:f}=this,{ex:c,ey:r,ez:a}=I(n),i=e(s*a),l=e(c*f),d=e(o*a),u=e(r*f);return i===l&&d===u}is0(){return this.equals(_)}negate(){return new t(e(-this.ex),this.ey,this.ez,e(-this.et))}double(){let{ex:n,ey:s,ez:o}=this,f=C,c=e(n*n),r=e(s*s),a=e(2n*e(o*o)),i=e(f*c),l=n+s,d=e(e(l*l)-c-r),u=i+r,y=u-a,b=i-r,x=e(d*y),g=e(u*b),E=e(d*b),z=e(y*u);return new t(x,g,z,E)}add(n){let{ex:s,ey:o,ez:f,et:c}=this,{ex:r,ey:a,ez:i,et:l}=I(n),d=C,u=H,y=e(s*r),b=e(o*a),x=e(c*u*l),g=e(f*i),E=e((s+o)*(r+a)-y-b),z=e(g-x),N=e(g+x),k=e(b-d*y),ft=e(E*z),rt=e(N*k),it=e(E*k),at=e(z*N);return new t(ft,rt,at,it)}multiply(n,s=!0){if(!s&&(n===0n||this.is0()))return _;if(A(n,1n,S),n===1n)return this;if(this.equals(Z))return Rt(n).p;let o=_,f=Z;for(let c=this;n>0n;c=c.double(),n>>=1n)n&1n?o=o.add(c):s&&(f=f.add(c));return o}toAffine(){let{ex:n,ey:s,ez:o}=this;if(this.equals(_))return{x:0n,y:1n};let f=st(o,h);return e(o*f)!==1n&&p("invalid inverse"),{x:e(n*f),y:e(s*f)}}toBytes(){let{x:n,y:s}=this.assertValidity().toAffine(),o=xt(s);return o[31]|=n&1n?128:0,o}toHex(){return G(this.toBytes())}clearCofactor(){return this.multiply(X(dt),!1)}isSmallOrder(){return this.clearCofactor().is0()}isTorsionFree(){let n=this.multiply(S/2n,!1).double();return S%2n&&(n=n.add(this)),n.is0()}static fromHex(n,s){return t.fromBytes(T(n),s)}get x(){return this.toAffine().x}get y(){return this.toAffine().y}toRawBytes(){return this.toBytes()}},Z=new B(M,j,1n,e(M*j)),_=new B(0n,1n,1n,0n);B.BASE=Z;B.ZERO=_;var xt=t=>K(tt(A(t,0n,U),O)).reverse(),L=t=>X("0x"+G(q(v(t)).reverse())),w=(t,n)=>{let s=t;for(;n-- >0n;)s*=s,s%=h;return s},wt=t=>{let s=t*t%h*t%h,o=w(s,2n)*s%h,f=w(o,1n)*t%h,c=w(f,5n)*f%h,r=w(c,10n)*c%h,a=w(r,20n)*r%h,i=w(a,40n)*a%h,l=w(i,80n)*i%h,d=w(l,80n)*i%h,u=w(d,10n)*c%h;return{pow_p_5_8:w(u,2n)*t%h,b2:s}},W=0x2b8324804fc1df0b2b4d00993dfbd7a72f431806ad2fe478c4ee1b274a0ea0b0n,mt=(t,n)=>{let s=e(n*n*n),o=e(s*s*n),f=wt(t*o).pow_p_5_8,c=e(t*s*f),r=e(n*c*c),a=c,i=e(c*W),l=r===t,d=r===e(-t),u=r===e(-t*W);return l&&(c=a),(d||u)&&(c=i),(e(c)&1n)===1n&&(c=e(-c)),{isValid:l||d,value:c}},Bt=t=>pt(L(t)),At=(...t)=>_t.sha512Async(...t);var gt=t=>At(t.hashable).then(t.finish);var et={zip215:!0},Et=(t,n,s,o=et)=>{t=T(t,O),n=T(n),s=T(s,R);let{zip215:f}=o,c,r,a,i,l=Uint8Array.of();try{c=B.fromHex(s,f),r=B.fromHex(t.slice(0,R),f),a=L(t.slice(R,O)),i=Z.multiply(a,!1),l=F(r.toBytes(),c.toBytes(),n)}catch{}return{hashable:l,finish:u=>{if(i==null||!f&&c.isSmallOrder())return!1;let y=Bt(u);return r.add(c.multiply(y,!1)).add(i.negate()).clearCofactor().is0()}}},ot=async(t,n,s,o=et)=>gt(Et(t,n,s,o));var _t={sha512Async:async(...t)=>{let n=ht(),s=F(...t);return P(await n.digest("SHA-512",s.buffer))},sha512Sync:void 0,bytesToHex:G,hexToBytes:K,concatBytes:F,mod:e,invert:st,randomBytes:bt};var Y=8,vt=256,ct=Math.ceil(vt/Y)+1,V=2**(Y-1),Zt=()=>{let t=[],n=Z,s=n;for(let o=0;o<ct;o++){s=n,t.push(s);for(let f=1;f<V;f++)s=s.add(n),t.push(s);n=s.double()}return t},J,Q=(t,n)=>{let s=n.negate();return t?s:n},Rt=t=>{let n=J||(J=Zt()),s=_,o=Z,f=2**Y,c=f,r=X(f-1),a=X(Y);for(let i=0;i<ct;i++){let l=Number(t&r);t>>=a,l>V&&(l-=c,t+=1n);let d=i*V,u=d,y=d+Math.abs(l)-1,b=i%2!==0,x=l<0;l===0?o=o.add(Q(b,n[u])):s=s.add(Q(x,n[y]))}return{p:s,f:o}};window.__nwlVerify=ot;})();
+/*! Bundled license information:
+
+@noble/ed25519/index.js:
+  (*! noble-ed25519 - MIT License (c) 2019 Paul Miller (paulmillr.com) *)
+*/
+/* ================= Newland Studio Suite Pro: codice, verifica, finestre ================= */
+(function () {
+  if (window.NWLPRO) return;
+  const API = 'https://xfmiikymagamnexsbrdt.supabase.co/functions/v1/nwl-licenza';
+  const PUB = '9tKBNJdKM1RA7NfO/imTr2diK2xKgGdC4c7ZRcYCI4k=';
+  const SHOP = 'https://edicola.grandangoloregionale.it/suite/pro.html';
+  const PORTAL = 'https://billing.stripe.com/p/login/eVqdR9aMo1EFc798YybfO00'; // link al portale clienti di Stripe (gestisci/annulla abbonamento): si imposta quando è pronto
+  const K = 'nwl-pro', KD = 'nwl-dev', DAY = 864e5;
+  const ERR = {
+    codice_sconosciuto: 'Questo codice non esiste. Controlla di averlo copiato tutto (NWL-XXXX-XXXX-XXXX).',
+    revocato: 'Questo codice è stato disattivato. Scrivi a terranova.grandangoloagrigento@gmail.com.',
+    scaduto: 'Questo abbonamento è scaduto. Rinnovalo per tornare Pro: i tuoi progetti restano tutti.',
+    non_attivo: 'Questo computer non risulta più attivato con il codice.',
+    rete: 'Non riesco a collegarmi. Controlla internet e riprova.',
+  };
+  const FEAT = [
+    ['✨', 'Migliora video', 'ridà vita ai filmati vecchi e sgranati'],
+    ['🔇', 'Riduzione del rumore', 'fruscio, ronzio, vento, traffico'],
+    ['4K', 'Esportazione 4K', 'e tutti i formati social in un colpo'],
+    ['★', 'Kit grafico', 'logo, lower third, sigla e outro sempre pronti'],
+    ['CC', 'Sottotitoli senza limiti', 'oltre i 3 minuti della versione gratuita'],
+    ['●', 'Dirette senza limiti', 'NWLlive e NWLradio, anche su più piattaforme insieme'],
+  ];
+  const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+  let dev = ls.get(KD); if (!dev) { dev = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); ls.set(KD, dev); }
+  const devName = () => { const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ''; const n = /mac/i.test(p) ? 'Mac' : /win/i.test(p) ? 'PC Windows' : /android/i.test(navigator.userAgent) ? 'Android' : /iphone|ipad/i.test(navigator.userAgent) ? 'iPhone/iPad' : 'Computer'; return n + ' · attivato il ' + new Date().toLocaleDateString('it-IT'); };
+  const b64d = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+  let state = { pro: false }, listeners = [];
+  async function verify(tok) {
+    try {
+      const [b, s] = String(tok).split('.'); const body = b64d(b), sig = b64d(s);
+      if (!(await window.__nwlVerify(sig, body, b64d(PUB)))) return null;
+      const p = JSON.parse(new TextDecoder().decode(body));
+      if (p.d !== dev) return null; return p;
+    } catch (e) { return null; }
+  }
+  function emit() { listeners.forEach(f => { try { f(state); } catch (e) { } }); document.querySelectorAll('[data-nwlpro-badge]').forEach(badge); }
+  async function apply(tok) {
+    const p = tok && await verify(tok), now = Date.now();
+    state = p && now < p.v ? { pro: true, plan: p.p, seats: p.s, until: p.e ? Date.parse(p.e) : null, offline: p.v, email: p.m, code: p.c, manual: p.src === 'manuale' } : { pro: false };
+    emit(); return state;
+  }
+  async function call(body) {
+    const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ device: dev, name: devName() }, body)) });
+    return r.json();
+  }
+  async function refresh(force) {
+    const s = ls.get(K); if (!s || !s.code) { await apply(null); return state; }
+    await apply(s.token);
+    if (!force && s.last && Date.now() - s.last < DAY) return state;
+    try {
+      const r = await call({ action: 'check', code: s.code });
+      if (r.ok) { ls.set(K, { code: s.code, token: r.token, last: Date.now() }); await apply(r.token); }
+      else if (r.err) { ls.set(K, { code: s.code, token: null, last: Date.now(), err: r.err }); await apply(null); }
+    } catch (e) { /* senza rete: vale il permesso già salvato fino alla sua scadenza (30 giorni) */ }
+    return state;
+  }
+  async function activate(code) {
+    let r; try { r = await call({ action: 'activate', code }); } catch (e) { return { err: 'rete' }; }
+    if (r.ok) { ls.set(K, { code: (await verify(r.token) || {}).c || code, token: r.token, last: Date.now() }); await apply(r.token); }
+    return r;
+  }
+  async function release(other) {
+    const s = ls.get(K); if (!s) return;
+    try { await call({ action: 'release', code: s.code, other }); } catch (e) { }
+    if (!other) { localStorage.removeItem(K); await apply(null); }
+  }
+  const ready = refresh();
+
+  /* ---------- finestre ---------- */
+  const css = `.nwlp-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(2,5,20,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;font:15px/1.45 Inter,system-ui,sans-serif;color:#eef1ff;animation:nwlpIn .2s ease}
+@keyframes nwlpIn{from{opacity:0}}
+.nwlp{width:min(680px,94vw);max-height:92vh;overflow:auto;background:linear-gradient(170deg,#0d1640,#070b24 60%);border:1px solid rgba(255,255,255,.14);border-radius:22px;box-shadow:0 40px 120px rgba(0,0,0,.6);padding:26px 28px;position:relative}
+.nwlp h2{margin:0 0 4px;font:800 26px/1.15 Archivo,Inter,sans-serif;letter-spacing:-.01em}.nwlp .sub{color:#aab3d6;margin:0 0 18px}
+.nwlp .x{position:absolute;right:14px;top:12px;background:none;border:0;color:#aab3d6;font-size:22px;cursor:pointer;padding:6px 10px;border-radius:10px}.nwlp .x:hover{background:rgba(255,255,255,.08)}
+.nwlp .tag{display:inline-flex;align-items:center;gap:6px;font:800 12px Archivo,sans-serif;letter-spacing:.14em;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#b4fb0b,#40d6ff);color:#061000;margin-bottom:12px}
+.nwlp .fe{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:0 0 20px}.nwlp .fe div{display:flex;gap:10px;align-items:flex-start}
+.nwlp .fe i{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(180,251,11,.12);color:#b4fb0b;font:800 13px Archivo,sans-serif;font-style:normal}
+.nwlp .fe b{display:block;font-size:14.5px}.nwlp .fe small{color:#aab3d6;font-size:12.5px}
+.nwlp .pl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}
+.nwlp .pl a{display:block;text-decoration:none;color:inherit;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);transition:transform .15s,border-color .15s}
+.nwlp .pl a:hover{transform:translateY(-2px);border-color:#b4fb0b}.nwlp .pl a.best{border-color:#b4fb0b;background:rgba(180,251,11,.07)}
+.nwlp .pl b{display:block;font:800 22px Archivo,sans-serif}.nwlp .pl small{color:#aab3d6;font-size:12.5px}.nwlp .pl em{display:block;font-style:normal;font-weight:700;font-size:13px;margin-bottom:6px}
+.nwlp .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nwlp input{flex:1;min-width:220px;font:700 17px ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#050920;color:#fff;outline:none}.nwlp input:focus{border-color:#40d6ff}
+.nwlp button.b{font:700 15px Inter,sans-serif;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.nwlp button.p{background:#b4fb0b;color:#061000;border-color:transparent}.nwlp button.b:hover{filter:brightness(1.1)}.nwlp button:disabled{opacity:.5;cursor:default}
+.nwlp .msg{min-height:20px;margin-top:10px;font-size:14px}.nwlp .msg.err{color:#ff8a9e}.nwlp .msg.ok{color:#b4fb0b}
+.nwlp .devs{margin-top:10px;display:flex;flex-direction:column;gap:6px}.nwlp .devs div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);font-size:13.5px}
+.nwlp hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:18px 0}
+.nwlp .note{color:#8a93b8;font-size:12.5px;margin-top:14px}.nwlp .note a{color:#40d6ff}
+@media(max-width:620px){.nwlp .fe,.nwlp .pl{grid-template-columns:1fr}}
+.nwlpro-badge{display:inline-flex;align-items:center;gap:5px;font:800 11px Archivo,Inter,sans-serif;letter-spacing:.12em;padding:4px 9px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#dfe5ff}
+.nwlpro-badge.on{background:linear-gradient(90deg,#b4fb0b,#40d6ff);color:#061000;border-color:transparent}`;
+  function addCss() { if (!document.getElementById('nwlp-css')) { const s = document.createElement('style'); s.id = 'nwlp-css'; s.textContent = css; document.head.append(s); } }
+  const E = (t, a, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a || {})) { if (n === 'html') e.innerHTML = v; else if (n.startsWith('on')) e[n] = v; else if (v != null) e.setAttribute(n, v); } for (const c of k.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c)); return e; };
+  const fmt = t => new Date(t).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+  const PLAN = { pro: 'Pro', redazione: 'Redazione', omaggio: 'Pro' };
+  function modal(build) {
+    addCss(); const ov = E('div', { class: 'nwlp-ov' }), box = E('div', { class: 'nwlp', role: 'dialog' });
+    let done; const p = new Promise(r => done = r);
+    const close = v => { ov.remove(); removeEventListener('keydown', esc, true); done(v); };
+    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(false); } };
+    addEventListener('keydown', esc, true); ov.onclick = e => { if (e.target === ov) close(false); };
+    box.append(E('button', { class: 'x', title: 'Chiudi', onclick: () => close(false) }, '✕')); build(box, close); ov.append(box); document.body.append(ov);
+    const i = box.querySelector('input'); if (i) setTimeout(() => i.focus(), 50);
+    return p;
+  }
+  function codeBox(box, close) {
+    const inp = E('input', { placeholder: 'NWL-XXXX-XXXX-XXXX', spellcheck: 'false', autocomplete: 'off' }), msg = E('div', { class: 'msg' }), devs = E('div', { class: 'devs' });
+    const go = async () => {
+      const code = inp.value.trim(); if (code.replace(/[^a-z0-9]/gi, '').length < 12) { msg.className = 'msg err'; msg.textContent = 'Il codice ha questa forma: NWL-XXXX-XXXX-XXXX'; return; }
+      btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Controllo il codice…'; devs.innerHTML = '';
+      const r = await activate(code); btn.disabled = false;
+      if (r.ok) { msg.className = 'msg ok'; msg.textContent = '✓ Pro attivo su questo computer. Grazie!'; setTimeout(() => close(true), 900); return; }
+      msg.className = 'msg err';
+      if (r.err === 'troppi') {
+        msg.textContent = `Questo codice è già attivo su ${r.seats} computer: è il massimo. Libera uno dei computer qui sotto (per esempio quello vecchio) e riprova.`;
+        (r.devices || []).forEach(d => devs.append(E('div', {}, E('span', {}, d.name || 'Computer', E('small', { style: 'color:#8a93b8' }, ' · usato l\'ultima volta il ' + new Date(d.last).toLocaleDateString('it-IT'))),
+          E('button', { class: 'b', onclick: async e => { e.target.disabled = true; try { await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'release', code, device: dev, other: d.id }) }); } catch (x) { } go(); } }, 'Libera'))));
+      } else msg.textContent = ERR[r.err] || ('Qualcosa non va (' + (r.err || 'errore') + '). Riprova.');
+    };
+    inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+    inp.oninput = () => { const v = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^NWL/, '').slice(0, 12); inp.value = v ? 'NWL-' + v.replace(/(.{4})(?=.)/g, '$1-') : ''; };
+    const btn = E('button', { class: 'b p', onclick: go }, 'Attiva');
+    box.append(E('div', { class: 'row' }, inp, btn), msg, devs);
+  }
+  function plans() {
+    return E('div', { class: 'pl' },
+      E('a', { href: SHOP + '#mensile', target: '_blank', rel: 'noopener' }, E('em', {}, 'Mensile'), E('b', {}, '4,99 €'), E('small', {}, 'al mese · 2 computer')),
+      E('a', { class: 'best', href: SHOP + '#annuale', target: '_blank', rel: 'noopener' }, E('em', {}, 'Annuale · 2 mesi gratis'), E('b', {}, '49 €'), E('small', {}, 'all\'anno · 2 computer')),
+      E('a', { href: SHOP + '#redazione', target: '_blank', rel: 'noopener' }, E('em', {}, 'Redazione'), E('b', {}, '19 €'), E('small', {}, 'al mese o 190 € l\'anno · 5 computer')));
+  }
+  function panel() {
+    return modal((box, close) => {
+      if (state.pro) {
+        const until = state.until ? (state.manual ? 'valido fino al ' + fmt(state.until) : 'rinnovo il ' + fmt(state.until)) : 'senza scadenza';
+        box.append(E('div', { class: 'tag' }, '★ PRO ATTIVO'), E('h2', {}, 'Newland Studio Suite ' + (PLAN[state.plan] || 'Pro')),
+          E('p', { class: 'sub' }, [state.email, 'codice ' + state.code, until, state.seats + ' computer'].filter(Boolean).join(' · ')),
+          E('div', { class: 'fe' }, FEAT.map(([i, b, s]) => E('div', {}, E('i', {}, i), E('span', {}, E('b', {}, b), E('small', {}, s))))),
+          E('div', { class: 'row' },
+            PORTAL ? E('button', { class: 'b', onclick: () => window.open(PORTAL, '_blank') }, 'Gestisci l\'abbonamento') : null,
+            E('button', { class: 'b', onclick: async () => { if (confirmFree()) { await release(); close(false); panel(); } } }, 'Libera questo computer'),
+            E('button', { class: 'b p', onclick: () => close(true) }, 'Chiudi')),
+          E('p', { class: 'note' }, 'Senza internet la suite resta Pro fino al ' + fmt(state.offline) + '. Per spostare Pro su un altro computer, libera prima questo.'));
+      } else {
+        const s = ls.get(K);
+        box.append(E('div', { class: 'tag' }, '★ PRO'), E('h2', {}, 'Passa a Newland Studio Suite Pro'),
+          E('p', { class: 'sub' }, s && s.err ? (ERR[s.err] || '') : 'Tutto il necessario per chi fa informazione ogni giorno. 14 giorni di prova gratuita, poi annulli quando vuoi.'),
+          E('div', { class: 'fe' }, FEAT.map(([i, b, sm]) => E('div', {}, E('i', {}, i), E('span', {}, E('b', {}, b), E('small', {}, sm))))), plans(),
+          E('div', { style: 'font-weight:700;margin-bottom:8px' }, 'Hai già un codice?'));
+        codeBox(box, close);
+        box.append(E('p', { class: 'note' }, 'Dopo l\'acquisto ricevi il codice nella pagina di conferma. Il codice vale su 2 computer (5 con Redazione). L\'acquisto è soggetto alle ', E('a', { href: SHOP.replace('pro.html', 'termini.html'), target: '_blank', rel: 'noopener' }, 'Condizioni di abbonamento'), ' e all\'', E('a', { href: SHOP.replace('pro.html', 'privacy.html#pro'), target: '_blank', rel: 'noopener' }, 'Informativa privacy'), '.'));
+      }
+    });
+  }
+  const confirmFree = () => window.confirm('Liberare questo computer? La suite tornerà alla versione gratuita qui: potrai usare il codice su un altro computer (o di nuovo su questo).');
+  /* chiede Pro per una funzione: true se si può proseguire */
+  async function require(feature, label) {
+    await ready; if (state.pro) return true;
+    const f = FEAT.find(x => x[1] === feature) || ['★', label || feature, ''];
+    const r = await modal((box, close) => {
+      box.append(E('div', { class: 'tag' }, '★ FUNZIONE PRO'), E('h2', {}, label || f[1]), E('p', { class: 'sub' }, (f[2] ? f[2][0].toUpperCase() + f[2].slice(1) + '. ' : '') + 'È una funzione di Newland Studio Suite Pro: provala gratis per 14 giorni.'),
+        plans(), E('div', { style: 'font-weight:700;margin-bottom:8px' }, 'Hai già un codice?'));
+      codeBox(box, close);
+    });
+    return !!r && state.pro;
+  }
+  function badge(el) {
+    el.hidden = false; el.className = 'nwlpro-badge' + (state.pro ? ' on' : ''); el.textContent = state.pro ? '★ PRO' : '★ Passa a Pro'; el.title = state.pro ? 'Newland Studio Suite Pro attivo' : 'Sblocca le funzioni Pro';
+    if (!el._nwlp) { el._nwlp = 1; el.addEventListener('click', panel); }
+  }
+  addCss();
+  window.NWLPRO = { ready, isPro: () => state.pro, state: () => state, require, panel, activate, release, refresh, onChange: f => listeners.push(f), badge, FREE_SUB_MIN: 3, FREE_LIVE_MIN: 15 };
+  document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-nwlpro-badge]').forEach(badge));
+})();
+</script><!--/nwlpro-->
 </body>
 </html>

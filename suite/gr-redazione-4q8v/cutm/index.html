@@ -3778,8 +3778,9 @@ class FrameReader {
     if (this.last < 0 || tUs < this.last - 1000 || tUs > this.last + 3e6) this.reset(tUs);
     this.last = tUs;
     const done = () => this.q.some(f => f.timestamp > tUs + 500);
-    let flushed = false;
+    let flushed = false; const t0 = performance.now();
     while (!done() && !this.err) {
+      if (performance.now() - t0 > 4000) throw new Error('decodifica bloccata');   // mai fermi: si passa al metodo di riserva
       if (this.idx < this.d.samples.length) {
         await this.feedOne();
         if (this.dec.decodeQueueSize > 3) await new Promise(r => { this.wake = r; setTimeout(r, 50); });
@@ -3815,8 +3816,10 @@ function closeReaders() { for (const r of READERS.values()) r.close(); READERS.c
 /* prepara il fotogramma esatto per ogni video attivo; dove non si può, usa il vecchio metodo */
 async function prepareFrameExact(t) {
   if (!EXF) EXF = new Map();
-  const slow = [];
-  for (const c of activeVisual(t)) {
+  const slow = [], act = activeVisual(t), ids = new Set(act.map(c => c.id));
+  // le clip già finite liberano subito decodificatore e memoria (con tanti tagli si bloccava tutto)
+  for (const [id, r] of READERS) if (!ids.has(id)) { try { r.close(); } catch { } READERS.delete(id); EXF.delete(id); }
+  for (const c of act) {
     if (c.type !== 'video') continue;
     const r = await readerFor(c);
     if (!r) { slow.push(c); EXF.delete(c.id); continue; }

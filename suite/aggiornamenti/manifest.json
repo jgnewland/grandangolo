@@ -1,8 +1,8 @@
 {
- "version": "1.9.2",
- "date": "2026-12-12",
+ "version": "1.9.3",
+ "date": "2026-12-14",
  "notes": [
-  "NWLcut: esportazione video molto più veloce (lettura diretta dei fotogrammi)"
+  "NWLcut: l'esportazione non si blocca più con tanti tagli e video MOV"
  ],
  "minShell": "1.2.0",
  "setupUrl": "https://edicola.grandangoloregionale.it/suite/Newland-Studio-Suite-Setup.exe",
@@ -10,8 +10,8 @@
  "files": [
   {
    "path": "NWLcut.html",
-   "sha256": "bb5d792366b1078afc1459861b9069606c5265ac448348de23871e80ba36d7fc",
-   "size": 849872
+   "sha256": "27790b873d7df104e449be51caad9ab073741129baf72160738af6345423da94",
+   "size": 850297
   },
   {
    "path": "NWLlive.html",
@@ -40,7 +40,7 @@
   },
   {
    "path": "versione.json",
-   "sha256": "de2aa6f76e68f7582df7699bef707fdfe2b9c269476ea98d5aef5c36d6cce210",
+   "sha256": "f54447a5412898350e21b4463026cb863723511f320141a672cc8ba3d1a14369",
    "size": 20
   },
   {
