@@ -1,8 +1,22 @@
 {
-  "updated": "2026-12-17T20:58:24.210972+00:00",
+  "updated": "2026-12-18T00:19:12.327335+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "La Girgenti di Luigi Pirandello: una passeggiata letteraria tra i vicoli, le storie e i luoghi della città",
+      "summary": "Domenica 27 dicembre, alle ore 9.00, un nuovo appuntamento con Beniamino Biondi",
+      "date": "2026-12-17T21:04:32Z",
+      "link": "https://www.grandangoloagrigento.it/cultura/la-girgenti-di-luigi-pirandello-una-passeggiata-letteraria-tra-i-vicoli-le-storie-e-i-luoghi-della-citta",
+      "img": "/feed-images/370b7cb6b993f54d.jpg"
+    },
+    {
+      "title": "Approvato il bilancio di previsione 2026/28, il sindaco Sodano: “E’ un piccolo miracolo”",
+      "summary": "Per la prima volta nella storia di Agrigento il bilancio passa con l’aula piena e all’unanimità",
+      "date": "2026-12-17T20:59:21Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/approvato-il-bilancio-di-previsione-2026-28-il-sindaco-sodano-e-un-piccolo-miracolo",
+      "img": "/feed-images/075516a3687fe8a4.jpg"
+    },
     {
       "title": "Dramma a Racalmuto, 64enne muore in incidente stradale: chi è la vittima",
       "summary": "È Liborio Mattina, 64 anni, di Castrofilippo, la vittima di un drammatico incidente avvenuto questa sera lungo la strada statale 640, in territorio di Racalmuto",
@@ -198,20 +212,6 @@
       "date": "2026-12-17T12:00:00Z",
       "link": "https://www.grandangoloagrigento.it/agrigento-notizie/aquam-non-habent-le-nozze-di-cana-in-salsa-consortile-e-lo-sponsor-che-paga-il-vino",
       "img": "/feed-images/8f9d3afeaad9c273.jpg"
-    },
-    {
-      "title": "All’ex Carcere S.Vito la mostra fotografica “Le Radici del Mediterraneo”",
-      "summary": "L’oggetto della mostra è l’artigianato locale con i suoi saperi antichi e le sue eccellenze produttive, dal settore agroalimentare all’economia del mare, dalla cultura all’ambiente.",
-      "date": "2026-12-17T11:56:35Z",
-      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/allex-carcere-s-vito-la-mostra-fotografica-le-radici-del-mediterraneo",
-      "img": "/feed-images/ec64c755243b479e.jpg"
-    },
-    {
-      "title": "Occupa fabbricato rurale per trascorrere la notte, denunciato",
-      "summary": "Il 34enne è stato denunciato per il reato di invasione di terreni ed edifici e, contestualmente, anche per il reato di inosservanza dei provvedimenti dell’Autorità",
-      "date": "2026-12-17T10:56:01Z",
-      "link": "https://www.grandangoloagrigento.it/catania/occupa-fabbricato-rurale-per-trascorrere-la-notte-denunciato",
-      "img": "/feed-images/63667795d74c8147.jpg"
     }
   ]
 }
