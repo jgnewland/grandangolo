@@ -1353,6 +1353,17 @@ h1,h2,.hero-title,#edicola h2,#about h2{font-family:var(--gx-serif);font-weight:
             }
           }
         } catch (e) {}
+        /* 1b) la copia statica può essere indietro (GitHub la aggiorna quando può):
+               chiedo al database solo l'ultimo numero uscito; se manca nella copia, uso il database */
+        if (data && data.length) {
+          try {
+            const rl = await fetch(SB_URL_SITE + '/rest/v1/issues?select=id&or=(status.eq.published,and(status.eq.scheduled,scheduled_at.lte.' + now + '))&order=created_at.desc&limit=1', {
+              headers: { 'apikey': SB_ANON_KEY, 'Authorization': 'Bearer ' + SB_ANON_KEY }
+            });
+            const ul = await rl.json();
+            if (Array.isArray(ul) && ul[0] && !data.some(function(r){ return r.id === ul[0].id; })) data = null;
+          } catch (e) {}
+        }
         /* 2) riserva: il database, con un tempo massimo di 8 secondi */
         if (!data || !data.length) {
           const ctl = ('AbortController' in window) ? new AbortController() : null;
