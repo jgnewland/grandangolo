@@ -1,8 +1,15 @@
 {
-  "updated": "2026-12-18T20:55:54.371289+00:00",
+  "updated": "2026-12-19T00:05:31.881421+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "Liborio e Giovanni, la provincia piange due suoi figli in meno di 24 ore",
+      "summary": "Due incidenti mortali in meno di 24 ore, due vite spezzate e il dolore che attraversa tre comunità della provincia di Agrigento",
+      "date": "2026-12-18T21:00:00Z",
+      "link": "https://www.grandangoloagrigento.it/apertura/liborio-e-giovanni-vittime-di-due-incidenti-mortali-lagrigentino-piange-i-suoi-figli",
+      "img": "/feed-images/2f3a083444e898c4.jpg"
+    },
     {
       "title": "Naro, l’assessore Ignazio Di Gerlando: “Oltre 593 mila euro di nuove risorse per edilizia, trasporti e sicurezza”",
       "summary": "L’assessore ai Lavori Pubblici Ignazio Di Gerlando: «Una costante attività di programmazione per trasformare le opportunità di finanziamento in interventi concreti per la nostra comunità».",
@@ -205,13 +212,6 @@
       "date": "2026-12-18T11:35:20Z",
       "link": "https://www.grandangoloagrigento.it/messina/mezzo-di-chilo-di-cocaina-nascosta-in-cucina-arrestati-un-56enne-e-un-20enne",
       "img": "/feed-images/00fbb4ee059c4c70.jpg"
-    },
-    {
-      "title": "Lello Analfino presenta il nuovo singolo “Mai”: un invito a vivere gli amori con rispetto e leggerezza",
-      "summary": "Da venerdì 18 dicembre disponibile in radio e sulle piattaforme digitali",
-      "date": "2026-12-18T11:18:22Z",
-      "link": "https://www.grandangoloagrigento.it/cultura/lello-analfino-presenta-il-nuovo-singolo-mai-un-invito-a-vivere-gli-amori-con-rispetto-e-leggerezza",
-      "img": "/feed-images/901a5afdeab04c1d.png"
     }
   ]
 }
