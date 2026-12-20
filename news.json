@@ -1,8 +1,71 @@
 {
-  "updated": "2026-12-20T17:45:03.922923+00:00",
+  "updated": "2026-12-20T20:47:03.638756+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "Scontri tra ultras del Gela e della Reggina, diversi feriti",
+      "summary": "Lo scontro è durato per svariati minuti, prima con il lancio di bottiglie e poi con bastoni e spranghe. Il cordone di polizia è intervenuto",
+      "date": "2026-12-20T20:05:51Z",
+      "link": "https://www.grandangoloagrigento.it/caltanisetta/scontri-tra-ultras-del-gela-e-della-reggina-diversi-feriti",
+      "img": "/feed-images/f0c17a19e20b754c.jpg"
+    },
+    {
+      "title": "L’ex questore Giusy Agnello candidata sindaco a Scordia",
+      "summary": "L’ex questore di Caltanissetta, ma anche prima donna a capo della Dia di Agrigento, scende in campo e si candida a sindaco",
+      "date": "2026-12-20T20:01:48Z",
+      "link": "https://www.grandangoloagrigento.it/catania/lex-questore-giusy-agnello-candidata-sindaco-a-scordia",
+      "img": "/feed-images/fabacd0d38aceb87.png"
+    },
+    {
+      "title": "Chiesa, l’Arcivescovo di Agrigento dispone 7 nuove nomine: i nomi",
+      "summary": "Le nomine riguardano presbiteri impegnati tra Agrigento, Ribera, Racalmuto, Naro, Grotte e Palma di Montechiaro",
+      "date": "2026-12-20T19:55:41Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/chiesa-larcivescovo-di-agrigento-dispone-7-nuove-nomine-i-nomi",
+      "img": "/feed-images/f028f3f5e7577900.png"
+    },
+    {
+      "title": "Strage di Lampedusa, superstiti verso Porto Empedocle: domani gli interrogatori",
+      "summary": "I superstiti verranno sistemati in strutture d’accoglienza di Agrigento e non è escluso che già domani possano iniziare ad essere ascoltati dal procuratore Giovanni Di Leo",
+      "date": "2026-12-20T19:50:49Z",
+      "link": "https://www.grandangoloagrigento.it/ultime-notizie/strage-di-lampedusa-superstiti-verso-porto-empedocle-domani-gli-interrogatori",
+      "img": "/feed-images/aeb80e4de37ff78e.jpg"
+    },
+    {
+      "title": "Ancora un barcone soccorso a Lampedusa, 13 migranti sull’isola",
+      "summary": "Sul natante, lasciato alla deriva dopo il trasbordo, c’erano undici taniche di carburante da 40 litri ciascuna",
+      "date": "2026-12-20T19:48:18Z",
+      "link": "https://www.grandangoloagrigento.it/lampedusa/ancora-un-barcone-soccorso-a-lampedusa-13-migranti-sullisola",
+      "img": "/feed-images/b3208d5204da1dbe.jpg"
+    },
+    {
+      "title": "Cimitero di Lampedusa, presentato esposto alla Procura su opere incompiute",
+      "summary": "Sulle presunte irregolarità nell’esecuzione dell’appalto, l’ex sindaco Salvatore Martello, ora capogruppo dell’opposizione in Consiglio comunale, ha presentato la scorsa primavera un esposto alla…",
+      "date": "2026-12-20T19:39:51Z",
+      "link": "https://www.grandangoloagrigento.it/lampedusa/cimitero-di-lampedusa-presentato-esposto-alla-procura-su-opere-incompiute",
+      "img": "/feed-images/8c3a699653c5ebcc.png"
+    },
+    {
+      "title": "La strage di Lampedusa, comandante dei Vigili del Fuoco: “Non siamo supereroi”",
+      "summary": "Così il comandante dei vigili del fuoco di Agrigento, Calogero Barbera, parlando davanti a cala Maluk, dove è avvenuto il naufragio con 19 vittime e 32 superstiti",
+      "date": "2026-12-20T19:37:53Z",
+      "link": "https://www.grandangoloagrigento.it/lampedusa/la-strage-di-lampedusa-comandante-dei-vigili-del-fuoco-non-siamo-supereroi",
+      "img": "/feed-images/cafa2abfbcad158b.jpg"
+    },
+    {
+      "title": "Agrigento, almeno 30 autobottisti indagati per interruzione di pubblico servizio",
+      "summary": "Sono almeno trenta gli autobottisti indagati dalla Procura di Agrigento per avere incrociato le braccia lo scorso luglio nella protesta contro la nuova convenzione di Aica",
+      "date": "2026-12-20T19:34:12Z",
+      "link": "https://www.grandangoloagrigento.it/apertura/agrigento-almeno-30-autobottisti-indagati-per-interruzione-di-pubblico-servizio",
+      "img": "/feed-images/2f213b5c23c9cd25.jpg"
+    },
+    {
+      "title": "“Svolta storica” in Finanziaria, il Comune punta ai soldi del Parco per tappare buche e finanziare eventi",
+      "summary": "Da questa mattina, attraverso un post, il primo cittadino alimenta l’attesa: l’emendamento di La Vardera inserito in finanziaria",
+      "date": "2026-12-20T18:04:20Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/svolta-storica-in-finanziaria-il-comune-punta-ai-soldi-del-parco-per-tappare-buche-e-finanziare-eventi",
+      "img": "/feed-images/95ef66976dbeddcc.jpg"
+    },
     {
       "title": "Panettone indigesto per l’Akragas, sconfitta a San Vito Lo Capo",
       "summary": "Tifosi delusi e numerosi interventi sui social a chiedere interventi da parte della società",
@@ -149,69 +212,6 @@
       "date": "2026-12-20T08:34:15Z",
       "link": "https://www.grandangoloagrigento.it/ultime-notizie/babbo-natale-in-bicicletta-gli-atleti-akra-bike-agrigento-portano-doni-in-giro-per-la-citta",
       "img": "/feed-images/f724314e65198316.jpg"
-    },
-    {
-      "title": "La morte di Liborio Mattina, 21enne indagato per omicidio stradale",
-      "summary": "Un 21enne di Canicattì è indagato per omicidio stradale. La vicenda è legata alla morte di Liborio Mattina, deceduto venerdì sera in uno schianto tra auto e furgone",
-      "date": "2026-12-20T08:34:00Z",
-      "link": "https://www.grandangoloagrigento.it/apertura/la-morte-di-liborio-mattina-21enne-indagato-per-omicidio-stradale",
-      "img": "/feed-images/26deb6c93502f939.jpg"
-    },
-    {
-      "title": "Blitz in stalle, cinque denunciati e 12 cavalli maltrattati posti sotto sequestro",
-      "summary": "Cinque soggetti sono stati denunciati all’Autorità Giudiziaria per maltrattamento etologico di animali",
-      "date": "2026-12-20T08:28:55Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/blitz-in-stalle-cinque-denunciati-e-12-cavalli-maltrattati-posti-sotto-sequestro",
-      "img": "/feed-images/7866bf6e6f0ee166.png"
-    },
-    {
-      "title": "Assenteismo all’ospedale di Ribera, prescrizione “salva” quasi tutti gli imputati",
-      "summary": "Ad oltre 10 anni dai fatti si chiude con il proscioglimento, per prescrizione, di quasi tutti gli imputati coinvolti nell’inchiesta sull’assenteismo all’ospedale di Ribera",
-      "date": "2026-12-20T08:27:07Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/assenteismo-allospedale-di-ribera-prescrizione-salva-quasi-tutti-gli-imputati",
-      "img": "/feed-images/91561338fb0bfa1a.jpg"
-    },
-    {
-      "title": "Non si ferma all’alt dei Carabinieri per evitare il controllo: arrestato un 32enne",
-      "summary": "Dagli accertamenti successivi, effettuati dopo l’identificazione compiuta del 23enne, è emerso che si era messo alla guida del mezzo senza avere mai conseguito la patente",
-      "date": "2026-12-20T08:26:41Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/non-si-ferma-allalt-dei-carabinieri-per-evitare-il-controllo-arrestato-un-32enne",
-      "img": "/feed-images/81c36286e4251b8a.jpg"
-    },
-    {
-      "title": "Rimane ferito in incidente e rifiuta di sottoporsi ai controlli: denunciato",
-      "summary": "Il 41enne aveva un tasso alcolemico oltre il limite",
-      "date": "2026-12-20T08:16:13Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/rimane-ferito-in-incidente-e-rifiuta-di-sottoporsi-ai-controlli-denunciato",
-      "img": "/feed-images/4d4fc04a3cd4789d.jpg"
-    },
-    {
-      "title": "Paga solo 2 euro alla cassa ma esce con 300 euro di spesa: coppia arrestata",
-      "summary": "La coppia è stata arrestata in flagranza di reato per il reato di “furto”",
-      "date": "2026-12-20T08:06:23Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/paga-solo-2-euro-alla-cassa-ma-esce-con-300-euro-di-spesa-coppia-arrestata",
-      "img": "/feed-images/66ebf4768dd131e0.jpg"
-    },
-    {
-      "title": "“Ti ho dato tutto”, a Naro torna il presepe in musical di Sicilia",
-      "summary": "Il pubblico attraversa gli spazi di Casa ContemplAttiva in un percorso itinerante di circa 40 minuti, accompagnato da oltre dieci cantanti, attori e figuranti e da brani originali composti per lo…",
-      "date": "2026-12-20T07:01:44Z",
-      "link": "https://www.grandangoloagrigento.it/naro/ti-ho-dato-tutto-a-naro-torna-il-presepe-in-musical-di-sicilia",
-      "img": "/feed-images/bf1fc8ac5eb2b251.jpg"
-    },
-    {
-      "title": "Ecco l’albero di Natale a Comitini, il più alto in provincia di Agrigento",
-      "summary": "L’albero di Natale naturale più alto della provincia di Agrigento si trova a Comitini. Lungo ben 25 metri è secondo in Sicilia, dietro solo a quello di Milazzo",
-      "date": "2026-12-20T06:57:57Z",
-      "link": "https://www.grandangoloagrigento.it/comitini/ecco-lalbero-di-natale-a-comitini-il-piu-alto-in-provincia-di-agrigento",
-      "img": "/feed-images/3f4999b25879e8b0.jpg"
-    },
-    {
-      "title": "Manovra, via libera alla norma per l’assunzione di 770 forestali",
-      "summary": "La finalità del provvedimento è ringiovanire il bacino degli addetti allo spegnimento degli incendi nell’isola",
-      "date": "2026-12-20T06:54:43Z",
-      "link": "https://www.grandangoloagrigento.it/politica/manovra-via-libera-alla-norma-per-lassunzione-di-770-forestali",
-      "img": "/feed-images/ac2ccace88eeb230.jpg"
     }
   ]
 }
