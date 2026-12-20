@@ -1,8 +1,36 @@
 {
-  "updated": "2026-12-20T13:00:35.553593+00:00",
+  "updated": "2026-12-20T17:45:03.922923+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "Panettone indigesto per l’Akragas, sconfitta a San Vito Lo Capo",
+      "summary": "Tifosi delusi e numerosi interventi sui social a chiedere interventi da parte della società",
+      "date": "2026-12-20T16:23:28Z",
+      "link": "https://www.grandangoloagrigento.it/apertura/panettone-indigesto-per-lakragas-sconfitta-a-san-vito-lo-capo",
+      "img": "/feed-images/26589184c6199b7e.jpg"
+    },
+    {
+      "title": "San Leone, 140 mila euro per la riqualificazione dell’area demaniale",
+      "summary": "I consiglieri comunali di Fratelli d’Italia: “Il partito di governo porta fondi ad Agrigento, anche a fronte dell’inerzia di questa amministrazione”",
+      "date": "2026-12-20T15:09:03Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/san-leone-140-mila-euro-per-la-riqualificazione-dellarea-demaniale",
+      "img": "/feed-images/07dd9fc82f6a5795.png"
+    },
+    {
+      "title": "In provincia di Agrigento la mafia ha perso i suoi beni, ma la collettività non li ha ancora guadagnati",
+      "summary": "I numeri aggiornati al 4 novembre 2026 dall’Agenzia nazionale per i beni confiscati fotografano un patrimonio imponente: in provincia gli immobili già destinati sono 577",
+      "date": "2026-12-20T14:00:00Z",
+      "link": "https://www.grandangoloagrigento.it/apertura/in-provincia-di-agrigento-la-mafia-ha-perso-i-suoi-beni-ma-la-collettivita-non-li-ha-ancora-guadagnati",
+      "img": "/feed-images/4b50ec772ac04f62.jpg"
+    },
+    {
+      "title": "Naufragio Lampedusa: sospese le ricerche in mare",
+      "summary": "La ripresa delle attività sarà legata all’evoluzione del maltempo e alla possibilità di operare nelle acque interessate dal naufragio.",
+      "date": "2026-12-20T13:09:14Z",
+      "link": "https://www.grandangoloagrigento.it/lampedusa/naufragio-lampedusa-sospese-le-ricerche-in-mare",
+      "img": "/feed-images/76727dbb219b896c.jpg"
+    },
     {
       "title": "Naro piange il dottor Rosario Pascale: addio a un medico stimato e a un uomo di straordinaria umanità",
       "summary": "Medico cardiologo molto conosciuto e apprezzato, che per tanti anni ha prestato servizio presso l’ospedale Barone Lombardo di Canicattì.",
@@ -184,34 +212,6 @@
       "date": "2026-12-20T06:54:43Z",
       "link": "https://www.grandangoloagrigento.it/politica/manovra-via-libera-alla-norma-per-lassunzione-di-770-forestali",
       "img": "/feed-images/ac2ccace88eeb230.jpg"
-    },
-    {
-      "title": "Manovra, stanziati 22,5 milioni di euro per sistemare le strade comunali",
-      "summary": "I contributi saranno concessi a tutti i Comuni con procedura a evidenza pubblica, con criteri oggettivi e punteggi stabiliti prima, dando priorità alle strade più degradate e pericolose",
-      "date": "2026-12-20T06:52:15Z",
-      "link": "https://www.grandangoloagrigento.it/politica/manovra-stanziati-225-milioni-di-euro-per-sistemare-le-strade-comunali",
-      "img": ""
-    },
-    {
-      "title": "Regione, nasce la Consulta dei siciliani all’estero",
-      "summary": "Tra gli obiettivi il monitoraggio delle cause e degli effetti dell’emigrazione e l’assistenza materiale, morale, culturale e sociale in favore dei siciliani all’estero",
-      "date": "2026-12-20T06:47:48Z",
-      "link": "https://www.grandangoloagrigento.it/politica/regione-nasce-la-consulta-dei-siciliani-allestero",
-      "img": "/feed-images/90dc624eecc4081c.jpg"
-    },
-    {
-      "title": "Mafia, il boss ergastolano Falsone potrà ricevere posta religiosa in cella",
-      "summary": "La Cassazione conferma il diritto del boss agrigentino, detenuto al 41bis, a ricevere una raccomandata con due opuscoli inviati da un pastore valdese",
-      "date": "2026-12-20T06:43:39Z",
-      "link": "https://www.grandangoloagrigento.it/mafia/mafia-il-boss-ergastolano-falsone-potra-ricevere-posta-religiosa-in-cella",
-      "img": "/feed-images/ae3efb9faf39485f.jpg"
-    },
-    {
-      "title": "Controlli nei cantieri edili, scoperti sei lavoratori irregolari: denunciati due imprenditori",
-      "summary": "Il bilancio dei controlli dei carabinieri del Nucleo Ispettorato Lavoro in due cantieri a Campobello di Licata e Montallegro. Sanzioni per 12 mila euro",
-      "date": "2026-12-20T06:34:57Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/controlli-nei-cantieri-edili-scoperti-sei-lavoratori-irregolari-denunciati-due-imprenditori",
-      "img": "/feed-images/619a803139b981a4.jpg"
     }
   ]
 }
