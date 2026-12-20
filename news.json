@@ -1,8 +1,29 @@
 {
-  "updated": "2026-12-20T01:17:00.557824+00:00",
+  "updated": "2026-12-20T06:50:59.672613+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "Regione, nasce la Consulta dei siciliani all’estero",
+      "summary": "Tra gli obiettivi il monitoraggio delle cause e degli effetti dell’emigrazione e l’assistenza materiale, morale, culturale e sociale in favore dei siciliani all’estero",
+      "date": "2026-12-20T06:47:48Z",
+      "link": "https://www.grandangoloagrigento.it/politica/regione-nasce-la-consulta-dei-siciliani-allestero",
+      "img": "/feed-images/90dc624eecc4081c.jpg"
+    },
+    {
+      "title": "Mafia, il boss ergastolano Falsone potrà ricevere posta religiosa in cella",
+      "summary": "La Cassazione conferma il diritto del boss agrigentino, detenuto al 41bis, a ricevere una raccomandata con due opuscoli inviati da un pastore valdese",
+      "date": "2026-12-20T06:43:39Z",
+      "link": "https://www.grandangoloagrigento.it/mafia/mafia-il-boss-ergastolano-falsone-potra-ricevere-posta-religiosa-in-cella",
+      "img": "/feed-images/ae3efb9faf39485f.jpg"
+    },
+    {
+      "title": "Controlli nei cantieri edili, scoperti sei lavoratori irregolari: denunciati due imprenditori",
+      "summary": "Il bilancio dei controlli dei carabinieri del Nucleo Ispettorato Lavoro in due cantieri a Campobello di Licata e Montallegro. Sanzioni per 12 mila euro",
+      "date": "2026-12-20T06:34:57Z",
+      "link": "https://www.grandangoloagrigento.it/ultime-notizie/controlli-nei-cantieri-edili-scoperti-sei-lavoratori-irregolari-denunciati-due-imprenditori",
+      "img": "/feed-images/619a803139b981a4.jpg"
+    },
     {
       "title": "Sanità, via libera a indennità di 2.700 euro ai medici delle isole minori con meno di 5 mila abitanti",
       "summary": "Il provvedimento, firmato dall’assessore regionale alla Salute Marcello Caruso, riconosce un sostegno economico ai professionisti impegnati in territori caratterizzati da particolari condizioni di…",
@@ -91,7 +112,7 @@
       "title": "Operaio cade da impalcatura mentre pota una palma, è grave",
       "summary": "In seguito alle conseguenze riportate è stato trasferito in elisoccorso, d’urgenza, all’ospedale “Sant’Elia” di Caltanissetta",
       "date": "2026-12-19T15:43:39Z",
-      "link": "https://www.grandangoloagrigento.it/apertura/operaio-cade-da-impalcatura-mentre-pota-una-palma-e-grave",
+      "link": "https://www.grandangoloagrigento.it/ultime-notizie/operaio-cade-da-impalcatura-mentre-pota-una-palma-e-grave",
       "img": "/feed-images/2efa78f8e4f568fd.jpg"
     },
     {
@@ -161,7 +182,7 @@
       "title": "Tragedia a Grotte, accusa malore alla guida ed esce fuori strada: morto pensionato",
       "summary": "Ancora una tragedia nell’Agrigentino. Pensionato morto a Grotte, colpito da un malore mentre era al volante della sua auto",
       "date": "2026-12-19T10:52:31Z",
-      "link": "https://www.grandangoloagrigento.it/apertura/tragedia-a-grotte-accusa-malore-alla-guida-ed-esce-fuori-strada-morto-pensionato",
+      "link": "https://www.grandangoloagrigento.it/ultime-notizie/tragedia-a-grotte-accusa-malore-alla-guida-ed-esce-fuori-strada-morto-pensionato",
       "img": "/feed-images/4888462a34751919.jpg"
     },
     {
@@ -191,27 +212,6 @@
       "date": "2026-12-19T09:50:46Z",
       "link": "https://www.grandangoloagrigento.it/ultime-notizie/accusato-di-aver-violentato-e-ferito-una-profuga-prosciolto-41enne",
       "img": "/feed-images/2f518f6f5af76e44.jpg"
-    },
-    {
-      "title": "Strage a Lampedusa, recuperati altri due cadaveri: uno è di un bambino",
-      "summary": "Altri due corpi sono stati individuati e recuperati dai Vigili del fuoco. Si tratta di un uomo e di un bambino",
-      "date": "2026-12-19T09:42:51Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/strage-a-lampedusa-recuperati-altri-due-cadaveri-uno-e-di-un-bambino",
-      "img": "/feed-images/7ebf245dc3b16c14.jpg"
-    },
-    {
-      "title": "Favara, resort ingloba terreni privati: giudice li esclude dal pignoramento",
-      "summary": "La struttura, finita nell’ambito di una procedura di pignoramento immobiliare promossa da Irfis, avrebbe occupato anche porzioni di due particelle catastali di cui la signora è comproprietaria",
-      "date": "2026-12-19T09:40:14Z",
-      "link": "https://www.grandangoloagrigento.it/favara/favara-resort-ingloba-terreni-privati-giudice-li-esclude-dal-pignoramento",
-      "img": "/feed-images/ed0f7b2b0e7a7ff6.jpg"
-    },
-    {
-      "title": "Colpo da 70 mila euro a Ravanusa, svaligiata la casa di una pensionata",
-      "summary": "Il bottino ammonta a circa settantamila euro: sono stati rubati 11.500 euro in contanti e gioielli e oro per 60 mila euro",
-      "date": "2026-12-19T09:24:07Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/colpo-da-70-mila-euro-a-ravanusa-svaligiata-la-casa-di-una-pensionata",
-      "img": "/feed-images/ca63a590dc20ca3e.jpg"
     }
   ]
 }
