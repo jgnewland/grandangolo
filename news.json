@@ -1,8 +1,15 @@
 {
-  "updated": "2026-12-21T00:08:36.108736+00:00",
+  "updated": "2026-12-21T05:35:56.834753+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "Aica, la cena e i sepolcri imbiancati: i sindaci si scoprono rivoluzionari e chiedono la testa di Nobile",
+      "summary": "Dopo l’evento dei giorni scorsi alcuni sindaci chiedono chiarimenti e pretendono dimissioni: ma dove sono stati finora?",
+      "date": "2026-12-21T05:30:00Z",
+      "link": "https://www.grandangoloagrigento.it/ultime-notizie/aica-la-cena-e-i-sepolcri-imbiancati-i-sindaci-si-scoprono-rivoluzionari-e-chiedono-la-testa-di-nobile",
+      "img": "/feed-images/ba578f1023775574.png"
+    },
     {
       "title": "Scontri tra ultras del Gela e della Reggina, diversi feriti",
       "summary": "Lo scontro è durato per svariati minuti, prima con il lancio di bottiglie e poi con bastoni e spranghe. Il cordone di polizia è intervenuto",
@@ -205,13 +212,6 @@
       "date": "2026-12-20T08:35:53Z",
       "link": "https://www.grandangoloagrigento.it/apertura/tragedia-durante-escursione-donna-precipita-da-una-montagna-e-muore",
       "img": "/feed-images/03add7a846ebf0e3.jpg"
-    },
-    {
-      "title": "Babbo Natale in bicicletta, gli atleti Akra Bike Agrigento portano doni in giro per la città",
-      "summary": "Lo sport non è soltanto competizione, allenamento e risultati, ma anche aggregazione, amicizia, solidarietà",
-      "date": "2026-12-20T08:34:15Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/babbo-natale-in-bicicletta-gli-atleti-akra-bike-agrigento-portano-doni-in-giro-per-la-citta",
-      "img": "/feed-images/f724314e65198316.jpg"
     }
   ]
 }
