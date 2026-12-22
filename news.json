@@ -1,8 +1,22 @@
 {
-  "updated": "2026-12-22T17:28:27.396713+00:00",
+  "updated": "2026-12-22T22:19:08.141517+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "Porto Empedocle, morto il giovane precipitato dal quarto piano",
+      "summary": "Il giovane è morto in ospedale a seguito delle fratture riportate durante la caduta",
+      "date": "2026-12-22T21:08:48Z",
+      "link": "https://www.grandangoloagrigento.it/ultime-notizie/porto-empedocle-morto-il-giovane-precipitato-dal-quarto-piano",
+      "img": "/feed-images/b043c69f799c0e9d.jpg"
+    },
+    {
+      "title": "Canicattì, sette condanne definitive: 34enne finisce in carcere",
+      "summary": "Dovrà scontare 4 anni e 10 mesi di reclusione. I provvedimenti riguardano furti aggravati, evasione e danneggiamento commessi tra il 2019 e il 2023",
+      "date": "2026-12-22T18:00:07Z",
+      "link": "https://www.grandangoloagrigento.it/canicatti/canicatti-sette-condanne-definitive-34enne-finisce-in-carcere",
+      "img": "/feed-images/0872bae5e71fa31f.jpg"
+    },
     {
       "title": "Ponte sullo Stretto, Salvini: “Manca solo ok della Corte dei Conti a inizio anno”",
       "summary": "Le parole del vicepremier Matteo Salvini",
@@ -198,20 +212,6 @@
       "date": "2026-12-22T08:58:21Z",
       "link": "https://www.grandangoloagrigento.it/catania/aggredisce-la-compagna-e-viola-i-domiciliari-arrestato",
       "img": "/feed-images/51a504f3b4873019.jpg"
-    },
-    {
-      "title": "Ruba energia elettrica per quasi mille euro, denunciato",
-      "summary": "I tecnici hanno verificato la manomissione del contatore elettrico, con la realizzazione di un allaccio diretto e abusivo alla rete elettrica pubblica",
-      "date": "2026-12-22T08:56:17Z",
-      "link": "https://www.grandangoloagrigento.it/catania/ruba-energia-elettrica-per-quasi-mille-euro-denunciato",
-      "img": "/feed-images/a015674015404b25.jpg"
-    },
-    {
-      "title": "Munizioni lasciate nel sottoscala del condominio, denunciato un 73enne",
-      "summary": "L’uomo, in possesso di licenza di porto di fucile da caccia, ha ammesso di avere lasciato incustodite nel predetto locale le cartucce, poi sottoposte a sequestro dai Carabinieri",
-      "date": "2026-12-22T08:54:22Z",
-      "link": "https://www.grandangoloagrigento.it/catania/munizioni-lasciate-nel-sottoscala-del-condominio-denunciato-un-73enne",
-      "img": "/feed-images/295acc4daabd24ec.jpg"
     }
   ]
 }
