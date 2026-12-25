@@ -1,8 +1,22 @@
 {
-  "updated": "2026-12-25T15:12:34.566777+00:00",
+  "updated": "2026-12-25T20:34:30.402714+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "Natale, il giorno più difficile per chi è solo: anche nell’Agrigentino c’è chi non ha nessuno",
+      "summary": "Dietro le tavole imbandite e le luci delle feste ci sono anziani, persone fragili e famiglie in difficoltà. Per qualcuno il 25 dicembre è un giorno come gli altri, ma con un vuoto ancora più…",
+      "date": "2026-12-25T19:30:00Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/natale-il-giorno-piu-difficile-per-chi-e-solo-anche-nellagrigentino-ce-chi-non-ha-nessuno",
+      "img": "/feed-images/00f021ff5e2e86da.jpg"
+    },
+    {
+      "title": "Da Milano, Torino, Germania e Belgio: il Natale degli agrigentini che tornano a casa",
+      "summary": "Un viaggio lungo mesi, a volte anni, per ritrovare genitori, figli, fratelli e amici. Le festività riportano nell’Agrigentino tanti emigrati: perché si può vivere lontano dalla propria terra, ma ci…",
+      "date": "2026-12-25T16:30:00Z",
+      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/da-milano-torino-germania-e-belgio-il-natale-degli-agrigentini-che-tornano-a-casa",
+      "img": "/feed-images/96c6cd8dcaccee9a.jpg"
+    },
     {
       "title": "Il Natale di una volta nell’Agrigentino: sapori, tradizioni e ricordi che il tempo non cancella",
       "summary": "Dalle tavole imbandite ai dolci preparati in casa, dalle novene ai giochi in famiglia: cambiano le abitudini, ma ci sono profumi e gesti che continuano a raccontare l’identità di una terra. E che…",
@@ -198,20 +212,6 @@
       "date": "2026-12-24T14:38:24Z",
       "link": "https://www.grandangoloagrigento.it/ultime-notizie/tragedia-a-racalmuto-alla-vigilia-di-natale-il-titolare-del-bar-la-fenice-trovato-morto-dietro-il-bancone",
       "img": "/feed-images/329c09937d8929e8.jpg"
-    },
-    {
-      "title": "Anas, limitazioni al transito sulla Palermo-Sciacca",
-      "summary": "Dalle ore 20 di oggi, 24 dicembre, divieto di transito per i veicoli di massa complessiva superiore a 26 tonnellate",
-      "date": "2026-12-24T13:18:19Z",
-      "link": "https://www.grandangoloagrigento.it/sciacca/anas-limitazioni-al-transito-sulla-palermo-sciacca",
-      "img": "/feed-images/b4579c8727df891f.jpg"
-    },
-    {
-      "title": "Questura di Agrigento, un anno di controlli: 153 arresti e 845 denunce. Sequestrati oltre 364 chili di droga",
-      "summary": "Il bilancio della Questura dal 1° dicembre 2025 al 30 novembre 2026: oltre 161mila persone identificate, 57mila veicoli controllati e 600mila euro di beni confiscati. Stretta anche su armi, sicurezza…",
-      "date": "2026-12-24T13:15:56Z",
-      "link": "https://www.grandangoloagrigento.it/agrigento-notizie/questura-di-agrigento-un-anno-di-controlli-153-arresti-e-845-denunce-sequestrati-oltre-364-chili-di-droga",
-      "img": "/feed-images/1f03218aedf2bd0e.jpg"
     }
   ]
 }
