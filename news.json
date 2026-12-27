@@ -1,8 +1,15 @@
 {
-  "updated": "2026-12-26T22:15:50.802631+00:00",
+  "updated": "2026-12-27T01:46:06.073801+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "A Beniamino Biondi un prestigioso riconoscimento dall’Ucraina",
+      "summary": "Conferiti un attestato di riconoscimento, una medaglia e un diploma nominativo nell’ambito dell’iniziativa dedicata a «L’élite scientifica dell’Ucraina»",
+      "date": "2026-12-26T22:35:03Z",
+      "link": "https://www.grandangoloagrigento.it/ultime-notizie/a-beniamino-biondi-un-prestigioso-riconoscimento-dallucraina",
+      "img": "/feed-images/43fa6a3d416d655e.jpg"
+    },
     {
       "title": "Agrigento, truffa online durante la vendita di una Smart: 51enne raggirato",
       "summary": "Il venditore ha scoperto che, oltre al pagamento iniziale, erano stati attivati alcuni abbonamenti non richiesti",
@@ -205,13 +212,6 @@
       "date": "2026-12-25T11:15:27Z",
       "link": "https://www.grandangoloagrigento.it/primo-piano/di-leo-la-chiama-mafia-e-franco-castaldo-lavrebbe-messa-in-prima-pagina-il-natale-dei-bambini-di-lampedusa",
       "img": "/feed-images/d811accb054ab752.jpg"
-    },
-    {
-      "title": "Realmonte, Babbo Natale si concede un bagno al mare",
-      "summary": "Babbo Natale ha scelto il lido Maragià per fare un tuffo in mare",
-      "date": "2026-12-25T11:09:53Z",
-      "link": "https://www.grandangoloagrigento.it/realmonte/realmonte-babbo-natale-si-concede-un-bagno-al-mare",
-      "img": "/feed-images/0f6343bf122cb20e.jpg"
     }
   ]
 }
