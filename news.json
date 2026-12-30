@@ -1,8 +1,22 @@
 {
-  "updated": "2026-12-29T20:22:10.676057+00:00",
+  "updated": "2026-12-30T01:26:48.727491+00:00",
   "source": "https://www.grandangoloagrigento.it/feed",
   "count": 30,
   "items": [
+    {
+      "title": "S.Stefano Quisquina, intitolato l’HUB Turistico Culturale a Lorenzo Reina",
+      "summary": "Una cerimonia che arriva ad un anno dalla scomparsa dell’artista Reina",
+      "date": "2026-12-29T21:03:15Z",
+      "link": "https://www.grandangoloagrigento.it/ultime-notizie/intitolato-lhub-turistico-culturale-a-lorenzo-reina",
+      "img": "/feed-images/d57ca817a38a1aaa.jpg"
+    },
+    {
+      "title": "Rifiuti a Favara, tre mesi di lavoro per il nucleo operativo ambientale",
+      "summary": "Gli agenti hanno messo in campo un’intensa attività di pattugliamento e controllo a tutela del decoro e della legalità.",
+      "date": "2026-12-29T21:00:05Z",
+      "link": "https://www.grandangoloagrigento.it/favara/rifiuti-a-favara-tre-mesi-di-lavoro-per-il-nucleo-operativo-ambientale",
+      "img": "/feed-images/ae6a616819fc89d2.jpg"
+    },
     {
       "title": "Naufragio Lampedusa, sei bare al porto di Porto Empedocle e il silenzio della tragedia",
       "summary": "Una cerimonia straziante, segnata dal silenzio e dal dolore dei presenti",
@@ -198,20 +212,6 @@
       "date": "2026-12-29T10:28:08Z",
       "link": "https://www.grandangoloagrigento.it/ultime-notizie/in-possesso-di-manufatti-pirotecnici-illegali-denunciato-28enne",
       "img": "/feed-images/ddf91810196bc682.jpg"
-    },
-    {
-      "title": "Bio Slow, oltre 95 milioni di euro tra progetti e investimenti: la Sicilia al centro dello sviluppo dei biodistretti",
-      "summary": "Grande partecipazione al seminario allo Stelai promosso dal Bio Distretto del Cibo Bio Slow Pane e Olio di Agrigento",
-      "date": "2026-12-29T10:17:25Z",
-      "link": "https://www.grandangoloagrigento.it/ultime-notizie/bio-slow-oltre-95-milioni-di-euro-tra-progetti-e-investimenti-la-sicilia-al-centro-dello-sviluppo-dei-biodistretti",
-      "img": "/feed-images/d23c4649e1b4cc3e.jpg"
-    },
-    {
-      "title": "Contrasto alle corse clandestine, sequestrato un cavallo",
-      "summary": "L’animale è stato affidato in custodia giudiziaria presso una struttura qualificata, dove resterà in attesa dei risultati degli esami ematochimici",
-      "date": "2026-12-29T09:44:49Z",
-      "link": "https://www.grandangoloagrigento.it/catania/contrasto-alle-corse-clandestine-sequestrato-un-cavallo",
-      "img": "/feed-images/4827199a7a98e1e9.jpg"
     }
   ]
 }
